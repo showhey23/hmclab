@@ -1,6 +1,6 @@
 "use strict";
 /* ===== MITRE ATT&CK Enterprise v19 — アーキテクチャ攻撃モデル図 エンジン =====
-   雛形：ATLAS scene_full（hmclab）。エンジン骨格は流用、
+   雛形：ATLAS scene_full。エンジン骨格は流用、
    §7.1 フェーズ写像 / §7.3 エンタープライズ語彙 / §7.4 戦術別レイアウトへ適応。 */
 const DATA = window.__ATTACK_DATA__;
 const TACTICS = DATA.tactics;

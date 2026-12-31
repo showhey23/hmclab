@@ -1,5 +1,5 @@
 "use strict";
-/* MITRE ATT&CK Enterprise v19 — 全体マップ(2D)。雛形：ATLAS 2D（hmclab）。 */
+/* MITRE ATT&CK Enterprise v19 — 全体マップ(2D)。雛形：ATLAS 2D。 */
 const DATA = window.__ATTACK_DATA__;
 const TACTICS = DATA.tactics;
 const MITS = DATA.mitigations;

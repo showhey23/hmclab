@@ -8,7 +8,7 @@
 - `mitre/css/*.css` と `cloud-security/index.html` は独自の `:root` を持つ。色を変えるときは一緒に直す。
 - 読み込み順は `base.css` → 各ページの CSS → `responsive.css` → `theme.css`。見出しの書体など全体の仕上げは `theme.css`。
 - 色の意味：`--clay` 強調、`--ok` 正解・防御・試験の一次情報、`--ng` 不正解・攻撃・警告、`--sand` 二次情報・注意。出典バッジの `pe`・`pd`・`s2` は必ず別の色にする。
-- HMC のロゴは使わない。サイト名は文字の「hmclab」だけにする。
+- 画面に HMC のロゴも「hmclab」の文字も出さない。サイトの表示名は「セキュリティとマネジメントの学習ノート」だけにする（hmclab はリポジトリ名と URL のみ）。
 
 ## 教材のルール
 

@@ -1,4 +1,4 @@
-/* theme.css — hmclab の見た目の仕上げ。各ページの CSS と responsive.css の後に読み込む。
+/* theme.css — 見た目の仕上げ。各ページの CSS と responsive.css の後に読み込む。
    色は base.css のトークンだけを使う。 */
 body{background:var(--bg)}
 h1,h2,.h1,.group-title{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;word-break:auto-phrase}

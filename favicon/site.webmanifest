@@ -1,6 +1,6 @@
 {
-  "name": "hmclab",
-  "short_name": "hmclab",
+  "name": "セキュリティとマネジメントの学習ノート",
+  "short_name": "学習ノート",
   "description": "セキュリティとマネジメントの学習ノート",
   "start_url": "../",
   "display": "standalone",

@@ -14,7 +14,7 @@ const TACDISP={TA0043:'偵察',TA0042:'リソース開発',TA0001:'初期アク�
  TA0008:'横展開',TA0009:'収集',TA0010:'持ち出し',TA0011:'コマンド&コントロール',TA0040:'影響'};
 const tn = tc => TACDISP[tc.id]||tc.name;
 
-/* 6レイヤー（外→内）。色は hmclab 役割色 */
+/* 6レイヤー（外→内）。色は役割で分ける */
 const LAYERS=[
  {i:0,name:'外部圏・インターネット',en:'INTERNET',col:'#f0868f'},
  {i:1,name:'境界・侵入口',en:'EDGE / PERIMETER',col:'#e08a68'},
