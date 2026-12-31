@@ -1,5 +1,5 @@
 "use strict";
-/* ===== MITRE ATT&CK Enterprise v19 — 攻撃ストーリー 2.5D俯瞰ビュー =====
+/* ===== MITRE ATT&CK Enterprise v20.2 — 攻撃ストーリー 2.5D俯瞰ビュー =====
    外部→境界→端末→内部→認証基盤→クラウンジュエル の攻撃経路を、
    レイヤー・攻撃パス・防御ゲート・フェーズで初見理解できるようにする。 */
 const DATA = window.__ATTACK_DATA__;
@@ -9,10 +9,7 @@ const N = TACTICS.length;                 // 15
 const $ = s=>document.querySelector(s);
 const esc = s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-const TACDISP={TA0043:'偵察',TA0042:'リソース開発',TA0001:'初期アクセス',TA0002:'実行',TA0003:'永続化',
- TA0004:'権限昇格',TA0005:'防御回避',TA0112:'防御機能の妨害',TA0006:'認証情報アクセス',TA0007:'探索',
- TA0008:'横展開',TA0009:'収集',TA0010:'持ち出し',TA0011:'コマンド&コントロール',TA0040:'影響'};
-const tn = tc => TACDISP[tc.id]||tc.name;
+const tn = tc => tc.name;
 
 /* 6レイヤー（外→内）。色は役割で分ける */
 const LAYERS=[
@@ -45,8 +42,8 @@ const NARR={
  TA0002:{now:'侵害端末上でコマンド/スクリプトや悪性コードを実行している。',goal:'ペイロードを動かし後続の支配につなげる。',tel:'プロセス生成(PowerShell/cmd/wscript)、コマンドライン、親子プロセス、Scriptブロックログ。'},
  TA0003:{now:'再起動や資格情報変更後も足場を維持する常駐機構を仕込んでいる。',goal:'アクセスを失わないよう常駐化する。',tel:'自動起動(Run/サービス/タスク)の作成・変更、レジストリ改変、新規アカウント。'},
  TA0004:{now:'より高い権限（管理者/SYSTEM）を奪い、行動範囲を広げている。',goal:'制限を外し、防御無効化や横展開を可能にする。',tel:'トークン操作、UACバイパス、脆弱ドライバ/サービス悪用、権限付与イベント。'},
- TA0005:{now:'EDR/AV/ログを回避・難読化し、活動を隠蔽している。',goal:'検知されずに活動を継続する。',tel:'セキュリティサービス停止、署名済バイナリ悪用(LOLBins)、難読化、不自然なログ欠落。'},
- TA0112:{now:'セキュリティツール・ログ・バックアップを停止/改ざんしている。',goal:'検知と復旧の能力そのものを奪う。',tel:'AV/EDR無効化、イベントログ消去(ID1102)、シャドウコピー/バックアップ削除、防御設定改変。'},
+ TA0005:{now:'正規の動作に紛れ込み、難読化や偽装で活動を目立たなくしている。防御の仕組み自体は止めない。',goal:'検知される可能性を下げて活動を続ける。',tel:'名前や場所を偽装したファイル、署名済みバイナリの悪用、難読化されたスクリプト、プロセスインジェクション。'},
+ TA0112:{now:'セキュリティツール、ログ、監視の仕組みを止めたり改ざんしたりしている。',goal:'防御側が検知・把握・対応できない状態にする。',tel:'AV/EDR の停止、イベントログの消去（ID 1102）、監査設定やファイアウォール設定の変更。'},
  TA0006:{now:'LSASS/SAM や AD から資格情報を窃取している。',goal:'正規資格情報を得て横展開とID基盤の支配につなげる。',tel:'LSASSアクセス、Mimikatz挙動、DCSync/レプリケーション要求、Kerberoast、異常認証。'},
  TA0007:{now:'内部のホスト・アカウント・ネットワーク構成を列挙している。',goal:'価値ある到達点と経路を把握する。',tel:'大量の列挙(net/whoami/AdFind/BloodHound)、LDAP/SMB照会の急増。'},
  TA0008:{now:'窃取資格情報でホスト間を渡り歩いている。',goal:'認証基盤や目的データへ近づく。',tel:'RDP/SMB/WinRM/PsExecの遠隔ログオン、横方向認証、リモートサービス作成。'},
@@ -60,18 +57,17 @@ const NARR={
 function tacDefenses(tc){
   const mit={}, d3={};
   tc.techs.forEach(t=>{ (t.mits||[]).forEach(m=>{ mit[m.id]=mit[m.id]||{id:m.id,name:m.name,n:0}; mit[m.id].n++; });
-                        (t.d3||[]).forEach(d=>{ d3[d.id]=d3[d.id]||{id:d.id,name:d.name}; }); });
+                        RT.d3list(t.d3).forEach(d=>{ d3[d.id]=d3[d.id]||{id:d.id,name:d.name}; }); });
   const mits=Object.values(mit).sort((a,b)=>b.n-a.n);
   const d3s=Object.values(d3);
-  let cov=0; tc.techs.forEach(t=>{ if(t.mits&&t.mits.length) cov++; });
-  return {mits,d3s,covPct:tc.techs.length?Math.round(cov/tc.techs.length*100):0,tot:tc.techs.length};
+  return {mits,d3s,map:RT.mapping(tc.techs)};
 }
-/* レイヤーの防御強度（その層に属する戦術の緩和被覆%） */
-function layerCoverage(li){
-  let cov=0,tot=0;
-  TACTICS.forEach(tc=>{ if(LAYER_OF[tc.order]===li) tc.techs.forEach(t=>{ tot++; if(t.mits&&t.mits.length)cov++; }); });
-  return tot?Math.round(cov/tot*100):0;
+/* 層に属する戦術の技術のうち、公式の緩和策が1つ以上ある割合。防御の強さではない */
+function layerMapping(li){
+  return RT.mapping(TACTICS.filter(tc=>LAYER_OF[tc.order]===li).flatMap(tc=>tc.techs));
 }
+const layerCoverage = li => layerMapping(li).pct;
+const GATE_COL = '#bdb7ad';
 
 /* ===== ジオメトリ ===== */
 const VW=1180, VH=720, BAND_H=96, GAP=22, Y0=20, LBLW=168;
@@ -103,10 +99,10 @@ function buildSVG(){
     s.push(`<rect x="${x}" y="${y}" width="${w}" height="${BAND_H}" rx="14" fill="url(#bandg)" stroke="${L.col}" stroke-opacity=".34"/>`);
     s.push(`<rect x="${x}" y="${y}" width="5" height="${BAND_H}" rx="2.5" fill="${L.col}" opacity=".75"/>`);
     // label block
-    s.push(`<text x="14" y="${y+34}" font-size="14" font-weight="700" fill="${L.col}">${esc(L.name)}</text>`);
+    s.push(`<text x="14" y="${y+34}" font-size="${[...L.name].length>13?11:12.5}" font-weight="700" fill="${L.col}">${esc(L.name)}</text>`);
     s.push(`<text x="14" y="${y+54}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#aaa398" letter-spacing="1">L${L.i} · ${L.en}</text>`);
     const cov=layerCoverage(L.i);
-    s.push(`<text x="14" y="${y+74}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#aaa398">緩和被覆 ${cov}%</text>`);
+    s.push(`<text x="14" y="${y+74}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#aaa398">緩和策の対応 ${cov}%</text>`);
     s.push(`</g>`);
   });
   /* defense gates between layers (0-1 .. 4-5) */
@@ -114,10 +110,9 @@ function buildSVG(){
     const yMid=bandY(g)+BAND_H+GAP/2;
     const gx0=LBLW+30, gx1=VW-50;
     const cov=layerCoverage(g+1);  // gate protects the inner layer below
-    const strong=cov>=50, mid=cov>=25;
-    const col=strong?'#8dbe9c':mid?'#d9bd84':'#f0868f';
+    const col=GATE_COL;
     s.push(`<g class="gate" data-gate="${g}" style="cursor:pointer">`);
-    s.push(`<line x1="${gx0}" y1="${yMid}" x2="${gx1}" y2="${yMid}" stroke="${col}" stroke-width="2" stroke-dasharray="${strong?'0':'7 5'}" opacity=".5"/>`);
+    s.push(`<line x1="${gx0}" y1="${yMid}" x2="${gx1}" y2="${yMid}" stroke="${col}" stroke-width="2" opacity=".5"/>`);
     // shield emblem + bar
     const ex=gx1-150;
     s.push(`<g transform="translate(${ex},${yMid})">
@@ -126,7 +121,7 @@ function buildSVG(){
       <rect x="30" y="-4" width="74" height="8" rx="4" fill="rgba(250,249,245,.16)"/>
       <rect x="30" y="-4" width="${(74*cov/100).toFixed(1)}" height="8" rx="4" fill="${col}"/>
       <text x="112" y="4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#d6d3ce">${cov}%</text></g>`);
-    s.push(`<text x="${gx0+4}" y="${yMid-7}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="${col}">防御ゲート G${g} → L${g+1}</text>`);
+    s.push(`<text x="${gx0+4}" y="${yMid-2.5}" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="${col}">防御ゲート G${g} → L${g+1}</text>`);
     s.push(`</g>`);
   }
   /* attack path segments (order o -> o+1) */
@@ -156,6 +151,9 @@ function pinState(o){
   if(o===curStep) return 'cur';
   return 'future';
 }
+/* 長い戦術名は隣のピンと重なるため2行に分ける */
+function pinLabel(name,x,y){ const i=name.indexOf('＆'); if(i<0) return esc(name);
+  return `<tspan x="${x}" y="${y-34}">${esc(name.slice(0,i+1))}</tspan><tspan x="${x}" y="${y-22}">${esc(name.slice(i+1))}</tspan>`; }
 function drawPathsAndPins(){
   // paths
   let pg='';
@@ -184,7 +182,7 @@ function drawPathsAndPins(){
     pn+=`<g class="pin" data-order="${o}" style="cursor:pointer">${ring}${sel}
       <circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
       <text x="${x}" y="${y+4}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="${st==='future'?'#928b81':'#faf9f5'}">${o}</text>
-      <text x="${x}" y="${y-22}" text-anchor="middle" font-size="11" font-weight="700" fill="${st==='future'?'#aaa398':'#faf9f5'}">${esc(tn(tc))}</text>
+      <text x="${x}" y="${y-22}" text-anchor="middle" font-size="11" font-weight="700" fill="${st==='future'?'#aaa398':'#faf9f5'}">${pinLabel(tn(tc),x,y)}</text>
       <text x="${x}" y="${y+30}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#aaa398">${tc.id}</text></g>`;
   });
   $('#pins').innerHTML=pn;
@@ -202,7 +200,11 @@ function buildSpine(){
 }
 
 /* ===== 右ペイン ===== */
-function selectTactic(o){ selOrder=o; renderPane(o); drawPathsAndPins(); markTimeline(); }
+function selectTactic(o){ selOrder=o; renderPane(o); drawPathsAndPins(); markTimeline(); revealPin(o); }
+/* 狭い画面では図をスクロールして見せるので、選んだ戦術を中央に寄せる */
+function revealPin(o){ const c=$('#scanvas'); if(c.scrollWidth<=c.clientWidth) return;
+  const k=$('#story').getBoundingClientRect().width/VW;
+  c.scrollTo({left:px(o)*k-c.clientWidth/2, top:py(o)*k-c.clientHeight/2, behavior:'smooth'}); }
 function renderPane(o){
   const tc=byOrder[o], ph=PHASE_OF[o], L=LAYERS[LAYER_OF[o]], d=tacDefenses(tc), nr=NARR[tc.id]||{};
   const _rep=tc.techs.find(t=>t.type==='Technique')||tc.techs[0]; const repId=_rep?_rep.id:'';
@@ -210,39 +212,41 @@ function renderPane(o){
   const stTxt=st==='done'?'侵害済み':st==='cur'?'現在地':st==='future'?'未到達':'—';
   let h=`<div class="pe" style="--accent:${ph.col}">${tc.id} · ${esc(ph.name)}フェーズ · ${esc(L.name)}</div>
    <h2>${esc(tn(tc))}</h2>
-   <div class="psub">状態：<b style="color:${st==='cur'?'#f0868f':st==='done'?'#f5d7da':'var(--ink2)'}">${stTxt}</b> ／ ${tc.techs.length} 技術 ・ 緩和被覆 ${d.covPct}%</div>
+   <div class="psub">状態：<b style="color:${st==='cur'?'#f0868f':st==='done'?'#f5d7da':'var(--ink2)'}">${stTxt}</b> ／ ${tc.techs.length} 技術 ・ 公式の緩和策あり ${d.map.mapped}（${d.map.pct}%）</div>
    <div class="sect now"><h3><span class="ic">⚡</span>何が起きているか</h3><p>${esc(nr.now||tc.desc||'')}</p></div>
    <div class="sect goal"><h3><span class="ic">🎯</span>攻撃者の狙い</h3><p>${esc(nr.goal||'')}</p></div>
    <div class="sect tel"><h3><span class="ic">📡</span>見えるログ・テレメトリ</h3><p>${esc(nr.tel||'')}</p></div>
-   <div class="sect def"><h3><span class="ic">🛡</span>有効な防御・緩和策</h3>`;
+   <div class="sect def"><h3><span class="ic">🛡</span>対応する緩和策（件数の多い順）</h3>`;
   if(d.mits.length){ h+=`<div class="deflist">`+d.mits.slice(0,6).map(m=>`<div class="defrow"><span class="id">${esc(m.id)}</span><span class="nm">${esc(m.name)}</span></div>`).join('')+`</div>`; }
-  else h+=`<p>個別の緩和策は未紐付け。上位の予防的統制（最小権限・多層防御・監視・パッチ）で対応。</p>`;
+  else h+=`<p>${RT.noMitigation()}</p>`;
+  if(d.map.none) h+=`<p class="defnote">この戦術の ${d.map.none} 技術には、公式の予防策が示されていません。検知で補います。</p>`;
+  if(d.map.preOnly) h+=`<p class="defnote">${d.map.preOnly} 技術は M1056「侵害前の対策」だけが対応します。公式の説明では、予防策で緩和しにくい技術です。</p>`;
   if(d.d3s.length){ h+=`<div class="d3wrap"><div class="lbl">D3FEND 防御技術（抜粋）</div><div class="chiprow">`+d.d3s.slice(0,6).map(x=>`<span class="chip">${esc(x.id)} ${esc(x.name)}</span>`).join('')+`</div></div>`; }
   h+=`</div>`;
   h+=`<div class="xjumprow"><button class="xjump toMap" onclick="XLINK.go('map','${tc.id}')">🗺 マップで戦術を見る</button>${repId?`<button class="xjump toModel" onclick="XLINK.go('models','${repId}')">🖼 攻撃モデル図</button>`:''}</div>`;
   // secondary: technique list
   h+=`<details class="techs"><summary>この戦術の技術一覧（${tc.techs.filter(t=>t.type==='Technique').length} 技術／副次）</summary><div class="tlist">`+
-     tc.techs.filter(t=>t.type==='Technique').map(t=>`<div class="ti" onclick="XLINK.go('models','${t.id}')" style="cursor:pointer;display:flex;align-items:center;gap:6px" title="攻撃モデル図を見る"><span class="tid">${esc(t.id)}</span><b>${esc(t.name)}</b><span style="margin-left:auto;opacity:.6">🖼</span></div>`).join('')+
+     tc.techs.filter(t=>t.type==='Technique').map(t=>`<div class="ti" onclick="XLINK.go('models','${t.id}')" style="cursor:pointer;display:flex;align-items:center;gap:6px" title="攻撃モデル図を見る"><span class="tid">${esc(t.id)}</span><b>${esc(t.name)}</b>${t.mits.length?'':'<span class="nomark">緩和策なし</span>'}<span style="margin-left:auto;opacity:.6">🖼</span></div>`).join('')+
      `</div></details>`;
   $('#spane').innerHTML=h;
 }
 function showGate(g){
-  const protectedLayer=LAYERS[g+1], cov=layerCoverage(g+1);
+  const protectedLayer=LAYERS[g+1], lm=layerMapping(g+1), cov=lm.pct;
   // tactics in that protected layer
   const tacs=TACTICS.filter(tc=>LAYER_OF[tc.order]===g+1);
   const mitAgg={};
   tacs.forEach(tc=>tc.techs.forEach(t=>(t.mits||[]).forEach(m=>{mitAgg[m.id]=mitAgg[m.id]||{id:m.id,name:m.name,n:0};mitAgg[m.id].n++;})));
   const mits=Object.values(mitAgg).sort((a,b)=>b.n-a.n).slice(0,7);
-  const col=cov>=50?'#8dbe9c':cov>=25?'#d9bd84':'#f0868f';
+  const col=GATE_COL;
   let h=`<div class="pe" style="--accent:${col}">DEFENSE GATE G${g} → L${g+1}</div>
    <h2>防御ゲート：${esc(protectedLayer.name)}</h2>
-   <div class="psub">この境界を越える攻撃に対する緩和被覆 <b style="color:${col}">${cov}%</b></div>
-   <div class="weakbox"><h3>${cov>=50?'🛡 比較的堅牢な境界':cov>=25?'⚠ 防御が手薄な境界':'⛔ 弱点となりやすい境界'}</h3>
-     <div class="gate"><span>被覆</span><div class="bar"><i style="width:${cov}%;background:${col}"></i></div><span>${cov}%</span></div>
+   <div class="psub">この層の ${lm.n} 技術のうち、公式の緩和策があるのは ${lm.mapped}（${cov}%）</div>
+   <div class="weakbox"><h3>緩和策の対応づけ率</h3>
+     <div class="gate"><span>対応</span><div class="bar"><i style="width:${cov}%;background:${col}"></i></div><span>${cov}%</span></div>
      <div class="reach">この層に属する戦術：${tacs.map(t=>esc(tn(t))).join(' / ')}</div></div>
-   <div class="sect def"><h3><span class="ic">🛡</span>この境界で効く主な緩和策</h3>`;
-  h+= mits.length?`<div class="deflist">`+mits.map(m=>`<div class="defrow"><span class="id">${esc(m.id)}</span><span class="nm">${esc(m.name)}</span></div>`).join('')+`</div>`:`<p>個別緩和策が乏しい層。設計段階の予防的統制とセグメンテーションが重要。</p>`;
-  h+=`</div><div class="hintline">レイヤー間の「ゲート」は、その境界を守る防御の厚みを表します。被覆が低いゲートほど、攻撃者がそのレイヤーへ侵入・通過しやすい弱点です。</div>`;
+   <div class="sect def"><h3><span class="ic">🛡</span>この層の技術に対応する主な緩和策</h3>`;
+  h+= mits.length?`<div class="deflist">`+mits.map(m=>`<div class="defrow"><span class="id">${esc(m.id)}</span><span class="nm">${esc(m.name)}</span></div>`).join('')+`</div>`:`<p>公式の緩和策がありません。</p>`;
+  h+=`</div><div class="hintline">割合は、公式のデータに緩和策の対応が載っているかどうかを数えたものです。自社の防御の強さや、破られやすさは示しません。公式の緩和策がない ${lm.none} 技術は、検知で補います。</div>`;
   $('#spane').innerHTML=h; selOrder=null; drawPathsAndPins();
 }
 
@@ -258,19 +262,19 @@ function renderShortest(){
   const crossed=new Set();
   for(let i=0;i<route.length-1;i++){ const la=LAYER_OF[route[i]], lb=LAYER_OF[route[i+1]];
     const lo=Math.min(la,lb), hi=Math.max(la,lb); for(let g=lo;g<hi;g++) crossed.add(g); }
-  const gates=[...crossed].map(g=>({g,cov:layerCoverage(g+1),layer:LAYERS[g+1].name})).sort((a,b)=>a.cov-b.cov);
-  const weakest=gates[0];
+  const gates=[...crossed].sort((a,b)=>a-b).map(g=>({g,m:layerMapping(g+1),layer:LAYERS[g+1].name}));
+  const least=[...gates].sort((a,b)=>a.m.pct-b.m.pct)[0];
   const steps=route.map(o=>`${byOrder[o].id} ${tn(byOrder[o])}`).join(' → ');
   let h=`<div class="pe" style="--accent:#f0868f">SHORTEST PATH TO CROWN JEWELS</div>
    <h2>クラウンジュエルへの最短路</h2>
    <div class="psub">外部足場から業務データ到達まで <b style="color:#f0868f">${route.length} ホップ</b></div>
-   <div class="weakbox"><h3>⛔ 到達可能性と防御上の弱点</h3>
-     <div class="reach"><b style="color:#f5d7da">到達可能</b>：${esc(steps)}。<br>境界(L1)からエンドポイント(L2)で実行権を得て、認証基盤(L4)で資格情報を奪取、横展開(L3)を経てデータ層(L5)へ到達する主経路。</div>`;
-  gates.forEach(g=>{ const col=g.cov>=50?'#8dbe9c':g.cov>=25?'#d9bd84':'#f0868f';
-    h+=`<div class="gate"><span style="min-width:128px">G${g.g}→L${g.g+1} ${esc(g.layer)}</span><div class="bar"><i style="width:${g.cov}%;background:${col}"></i></div><span>${g.cov}%</span></div>`; });
+   <div class="weakbox"><h3>経路と、各層の緩和策の対応づけ</h3>
+     <div class="reach"><b style="color:#f5d7da">経路の例</b>：${esc(steps)}。<br>境界(L1)からエンドポイント(L2)で実行権を得て、認証基盤(L4)で資格情報を奪取、横展開(L3)を経てデータ層(L5)へ到達する、典型的な流れの一例です。</div>`;
+  gates.forEach(g=>{
+    h+=`<div class="gate"><span style="min-width:128px">G${g.g}→L${g.g+1} ${esc(g.layer)}</span><div class="bar"><i style="width:${g.m.pct}%;background:${GATE_COL}"></i></div><span>${g.m.pct}%</span></div>`; });
   h+=`</div>`;
-  if(weakest) h+=`<div class="sect now"><h3><span class="ic">⚠</span>最弱の防御ゲート</h3><p><b>G${weakest.g} → L${weakest.g+1}（${esc(weakest.layer)}）</b>：緩和被覆 ${weakest.cov}%。この境界の強化（多要素認証・セグメンテーション・特権アクセス管理・EDR強制）が、最短路を断つ最優先点です。</p></div>`;
-  h+=`<div class="hintline">太い赤線が主攻撃パス。各ゲートのバーが防御の厚み。被覆が最も低いゲートが、攻撃者にとっての通り道＝防御側の優先補強点です。</div>`;
+  if(least) h+=`<div class="sect now"><h3>対応づけが最も少ない層</h3><p><b>${esc(least.layer)}（L${least.g+1}）</b>：${least.m.n} 技術のうち ${least.m.none} に公式の緩和策がありません。この層は、ログの収集と検知で補う割合が大きくなります。</p></div>`;
+  h+=`<div class="hintline">太い赤線が経路の例です。割合は公式の緩和策がある技術の割合で、防御の強さではありません。対策の優先順位は、自社の構成とログの状況を確かめて決めます。</div>`;
   $('#spane').innerHTML=h;
 }
 
@@ -294,7 +298,7 @@ function markTimeline(){
 }
 
 /* ===== 再生・ステップ ===== */
-function focusStep(o){ curStep=o; selOrder=o; drawPathsAndPins(); renderPane(o); markTimeline(); updateNow(); }
+function focusStep(o){ curStep=o; selOrder=o; drawPathsAndPins(); renderPane(o); markTimeline(); updateNow(); revealPin(o); }
 function updateNow(){ if(curStep===0){ $('#snow').innerHTML='<span class="ph">READY</span> 再生ボタンで攻撃シナリオを開始'; return; }
   const tc=byOrder[curStep], ph=PHASE_OF[curStep];
   $('#snow').innerHTML=`<span class="ph">${tc.id} · ${esc(ph.name)}</span> <b>${esc(tn(tc))}</b>`; }
@@ -312,12 +316,12 @@ function open3D(){ const o=$('#free3d'); if(!$('#free3dFrame').src) $('#free3dFr
 function close3D(){ $('#free3d').classList.remove('show'); }
 
 function introPane(){
-  return `<div class="pe" style="--accent:#e08a68">ATT&CK ENTERPRISE v19 · ATTACK STORY</div>
+  return `<div class="pe" style="--accent:#e08a68">ATT&CK ENTERPRISE v${esc(DATA.meta.version)} · ATTACK STORY</div>
    <h2>攻撃ストーリーを読む</h2>
    <div class="psub">外部 → 境界 → 端末 → 内部 → 認証基盤 → クラウンジュエル</div>
-   <div class="sect tel"><h3><span class="ic">▶</span>使い方</h3><p>赤い<b style="color:#f0868f">攻撃パス</b>が攻撃者の進行を表します。下部タイムライン（フェーズ別）か各ピンをクリックすると、その戦術で「何が起きているか／狙い／見えるログ／効く防御」が右に表示されます。<b>▶ 再生</b>で侵害の進行（侵害済み・現在地・未到達）を順に追えます。</p></div>
-   <div class="sect goal"><h3><span class="ic">🛡</span>防御ゲート</h3><p>レイヤー間の<b style="color:#8dbe9c">緑/黄/赤のゲート</b>は、その境界を守る防御の厚み（緩和被覆%）。赤いゲートほど通過されやすい弱点です。クリックで詳細を表示。</p></div>
-   <div class="sect now"><h3><span class="ic">⚡</span>最短路</h3><p><b>クラウンジュエルへの最短路</b>ボタンで、業務データへ到達する主攻撃パスと、その経路上で最も弱い防御ゲートを表示します。</p></div>
+   <div class="sect tel"><h3><span class="ic">▶</span>使い方</h3><p>赤い<b style="color:#f0868f">攻撃パス</b>が攻撃者の進行を表します。下部タイムライン（フェーズ別）か各ピンをクリックすると、その戦術で「何が起きているか／狙い／見えるログ／対応する緩和策」が右に表示されます。<b>▶ 再生</b>で侵害の進行（侵害済み・現在地・未到達）を順に追えます。</p></div>
+   <div class="sect goal"><h3><span class="ic">🛡</span>防御ゲート</h3><p>レイヤー間の<b>ゲート</b>に出る割合は、次の層の技術のうち、公式の緩和策が1つ以上あるものの割合です。防御の強さは示しません。クリックすると内訳を表示します。</p></div>
+   <div class="sect now"><h3><span class="ic">⚡</span>最短路</h3><p><b>クラウンジュエルへの最短路</b>ボタンで、業務データへ到達する主攻撃パスと、その経路上で緩和策の対応づけが最も少ない層を表示します。</p></div>
    <div class="hintline">3D自由視点・階層ツリー・技術詳細は副次機能です（上部「🧊 3D自由視点」）。まずは攻撃経路の理解を優先してください。</div>`;
 }
 

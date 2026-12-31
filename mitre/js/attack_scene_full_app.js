@@ -1,15 +1,12 @@
 "use strict";
-/* ===== MITRE ATT&CK Enterprise v19 — アーキテクチャ攻撃モデル図 エンジン =====
+/* ===== MITRE ATT&CK Enterprise v20.2 — アーキテクチャ攻撃モデル図 エンジン =====
    雛形：ATLAS scene_full。エンジン骨格は流用、
    §7.1 フェーズ写像 / §7.3 エンタープライズ語彙 / §7.4 戦術別レイアウトへ適応。 */
 const DATA = window.__ATTACK_DATA__;
 const TACTICS = DATA.tactics;
 const $ = s=>document.querySelector(s);
 const esc = s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function linkify(t){ if(t==null)return''; let s=esc(t);
-  s=s.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g,(m,l,p)=>`<a href="https://attack.mitre.org${p}" target="_blank" rel="noopener">${l}</a>`);
-  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,(m,l,u)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`);
-  return s; }
+const linkify = RT.html;
 function groupTechs(tc){ const tops=[],byP={}; tc.techs.forEach(t=>{if(t.type==='Sub-Technique')(byP[t.parent]=byP[t.parent]||[]).push(t);});
   tc.techs.forEach(t=>{if(t.type==='Technique')tops.push({tech:t,subs:byP[t.id]||[]});});
   // 親が当該戦術に無いサブ（共有時）も拾う
@@ -28,10 +25,7 @@ const PHASE_OF={
 function PH(tc){ return PHASES[PHASE_OF[tc.id] ?? 2]; }
 
 /* ===== 付録A：戦術表示名の正規化（Excel JA → 標準JP） ===== */
-const TACDISP={TA0043:'偵察',TA0042:'リソース開発',TA0001:'初期アクセス',TA0002:'実行',TA0003:'永続化',
-  TA0004:'権限昇格',TA0005:'防御回避',TA0112:'防御機能の妨害',TA0006:'認証情報アクセス',TA0007:'探索',
-  TA0008:'横展開',TA0009:'収集',TA0010:'持ち出し',TA0011:'コマンド&コントロール',TA0040:'影響'};
-function tacName(tc){ return TACDISP[tc.id]||tc.name; }
+function tacName(tc){ return tc.name; }
 
 /* ===== §7.3 component kinds（エンタープライズ語彙・役割色は ATLAS と同一 rgba） ===== */
 const C_rose={f:'rgba(240,134,143,.16)',s:'rgba(240,134,143,.6)',c:'#f5d7da'};
@@ -70,7 +64,7 @@ const EK={probe:['flow','#e08a68','ar-sky'],gain:['flow','#d9bd84','ar-amber'],a
 function edgeSVG(a,b,e){ if(!a||!b) return ''; const ca=[a.x+a.w/2,a.y+a.h/2],cb=[b.x+b.w/2,b.y+b.h/2];
   const pa=bpt(a,cb),pb=bpt(b,ca),K=EK[e.kind]||EK.data;
   let g=`<path class="${K[0]}" style="stroke:${K[1]}" d="M${pa[0].toFixed(1)},${pa[1].toFixed(1)} L${pb[0].toFixed(1)},${pb[1].toFixed(1)}" marker-end="url(#${K[2]})"/>`;
-  if(e.label){ const mx=(pa[0]+pb[0])/2,my=(pa[1]+pb[1])/2,tw=[...e.label].length*7.2+12;
+  if(e.label){ const mx=(pa[0]+pb[0])/2,my=(pa[1]+pb[1])/2,tw=[...e.label].reduce((n,c)=>n+(c>'\u00ff'?10.6:6.6),0)+12;
     g+=`<g class="elabel"><rect x="${(mx-tw/2).toFixed(1)}" y="${(my-9).toFixed(1)}" width="${tw.toFixed(1)}" height="18" rx="5"/><text class="t-mono" x="${mx.toFixed(1)}" y="${(my+3.5).toFixed(1)}" font-size="10" text-anchor="middle" style="fill:${K[1]}">${esc(e.label)}</text></g>`; }
   return g; }
 function compSVG(c){ const K=KIND[c.kind]||KIND.endpoint,w=c.w,h=c.h,tgt=c.state==='target';
@@ -107,14 +101,7 @@ function scene2(o){
 }
 
 /* ===== note を公式説明文(tech.desc)から生成（機序の創作はしない） ===== */
-function firstSentence(d){ if(!d) return '';
-  let s=String(d).replace(/\s+/g,' ').trim();
-  let parts=s.split('。'); let out='';
-  for(const p of parts){ if(!p.trim()) continue; out+=p+'。'; if([...out].length>=46) break; }
-  if(!out) out=s;
-  let a=[...out]; if(a.length>156) out=a.slice(0,154).join('')+'…';
-  return out;
-}
+const firstSentence = d => RT.first(d,46,156);
 function sn(x,max){ max=max||22; const a=[...String(x||'')]; return a.length>max? a.slice(0,max-1).join('')+'…':String(x||''); }
 function mkNote(t){ return '<b>'+esc(t.name)+'</b> — '+esc(firstSentence(t.desc)); }
 
@@ -147,10 +134,10 @@ function autoScene(t,tc){
     a={bnd:'侵害済みエンドポイント',note,
        S:[{k:'endpoint',label:'侵害ホスト（低権限）',sub:'host'},{k:'proc',label:tgt,sub:'elevation',t:1}],
        E:[{a:'atk',b:'S0',k:'attack',l:'悪用'},{a:'S0',b:'S1',k:'attack',l:'昇格'}]};
-  } else if(id==='TA0005'){ // 防御回避
+  } else if(id==='TA0005'){ // ステルス
     a={bnd:'侵害済み環境',note,
-       S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'edr',label:'EDR / AV / ログ',sub:'evaded',t:1}],
-       E:[{a:'atk',b:'S0',k:'attack',l:'操作'},{a:'S0',b:'S1',k:'attack',l:'回避'}]};
+       S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'proc',label:tgt,sub:'concealment',t:1},{k:'edr',label:'監視 / ログ',sub:'still running'}],
+       E:[{a:'atk',b:'S0',k:'attack',l:'操作'},{a:'S0',b:'S1',k:'attack',l:'隠す'},{a:'S1',b:'S2',k:'data',l:'見えにくくする'}]};
   } else if(id==='TA0112'){ // 防御機能の妨害
     a={bnd:'侵害済み環境',note,
        S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'edr',label:'防御機構 / 監視 / ログ',sub:'impaired',t:1}],
@@ -210,13 +197,59 @@ const CURATED={
  'T1486':scene2({bnd:'標的システム（可用性）',aria:'データ暗号化インパクトの攻撃モデル図',
    note:'<b>データを暗号化</b>してシステム/ネットワークの可用性を妨げる（ランサムウェア）。',
    S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'data',label:'業務データ/共有',sub:'encrypted',t:1}],
-   E:[{a:'atk',b:'S0',k:'attack',l:'暗号化実行'},{a:'S0',b:'S1',k:'attack',l:'可用性喪失'}]})
+   E:[{a:'atk',b:'S0',k:'attack',l:'暗号化実行'},{a:'S0',b:'S1',k:'attack',l:'可用性喪失'}]}),
+ /* --- v20 で追加された9技術 --- */
+ 'T1608.007':scene2({bnd:'AI 検索・チャットの利用者側',aria:'AI 検索結果のポイズニングの攻撃モデル図',
+   note:'<b>攻撃者が作った複数の Web ページ</b>を AI 検索に拾わせ、回答の中で偽サイトなどを勧めさせる。AI のモデルや設定には触れない。',
+   L:[{k:'ext',label:'偽の記事・サイトを複数公開',sub:'互いに裏付け合う内容'}],
+   S:[{k:'web',label:'AI 検索 / RAG',sub:'取得・引用',t:1},{k:'user',label:'回答を読む利用者',sub:'偽サイトへ誘導'}],
+   E:[{a:'atk',b:'L0',k:'probe',l:'公開'},{a:'L0',b:'S0',k:'attack',l:'取得させる'},{a:'S0',b:'S1',k:'data',l:'回答で推奨'}]}),
+ 'T1685.007':scene2({bnd:'標的の監視・分析環境',aria:'自律型防御の妨害の攻撃モデル図',
+   note:'<b>マルウェアなどに LLM 向けの指示や偽のシステムメッセージを埋め込み</b>、AI による分析を中止させたり、アラートを出させないようにしたりする。',
+   L:[{k:'proc',label:'指示を埋め込んだマルウェア',sub:'偽のエラー・命令文'}],
+   S:[{k:'edr',label:'LLM を使う自動分析',sub:'分析の中止・見落とし',t:1},{k:'user',label:'SOC の担当者',sub:'アラートが届かない'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'仕込む'},{a:'L0',b:'S0',k:'attack',l:'分析させる'},{a:'S0',b:'S1',k:'data',l:'通知なし'}]}),
+ 'T1696':scene2({bnd:'標的の Web サービス',aria:'自動化対策の回避の攻撃モデル図',
+   note:'<b>人とボットを見分けるチェックを通り抜ける。</b>人の作業者に解かせる代行サービスや、AI ツールによる自動解答が使われる。',
+   L:[{k:'proc',label:'ボット',sub:'自動アクセス'},{k:'ext',label:'解答代行 / AI ツール',sub:'遠隔の作業者など'}],
+   S:[{k:'edr',label:'自動化チェック（CAPTCHA）',sub:'人かボットかを判定',t:1},{k:'web',label:'保護されたページ',sub:'ログイン・フォーム'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'操作'},{a:'L0',b:'L1',k:'data',l:'問題を転送'},{a:'L0',b:'S0',k:'attack',l:'通過'},{a:'S0',b:'S1',k:'attack',l:'到達'}]}),
+ 'T1696.001':scene2({bnd:'標的の Web サービス',aria:'CAPTCHA 完了の自動化の攻撃モデル図',
+   note:'<b>スクリプトやツールで CAPTCHA を解く。</b>画像の属性を比べて正解を選ぶ例がある。通過した後、アカウントの大量作成などを行う。',
+   L:[{k:'proc',label:'自動解答スクリプト',sub:'画像を変換・比較'}],
+   S:[{k:'edr',label:'CAPTCHA チャレンジ',sub:'自動で正解を返す',t:1},{k:'web',label:'フォーム / アカウント作成',sub:'有効な送信'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'実行'},{a:'L0',b:'S0',k:'attack',l:'解く'},{a:'S0',b:'S1',k:'attack',l:'送信'}]}),
+ 'T1696.002':scene2({bnd:'標的の Web サービス',aria:'CAPTCHA の回避の攻撃モデル図',
+   note:'<b>人の操作に見せかけ、CAPTCHA を出させない。</b>ブラウザーの自動操作に加え、フォントや描画などの属性を書き換える。',
+   L:[{k:'web',label:'自動操作のブラウザー',sub:'Selenium など'},{k:'proc',label:'属性の偽装',sub:'フォント・描画・履歴'}],
+   S:[{k:'edr',label:'ボット判定',sub:'人と判断し出題しない',t:1},{k:'web',label:'保護されたページ',sub:'ログイン・フォーム'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'操作'},{a:'L1',b:'L0',k:'data',l:'適用'},{a:'L0',b:'S0',k:'attack',l:'人を装う'},{a:'S0',b:'S1',k:'attack',l:'到達'}]}),
+ 'T1697':scene2({bnd:'クラウドの ID 基盤',aria:'アプリケーション固有パスワードの窃取の攻撃モデル図',
+   note:'<b>MFA に対応しないアプリ用のパスワード（ASP）</b>を利用者から聞き出すか、侵害済みのアカウントで発行する。MFA を通らずにアカウントを使える。',
+   L:[{k:'user',label:'利用者',sub:'だまされて ASP を渡す'}],
+   S:[{k:'cred',label:'アプリケーション固有パスワード',sub:'MFA の対象外',t:1},{k:'ad',label:'クラウドのアカウント',sub:'有効なアカウント'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'だます'},{a:'L0',b:'S0',k:'gain',l:'発行・提供'},{a:'S0',b:'S1',k:'attack',l:'MFA を回避'}]}),
+ 'T1698':scene2({bnd:'標的の AI 利用環境',aria:'間接プロンプトインジェクションの攻撃モデル図',
+   note:'<b>LLM が後で読むコンテンツに指示を仕込む。</b>攻撃者は LLM に直接触れない。LLM が内容を指示として扱うと、意図しない動作が起きる。',
+   L:[{k:'email',label:'指示を仕込んだコンテンツ',sub:'Web・メール・文書・チケット'}],
+   S:[{k:'proc',label:'LLM / AI エージェント',sub:'読み込んで指示に従う',t:1},{k:'server',label:'接続されたツール・機能',sub:'不正な実行'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'仕込む'},{a:'L0',b:'S0',k:'attack',l:'読み込み'},{a:'S0',b:'S1',k:'attack',l:'実行'}]}),
+ 'T1699':scene2({bnd:'標的の AI 利用環境',aria:'直接プロンプトインジェクションの攻撃モデル図',
+   note:'<b>LLM の入力欄に攻撃用のプロンプトを直接入れる。</b>以前の指示を無視させたり、特権ユーザーなどを装ったりして、安全対策を外そうとする。',
+   L:[{k:'web',label:'LLM の入力画面',sub:'チャット欄など'}],
+   S:[{k:'proc',label:'LLM',sub:'ガードレールの回避',t:1},{k:'server',label:'禁止された出力・操作',sub:'生成 / 機能の悪用'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'入力'},{a:'L0',b:'S0',k:'attack',l:'指示の上書き'},{a:'S0',b:'S1',k:'attack',l:'実行'}]}),
+ 'T1700':scene2({bnd:'標的の企業システム',aria:'AI を利用した持ち出しの攻撃モデル図',
+   note:'<b>企業の AI エージェントに、データの持ち出しを実行させる。</b>エージェントが使える承認済みのツールが、攻撃に転用される。',
+   L:[{k:'email',label:'プロンプトの注入',sub:'直接 / 間接'},{k:'c2',label:'攻撃者の受け取り先',sub:'Web サービスなど'}],
+   S:[{k:'proc',label:'AI エージェント',sub:'承認済みツールを使う',t:1},{k:'data',label:'社内データ',sub:'メール・文書・コード'}],
+   E:[{a:'atk',b:'L0',k:'attack',l:'指示'},{a:'L0',b:'S0',k:'attack',l:'注入'},{a:'S1',b:'S0',k:'data',l:'取得'},{a:'S0',b:'L1',k:'attack',l:'持ち出し'}]})
 };
 
 /* ===== bespoke（任意） ===== */
 const BESPOKE={}; document.querySelectorAll('#bespoke template').forEach(t=>{ BESPOKE[t.dataset.id]=t.innerHTML; });
 
-/* ===== SCENES：全586件をロード時に生成（図 準備中 0件） ===== */
+/* ===== SCENES：全テクニックの図をロード時に生成 ===== */
 const SCENES={};
 TACTICS.forEach(tc=>tc.techs.forEach(t=>{ if(!SCENES[t.id]) SCENES[t.id]=CURATED[t.id]||autoScene(t,tc); }));
 
@@ -226,11 +259,12 @@ function platChips(t){ if(!t.platforms) return '';
     .map(p=>`<span class="chip plat">${esc(p)}</span>`).join(''); }
 
 /* ===== columns ===== */
-function mitCol(t){ if(!t.mits||!t.mits.length) return `<div class="blk"><h3>🛡 Mitigation</h3><div class="nomit">本テクニックに個別の緩和策は紐づきません。上位の予防的統制（最小権限・多層防御・監視・パッチ適用）で対応します。</div></div>`;
+function mitCol(t){ if(!t.mits||!t.mits.length) return `<div class="blk"><h3>🛡 Mitigation</h3><div class="nomit">${RT.noMitigation(t)}</div></div>`;
   return `<div class="blk"><h3>🛡 Mitigation <b>${t.mits.length}</b></h3><div class="mits">${t.mits.map(m=>`<div class="mitc"><span class="mid">${esc(m.id)}</span><span class="mnm">${esc(m.name)}</span>${m.usage?`<div class="mu">${linkify(m.usage)}</div>`:''}</div>`).join('')}</div></div>`; }
-function defCol(t){ let h=`<div class="blk"><h3>🛡 D3FEND${t.d3&&t.d3.length?` <b>${t.d3.length}</b>`:''}</h3>`;
-  if(t.d3&&t.d3.length){ h+=t.d3.map(d=>`<div class="d3c"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.id)} ${esc(d.name)}</a>${d.tactic?`<span class="d3t">${esc(d.tactic)}</span>`:''}</div>`).join(''); }
-  else h+=`<div class="d3c">対応する D3FEND 防御技術は本データに紐づきません。検知(Detect)・強化(Harden)・隔離(Isolate)・無害化(Evict) 等の機能面で補完します。</div>`;
+function defCol(t){ const list=RT.d3list(t.d3);
+  let h=`<div class="blk"><h3>🛡 D3FEND${list.length?` <b>${list.length}</b>`:''}</h3>`;
+  if(list.length) h+=`<div class="d3c"><ul class="d3list">${list.map(d=>`<li><span class="d3t">${esc(d.id)}</span> ${esc(d.name)}</li>`).join('')}</ul><a href="${esc(t.d3[0].url)}" target="_blank" rel="noopener">D3FEND の対応表を開く</a></div>`;
+  else h+=`<div class="d3c">この教材のデータには、この技術に対応する D3FEND 防御技術がありません。</div>`;
   return h+`</div>`; }
 
 /* ===== card ===== */
@@ -242,8 +276,8 @@ function card(tech, tac, subs, parent){
     `<span class="chip ph" style="color:${P.hex}">${esc(P.n)}</span>`,
     isSub?`<span class="chip sub">サブテクニック</span>`:`<span class="chip">テクニック</span>`,
     (subs&&subs.length)?`<span class="chip sub">+${subs.length} sub</span>`:'',
-    (tech.mits&&tech.mits.length)?`<span class="chip em">緩和 ${tech.mits.length}</span>`:'',
-    (tech.d3&&tech.d3.length)?`<span class="chip em">D3FEND ${tech.d3.length}</span>`:'',
+    (tech.mits&&tech.mits.length)?`<span class="chip em">緩和 ${tech.mits.length}</span>`:'<span class="chip none">公式の緩和策なし</span>',
+    (tech.d3&&tech.d3.length)?`<span class="chip em">D3FEND ${RT.d3list(tech.d3).length}</span>`:'',
     platChips(tech)].join('');
   const subnote=isSub&&(parent||tech.parentName)?`<div class="subnote">親テクニック <span class="pn">${esc(tech.parent||(parent&&parent.id))} ${esc((parent&&parent.name)||tech.parentName||'')}</span> の具体的手法</div>`:'';
   const svg = bsp || (sc?renderScene(sc):'<div style="padding:26px;color:var(--ink4);font-family:var(--mono);font-size:11px">図 準備中</div>');
@@ -261,7 +295,7 @@ function legendHTML(){ return LEGEND.map(([k,n])=>`<span><i style="background:${
 function buildStrip(){ $('#tacstrip').innerHTML=TACTICS.map((tc,i)=>{ const P=PH(tc);
   return `<button class="dtab" data-tac="${i}" style="--lc:${P.hex}"><span class="dn" style="border-color:${P.hex};color:${P.hex}">${tc.order}</span><span class="dl">${esc(tacName(tc))}</span></button>`; }).join('');
   $('#tacstrip').querySelectorAll('.dtab').forEach(b=>b.addEventListener('click',()=>openTactic(+b.dataset.tac))); }
-function markStrip(i){ $('#tacstrip').querySelectorAll('.dtab').forEach((b,j)=>b.classList.toggle('act',i===j)); }
+function markStrip(i){ const el=$('#tacstrip'); el.querySelectorAll('.dtab').forEach((b,j)=>{ b.classList.toggle('act',i===j); if(i===j) el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2; }); }
 let curTac=0;
 function openTactic(i){ curTac=i; const tc=TACTICS[i]; const P=PH(tc); const tops=groupTechs(tc);
   let nt=0,ns=0; tc.techs.forEach(t=>t.type==='Technique'?nt++:ns++);
@@ -285,7 +319,7 @@ function runSearch(q){ if(!IDX)buildIndex(); q=q.trim().toLowerCase();
   $('#stage').style.display='none'; $('#searchview').style.display=''; $('#searchview').innerHTML=html;
   $('#tacstrip').querySelectorAll('.dtab').forEach(b=>b.classList.remove('act')); window.scrollTo({top:0,behavior:'smooth'}); }
 function jumpToId(id){ for(let i=0;i<TACTICS.length;i++){ if(TACTICS[i].techs.some(t=>t.id===id)){ openTactic(i);
-  setTimeout(()=>{ const el=document.querySelector('.card[data-id="'+id+'"]'); if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'}); },80); return; } } }
+  setTimeout(()=>{ const el=document.querySelector('.card[data-id="'+id+'"]'); if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'instant',block:'start'}); },80); return; } } }
 function init(){ let total=0; const uniq=new Set(); TACTICS.forEach(tc=>tc.techs.forEach(t=>{total++;uniq.add(t.id);}));
   $('#cnt').innerHTML=`<b>${uniq.size}</b> テクニック · ${SCENES&&Object.keys(SCENES).length} 図`;
   buildStrip(); openTactic(0);
@@ -296,7 +330,8 @@ function init(){ let total=0; const uniq=new Set(); TACTICS.forEach(tc=>tc.techs
   window.__gotoId=function(id){ for(let i=0;i<TACTICS.length;i++){ if(TACTICS[i].id===id){ openTactic(i); return; } } jumpToId(id); };
   if(window.XLINK) XLINK.ready();
 }
-if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+// この下で登録する対話型の図（BESPOKE）が最初の描画から出るように、読み込みが終わってから始める
+if(document.readyState!=='loading') setTimeout(init,0); else document.addEventListener('DOMContentLoaded',init);
 
 /* ===================================================================
    LATERAL MOVEMENT INTERACTIVE SCENES

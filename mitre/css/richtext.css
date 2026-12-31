@@ -1,0 +1,17 @@
+/* ===== richtext.css — js/richtext.js が出す文章・一覧の見た目（4画面共通） ===== */
+.cite{color:var(--ink3);font-size:.88em}
+.tk-def code,.sbody code,.mr-u code,.mr-g code,.mc-g code,.adesc code,.mu code,.pdesc code,.tkbody code,.ntxt code{
+  font-family:var(--mono);font-size:.9em;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mr-u,.mr-g,.adesc,.mitc .mu,.mit .mu{white-space:pre-line}
+.tk-def,.sbody,.mr-u,.mr-g,.mc-g,.adesc,.mu,.pdesc,.tkbody{overflow-wrap:anywhere}
+.nomit a,.mit a,.subitem .sbody .nomit a{color:var(--ink)}
+.sect p a{color:var(--clay)}
+.nomit b{color:var(--ink)}
+.d3list{list-style:none;margin:0;padding:8px 0;display:flex;flex-wrap:wrap;gap:6px 14px;white-space:normal;font-size:12px;color:var(--ink2)}
+.d3block .d3list{padding:10px 16px 2px}
+.d3list .d3-id,.d3list .d3t{font-family:var(--mono);font-size:10.5px;color:var(--stone)}
+.chip.none{color:var(--sand);background:var(--sand-d);border-color:var(--sand)}
+.heattrack>i.rate{background:var(--stone)}
+.heatrow .hp small{display:block;font-size:10.5px;color:var(--ink3)}
+.sect .defnote{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.nomark{font-size:10.5px;color:var(--sand);white-space:nowrap}

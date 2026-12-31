@@ -1,4 +1,4 @@
-/* ===== ATT&CK Enterprise v19 — 攻撃ストーリー 2.5D俯瞰ビュー ===== */
+/* ===== ATT&CK Enterprise v20.2 — 攻撃ストーリー 2.5D俯瞰ビュー ===== */
 :root{
   --bg:#1f1e1d; --bg2:#242321; --card:#2a2826; --card2:#32302d; --raise:#3a3733;
   --line:rgba(250,249,245,.14); --line2:rgba(250,249,245,.26);
@@ -112,3 +112,9 @@ details.techs .ti .tid{font-family:var(--mono);font-size:10px;color:var(--stone)
   #spane{position:fixed;left:0;right:0;bottom:118px;top:auto;height:182px;border-left:0;border-top:1px solid var(--line)}
   #sbar .us{display:none}
 }
+@media(max-width:880px){
+  #scanvas{overflow:auto}
+  #story{width:1000px;height:610px}
+  #slegend{display:none}
+}
+@media(max-width:480px){#snow{display:none}}

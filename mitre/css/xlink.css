@@ -25,3 +25,14 @@
   .appbar .brand,#sbar .brand{flex:1 1 100%;min-width:0;border-right:0;padding-right:0}
   .xswitch{flex:1 1 100%}
 }
+/* 統合ビューアの中では、ビューの切り替えは外側のタブが受け持つ */
+.embedded .xswitch{display:none}
+@media(max-width:760px){
+  .embedded .appbar .brand,.embedded #sbar .brand,.appbar .bs{display:none}
+  .appbar .searchwrap{flex:1 1 180px;margin-left:0}
+}
+.dtab.act .dn{color:var(--bg)!important}
+.tech[data-tech],.subitem[data-tech],.card[data-id]{scroll-margin-top:130px}
+@media(max-width:760px){.tech[data-tech],.subitem[data-tech]{scroll-margin-top:220px}.card[data-id]{scroll-margin-top:190px}}
+/* 見出しの高さが変わるため、戦術の帯は固定しない */
+@media(max-width:760px){.appbar~.tacstrip{position:static}.card[data-id]{scroll-margin-top:140px}}

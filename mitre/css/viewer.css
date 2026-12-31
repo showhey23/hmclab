@@ -19,3 +19,14 @@ main#ustage iframe.on{display:block}
 #uload .r{width:36px;height:36px;border-radius:50%;border:3px solid rgba(250,249,245,.26);border-top-color:#e08a68;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(max-width:760px){#unav .us,#uhint{display:none}#utabs button{padding:8px 10px;font-size:12px}#utabs button .tn{display:none}}
+#unav .ub,#unav .us{white-space:nowrap}
+#unav .uback{flex:none;color:#aaa398;text-decoration:none;font-size:12.5px;white-space:nowrap}
+#unav .uback:hover{color:#faf9f5}
+#utabs{min-width:0;overflow-x:auto;scrollbar-width:none}
+@media(max-width:1440px){#uhint{display:none}}
+@media(max-width:760px){
+  #unav{flex-wrap:wrap;height:84px;gap:4px 12px;padding:6px 12px;align-content:center}
+  #unav .brand{border-right:0;padding:0;margin-left:auto}#unav .ub{font-size:12.5px}
+  #utabs{flex:1 1 100%;gap:5px}#utabs button{flex:1 0 auto;padding:8px;font-size:11.5px}#utabs button .td{display:none}
+  main#ustage{top:84px}
+}

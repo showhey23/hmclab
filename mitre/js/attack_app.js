@@ -1,24 +1,16 @@
 "use strict";
-/* MITRE ATT&CK Enterprise v19 — 全体マップ(2D)。雛形：ATLAS 2D。 */
+/* MITRE ATT&CK Enterprise v20.2 — 全体マップ(2D)。雛形：ATLAS 2D。 */
 const DATA = window.__ATTACK_DATA__;
 const TACTICS = DATA.tactics;
 const MITS = DATA.mitigations;
 
 const $ = s => document.querySelector(s);
 const esc = s => (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function linkify(t){ if(t==null) return ''; let s = esc(t);
-  s = s.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, (m,lbl,path)=>`<a href="https://attack.mitre.org${path}" target="_blank" rel="noopener">${lbl}</a>`);
-  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (m,lbl,url)=>`<a href="${url}" target="_blank" rel="noopener">${lbl}</a>`);
-  return s; }
-function firstSentence(t){ if(!t) return '';
-  const clean = String(t).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s+/g,' ').trim();
-  const m = clean.match(/^(.*?[。．\.])\s/); return m ? m[1] : clean.slice(0,120); }
+const linkify = RT.html;
+const firstSentence = t => RT.first(t,1,120);
 
-/* 付録A：表示名正規化（マッチングは raw tc.name のまま） */
-const TACDISP={TA0043:'偵察',TA0042:'リソース開発',TA0001:'初期アクセス',TA0002:'実行',TA0003:'永続化',
-  TA0004:'権限昇格',TA0005:'防御回避',TA0112:'防御機能の妨害',TA0006:'認証情報アクセス',TA0007:'探索',
-  TA0008:'横展開',TA0009:'収集',TA0010:'持ち出し',TA0011:'コマンド&コントロール',TA0040:'影響'};
-function tacName(tc){ return TACDISP[tc.id]||tc.name; }
+const VER = DATA.meta.version;
+function tacName(tc){ return tc.name; }
 
 /* §7.1 フェーズ写像（15戦術・マップ） */
 const PHASE_DEF = [
@@ -35,10 +27,10 @@ function tacStats(tac){ let nt=0,ns=0,withMit=0,total=0,d3=0;
   tac.techs.forEach(t=>{ if(t.type==='Technique') nt++; else ns++; total++;
     if(t.mits && t.mits.length) withMit++; if(t.d3 && t.d3.length) d3++; });
   return {nt,ns,withMit,total,d3}; }
-const G = (()=>{ let tech=new Set(),sub=new Set(),mitLinks=0,d3Links=0,covered=0,total=0;
-  TACTICS.forEach(tc=>tc.techs.forEach(t=>{ if(t.type==='Technique')tech.add(t.id); else sub.add(t.id);
-    total++; if(t.mits.length){covered++;mitLinks+=t.mits.length;} d3Links+=t.d3.length; }));
-  return {tech:tech.size,sub:sub.size,mitLinks,d3Links,covered,total,mits:MITS.length,tactics:TACTICS.length}; })();
+const G = (()=>{ const uniq=new Map(); TACTICS.forEach(tc=>tc.techs.forEach(t=>uniq.set(t.id,t)));
+  const all=[...uniq.values()]; const m=RT.mapping(all); const tech=all.filter(t=>t.type==='Technique').length;
+  return {tech,sub:all.length-tech,total:all.length,mapped:m.mapped,none:m.none,preOnly:m.preOnly,
+    d3:all.filter(t=>t.d3.length).length,mits:MITS.length,tactics:TACTICS.length}; })();
 
 function groupTechs(tac){ const tops=[], byParent={};
   tac.techs.forEach(t=>{ if(t.type==='Sub-Technique'){ (byParent[t.parent]=byParent[t.parent]||[]).push(t); } });
@@ -52,7 +44,7 @@ function buildStrip(){ const el = $('#tacstrip');
       <span class="dn" style="border-color:${ph.c};color:${ph.c}">${tc.order}</span>
       <span class="dl">${esc(tacName(tc))}</span></button>`; }).join('');
   el.querySelectorAll('.dtab').forEach(b=>b.addEventListener('click',()=>openTactic(+b.dataset.tac))); }
-function markStrip(idx){ $('#tacstrip').querySelectorAll('.dtab').forEach((b,i)=>b.classList.toggle('act', i===idx)); }
+function markStrip(idx){ const el=$('#tacstrip'); el.querySelectorAll('.dtab').forEach((b,i)=>{ b.classList.toggle('act', i===idx); if(i===idx) el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2; }); }
 
 function renderHome(){
   const lc = TACTICS.map((tc,i)=>{ const ph=phaseOf(tc); const st=tacStats(tc);
@@ -65,22 +57,22 @@ function renderHome(){
   const legend = PHASES.map(p=>`<span><i class="pd" style="background:${p.c}"></i>${p.name}</span>`).join('');
   $('#view-home').innerHTML = `
   <div class="hero">
-    <div class="eyebrow">MITRE ATT&CK® ENTERPRISE v19</div>
+    <div class="eyebrow">MITRE ATT&CK® ENTERPRISE v${esc(VER)}</div>
     <h1>エンタープライズを狙う攻撃手法と、その防御<span class="en">ADVERSARIAL TACTICS · TECHNIQUES · MITIGATIONS · D3FEND</span></h1>
-    <p class="lead">MITRE ATT&CK は、実世界で観測された攻撃者の挙動を「戦術（目的）× テクニック（手段）」で体系化した知識ベースです。本ガイドは Enterprise v19 の全 ${G.tactics} 戦術・${G.tech} テクニック・${G.sub} サブテクニックを、対応する緩和策（Mitigation）と D3FEND 防御技術とともに日本語で参照できます。</p>
+    <p class="lead">MITRE ATT&CK は、実世界で観測された攻撃者の挙動を「戦術（目的）× テクニック（手段）」で体系化した知識ベースです。本ガイドは Enterprise v${esc(VER)} の全 ${G.tactics} 戦術・${G.tech} テクニック・${G.sub} サブテクニック（合わせて ${G.total}）を、緩和策（Mitigation）と D3FEND 防御技術の対応とともに日本語で参照できます。</p>
   </div>
   <div class="place">
     <div class="stat"><div class="k">TACTICS</div><div class="v">${G.tactics}<small> 戦術</small></div></div>
     <div class="stat"><div class="k">TECHNIQUES</div><div class="v">${G.tech}<small> +${G.sub} sub</small></div></div>
     <div class="stat"><div class="k">MITIGATIONS</div><div class="v">${G.mits}<small> 緩和策</small></div></div>
-    <div class="stat"><div class="k">D3FEND LINKS</div><div class="v">${G.d3Links}<small> 対応</small></div></div>
+    <div class="stat"><div class="k">D3FEND</div><div class="v">${G.d3}<small> 技術に対応あり</small></div></div>
   </div>
   <div class="scope"><span class="ic">▶</span><div>このガイドの<b>使い方</b>：上部タブで「<b>マトリクス</b>（全体俯瞰）」「<b>戦術別</b>（各手法の詳細と緩和策）」「<b>防御マッピング</b>（緩和策→テクニックの対応）」を切替。検索窓でテクニック名・防御策を横断検索できます。</div></div>
 
   <div class="sec-kicker"><span class="num">0</span><div><div class="lbl">READ FIRST · はじめに</div><h2>用語と読み方<span class="jp">Tactics・Techniques・Sub-Techniques と、防御マッピングが示すもの</span></h2></div></div>
-  <p class="lead">このマップは ATT&CK を「攻撃者の目的（戦術）→ その手段（テクニック）→ 具体的な亜種（サブテクニック）」の3階層で整理し、各テクニックに防御の打ち手（Mitigation / D3FEND）を対応づけたものです。まず用語を押さえると、以降の全ビュー（マトリクス・戦術別・防御マッピング）が同じ枠組みで読めます。</p>
+  <p class="lead">このマップは ATT&CK を「攻撃者の目的（戦術）→ その手段（テクニック）→ 具体的な亜種（サブテクニック）」の3階層で整理し、公式の対応がある技術には防御の打ち手（Mitigation / D3FEND）を並べています。まず用語を押さえると、以降の全ビュー（マトリクス・戦術別・防御マッピング）が同じ枠組みで読めます。</p>
   <div class="intro-grid">
-    <div class="idef" style="--iac:var(--clay)"><div class="ik">TACTICS / 戦術</div><h4>攻撃者の目的・段階 <small>なぜ・どの段階</small></h4><p>攻撃者が達成したい狙いを表す最上位の分類。偵察から影響まで攻撃の段階を表す。Enterprise v19 は全15戦術。</p><div class="ex">例：実行・永続化・影響 ／ ID <b>TAxxxx</b></div></div>
+    <div class="idef" style="--iac:var(--clay)"><div class="ik">TACTICS / 戦術</div><h4>攻撃者の目的・段階 <small>なぜ・どの段階</small></h4><p>攻撃者が達成したい狙いを表す最上位の分類。偵察から影響まで攻撃の段階を表す。Enterprise v${esc(VER)} は全${G.tactics}戦術。</p><div class="ex">例：実行・永続化・影響 ／ ID <b>TAxxxx</b></div></div>
     <div class="idef" style="--iac:var(--stone)"><div class="ik">TECHNIQUES / テクニック</div><h4>目的の達成手段 <small>どうやって</small></h4><p>その戦術を実現する具体的な手口。1つの戦術の下に複数ぶら下がる。</p><div class="ex">例：コマンド・スクリプトインタプリタ ／ ID <b>Txxxx</b></div></div>
     <div class="idef" style="--iac:var(--stone)"><div class="ik">SUB-TECHNIQUES / サブテクニック</div><h4>手段の亜種・具体化 <small>どの方式で</small></h4><p>テクニックのより細かい実現方法。親テクニックIDに枝番（.001）を付けて表す。</p><div class="ex">例：PowerShell ／ ID <b>Txxxx.00n</b></div></div>
   </div>
@@ -93,7 +85,7 @@ function renderHome(){
       <div class="ic-step"><div class="k">SUB-TECHNIQUE サブ</div><div class="v">PowerShell</div><div class="i">T1059.001</div></div>
     </div>
   </div>
-  <div class="diagram" style="margin-top:14px"><div class="dt">テクニック → 防御のマッピング（Mitigation と D3FEND）</div><div class="dd">各テクニックには「どう防ぐか」が結びついている。攻撃（赤）の理解が、そのまま防御（緑）の打ち手に変換される。</div>
+  <div class="diagram" style="margin-top:14px"><div class="dt">テクニック → 防御のマッピング（Mitigation と D3FEND）</div><div class="dd">多くのテクニックには、公式に「どう防ぐか」が対応づけられている。対応がないテクニックは検知で補う。</div>
     <div class="imap">
       <div class="ibox atk"><div class="bk">攻撃テクニック</div><div class="bv">T1059 ほか</div><div class="bd">攻撃者の手段</div></div>
       <div class="iarrow">対応づけ<br>→</div>
@@ -102,30 +94,30 @@ function renderHome(){
         <div class="ibox d3f"><div class="bk">⛨ D3FEND 防御技術</div><div class="bv">D3FEND</div><div class="bd">検知・強化・隔離・無害化などの防御機能（どの機能で対処するか）</div></div>
       </div>
     </div>
-    <div class="inote"><b>この2つが示すもの：</b>あるテクニックに対し、<span class="mm">Mitigation（M…）</span>は「組織として何をすべきか（対策方針）」、<span class="dd2">D3FEND</span>は「どの防御機能で対処するか（機能分類：Harden/Detect/Isolate/Evict 等）」を表す。両者は補完関係にあり、攻撃手法ごとに“効く防御”を結びつけることで、攻撃の理解から防御の実装への橋渡しになる。マッピングが空のテクニックは「個別の緩和策が未定義＝上位の予防的統制で守る領域」を意味する。</div>
+    <div class="inote"><b>この2つが示すもの：</b>あるテクニックに対し、<span class="mm">Mitigation（M…）</span>は「組織として何をすべきか（対策方針）」、<span class="dd2">D3FEND</span>は「どの防御機能で対処するか（機能分類：Harden/Detect/Isolate/Evict 等）」を表す。${G.total} 技術のうち ${G.none} には、公式の緩和策がない。OS の標準機能を使う探索などで、予防だけでは止めにくい技術が多い。こうした技術は「予防策は公式に示されていない」と表示する。検知で補う。D3FEND の対応がない技術は、対応の欄を出さない。</div>
   </div>
-  <div class="sec-kicker"><span class="num">1</span><div><div class="lbl">ATTACK LIFECYCLE</div><h2>攻撃ライフサイクル<span class="jp">偵察から影響まで、攻撃は15戦術で進行する（順序≠フェーズ）</span></h2></div></div>
+  <div class="sec-kicker"><span class="num">1</span><div><div class="lbl">ATTACK LIFECYCLE</div><h2>攻撃ライフサイクル<span class="jp">偵察から影響まで、攻撃者の目的を${G.tactics}の戦術で整理する（必ずこの順に進むわけではない）</span></h2></div></div>
   <p class="lead">攻撃者は「準備」から「目的達成」へと段階を進める。各戦術は到達したい目的を表し、その下に複数のテクニック（具体的手段）がぶら下がる。各カードをクリックすると、その戦術のテクニックと緩和策の詳細へ移動する。</p>
   <div class="diagram">
-    <div class="dt">ATT&CK 戦術チェーン（全15戦術）</div>
-    <div class="dd">フェーズ色：準備 → 侵入・アクセス → 内部活動・拡大 → 目的達成。数字は各戦術に属する手法数と、緩和策が定義された手法数。</div>
+    <div class="dt">ATT&CK 戦術チェーン（全${G.tactics}戦術）</div>
+    <div class="dd">フェーズ色：準備 → 侵入・アクセス → 内部活動・拡大 → 目的達成。数字は、各戦術に属する手法の数と、そのうち公式の緩和策がある手法の数。</div>
     <div class="lifecycle">${lc}</div>
     <div class="phaselegend">${legend}</div>
   </div>
 
-  <div class="sec-kicker"><span class="num">2</span><div><div class="lbl">DEFENSE COVERAGE</div><h2>戦術ごとの緩和策カバレッジ<span class="jp">どの段階に防御策が手厚いか／手薄かを一目で把握</span></h2></div></div>
-  <p class="lead">バーは各戦術内で「緩和策（Mitigation）が1つ以上定義されているテクニックの割合」。偵察・リソース開発など組織の管理外で進む段階は緩和策が手薄になりやすく、設計段階での予防的統制が重要になる。</p>
+  <div class="sec-kicker"><span class="num">2</span><div><div class="lbl">MITIGATION MAPPING</div><h2>緩和策の対応づけ率<span class="jp">公式の緩和策が1つ以上ある技術の割合</span></h2></div></div>
+  <p class="lead">計算は「公式の緩和策が1つ以上ある技術の数 ÷ その戦術の技術の数（サブテクニックを含む）」。公式のデータに対応が載っているかどうかを示す数字で、自社の防御がどれだけできているか、対策がどれだけ効くかは表しません。</p>
+  <div class="mapnote"><span class="nic">i</span><div class="ntxt"><b>100% でも予防しやすいとは限りません。</b>偵察とリソース開発は、ほとんどの技術が M1056「侵害前の対策」だけに対応しています。その説明には、組織の管理の外で行われるため予防策では緩和しにくい、と書かれています。表の「M1056 のみ」がその数です。反対に、探索は OS の標準機能を使う技術が多く、公式の緩和策がない技術が目立ちます。全体では ${G.total} 技術のうち ${G.none} に緩和策がありません。</div></div>
   <div class="diagram"><div class="heat">${heatRows()}</div></div>
   `;
   $('#view-home').querySelectorAll('.lcstep').forEach(b=>b.addEventListener('click',()=>openTactic(+b.dataset.tac)));
   $('#view-home').querySelectorAll('.heatrow[data-tac]').forEach(b=>b.addEventListener('click',()=>openTactic(+b.dataset.tac)));
 }
-function heatRows(){ return TACTICS.map((tc,i)=>{ const st=tacStats(tc); const pct = st.total? Math.round(st.withMit/st.total*100):0;
-    const cls = pct>=60?'hi':pct>=30?'mid':'lo';
-    return `<div class="heatrow" data-tac="${i}" style="cursor:pointer">
+function heatRows(){ return TACTICS.map((tc,i)=>{ const st=tacStats(tc), pre=RT.mapping(tc.techs).preOnly; const pct = st.total? Math.round(st.withMit/st.total*100):0;
+        return `<div class="heatrow" data-tac="${i}" style="cursor:pointer">
       <span class="hn"><span class="hi">${tc.order}</span>${esc(tacName(tc))}</span>
-      <div class="heattrack"><i class="${cls}" style="width:${Math.max(pct,3)}%"></i></div>
-      <span class="hp">${st.withMit}/${st.total}・${pct}%</span></div>`; }).join(''); }
+      <div class="heattrack"><i class="rate" style="width:${pct}%"></i></div>
+      <span class="hp">${st.withMit}/${st.total}・${pct}%${pre?`<small>M1056 のみ ${pre}</small>`:''}</span></div>`; }).join(''); }
 
 function renderMatrix(){
   const cols = TACTICS.map((tc,i)=>{ const ph=phaseOf(tc); const tops=groupTechs(tc);
@@ -141,7 +133,7 @@ function renderMatrix(){
       </div>${cells}</div>`; }).join('');
   $('#view-matrix').innerHTML = `
     <div class="sec-kicker"><span class="num">▦</span><div><div class="lbl">ATT&CK MATRIX</div><h2>攻撃マトリクス<span class="jp">戦術（列）× テクニック（セル）の全体俯瞰</span></h2></div></div>
-    <p class="mhint">列＝戦術（攻撃の目的）／セル＝テクニック。<b>●</b> の付いたセルは緩和策が定義済み。セルをクリックすると詳細へ。横スクロールで全15戦術を表示。</p>
+    <p class="mhint">列＝戦術（攻撃の目的）／セル＝テクニック。<b>●</b> の付いたセルは、その技術かサブテクニックに公式の緩和策がある。セルをクリックすると詳細へ。横スクロールで全${G.tactics}戦術を表示。</p>
     <div class="matrix">${cols}</div>`;
   $('#view-matrix').querySelectorAll('.mcell').forEach(b=>b.addEventListener('click',()=>openTactic(+b.dataset.tac, b.dataset.tech)));
 }
@@ -175,7 +167,9 @@ function renderTactic(idx, focusId){
     if(card){ card.open=true; card.scrollIntoView({behavior:'smooth',block:'start'}); markRail(id); } }));
   $('#view-tactic').querySelectorAll('.tech').forEach(t=>t.style.setProperty('--accent',ph.c));
   if(focusId){ const card=$('#view-tactic').querySelector(`details[data-tech="${cssEsc(focusId)}"]`);
-    if(card){ card.open=true; setTimeout(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});},60); markRail(focusId); }
+    if(card){ // サブテクニックは親カードの中にあるので、親を開かないと表示されない
+      const top=card.closest('.tech'); top.open=true; card.open=true;
+      setTimeout(()=>{card.scrollIntoView({behavior:'instant',block:'start'});},60); markRail(top.dataset.tech); }
   } else { markRail(tops[0]?.tech.id); }
 }
 function cssEsc(s){ return (window.CSS&&CSS.escape)?CSS.escape(s):s.replace(/\./g,'\\.'); }
@@ -185,8 +179,9 @@ function platChips(tech){ if(!tech.platforms) return '';
 function techCard(tech, subs, ph, tacId){
   const subBadge = subs.length? `<span class="chip sub">+${subs.length} sub</span>`:'';
   const mitBadge = tech.mits.length? `<span class="chip em">緩和 ${tech.mits.length}</span>`:'';
-  const d3Badge = tech.d3.length? `<span class="chip in">D3FEND ${tech.d3.length}</span>`:'';
-  const mitBlock = renderMits(tech.mits); const d3Block = renderD3(tech.d3);
+  const d3n=RT.d3list(tech.d3).length;
+  const d3Badge = d3n? `<span class="chip in">D3FEND ${d3n}</span>`:'';
+  const mitBlock = renderMits(tech.mits,tech); const d3Block = renderD3(tech.d3);
   const subBlock = subs.length? `<div class="subwrap"><div class="sublbl">サブテクニック</div>${subs.map(s=>subItem(s,tacId)).join('')}</div>`:'';
   return `<details class="tech" data-tech="${esc(tech.id)}" data-name="${esc(tech.name)}">
     <summary>
@@ -194,7 +189,7 @@ function techCard(tech, subs, ph, tacId){
       <div class="tk-main">
         <div class="tk-name">${esc(tech.name)}</div>
         <div class="tk-tease">${esc(firstSentence(tech.desc))}</div>
-        <div class="tk-meta">${platChips(tech)}${subBadge}${mitBadge||'<span class="chip am">緩和策の定義なし</span>'}${d3Badge}</div>
+        <div class="tk-meta">${platChips(tech)}${subBadge}${mitBadge||'<span class="chip am">公式の緩和策なし</span>'}${d3Badge}</div>
       </div>
       <span class="tk-tw">＋</span>
     </summary>
@@ -205,23 +200,27 @@ function techCard(tech, subs, ph, tacId){
     </div>
   </details>`;
 }
-function subItem(s, tacId){ const mit = s.mits.length? renderMits(s.mits):''; const d3 = s.d3.length? renderD3(s.d3):'';
+function subItem(s, tacId){ const mit = renderMits(s.mits,s); const d3 = s.d3.length? renderD3(s.d3):'';
   return `<details class="subitem" data-tech="${esc(s.id)}" data-name="${esc(s.name)}">
     <summary><span class="sn">${esc(s.id)}</span><span class="snm">${esc(s.name)}</span><span class="sx">＋</span></summary>
     <div class="sbody">${linkify(s.desc)}<div class="xjumprow"><button class="xjump toModel" onclick="XLINK.go('models','${s.id}')">🖼 攻撃モデル図</button></div>${mit}${d3}</div></details>`; }
-function renderMits(mits){
-  if(!mits||!mits.length) return `<div class="nomit"><span class="ni">i</span><div>このテクニックには個別の緩和策（Mitigation）が紐づいていません。上位の予防的統制（最小権限・多層防御・入力検証・監視・パッチ適用）で対応します。</div></div>`;
+function renderMits(mits,tech){
+  if(!mits||!mits.length) return `<div class="nomit"><span class="ni">i</span><div>${RT.noMitigation(tech)}</div></div>`;
   const rows = mits.map(m=>`<div class="mitrow">
     <div class="mr-h"><span class="mr-id">${esc(m.id)}</span><span class="mr-n">${esc(m.name)}</span></div>
     ${m.usage?`<p class="mr-u">${linkify(m.usage)}</p>`:''}
     ${m.gen?`<p class="mr-g">${linkify(m.gen)}</p>`:''}</div>`).join('');
   return `<div class="mitblock"><div class="mbh">🛡 Mitigation ／ 緩和策<span class="mc">${mits.length} 件</span></div>${rows}</div>`; }
 function renderD3(d3){ if(!d3||!d3.length) return '';
-  const rows = d3.map(d=>`<div class="d3row"><a href="${esc(d.url)}" target="_blank" rel="noopener"><span class="d3-id">${esc(d.id)}</span> <span class="d3-n">${esc(d.name)}</span></a><span class="d3-t">${esc(d.tactic||'')}</span></div>`).join('');
-  return `<div class="d3block"><div class="d3h">⛨ D3FEND ／ 対応する防御技術<span class="mc">${d3.length} 件</span></div>${rows}</div>`; }
+  const list=RT.d3list(d3);
+  const rows = list.map(d=>`<li><span class="d3-id">${esc(d.id)}</span> ${esc(d.name)}</li>`).join('');
+  return `<div class="d3block"><div class="d3h">⛨ D3FEND ／ 対応する防御技術<span class="mc">${list.length} 件</span></div><ul class="d3list">${rows}</ul>
+    <div class="d3row"><a href="${esc(d3[0].url)}" target="_blank" rel="noopener">D3FEND の対応表を開く</a></div></div>`; }
 
 function renderDefense(){
-  const sorted = [...MITS].sort((a,b)=>b.techs.length-a.techs.length);
+  // 同じ技術が戦術の数だけ入っているため、技術 ID で1回にまとめる
+  const uniqTechs = m => [...new Map(m.techs.map(t=>[t.id,t])).values()];
+  const sorted = MITS.map(m=>({...m,techs:uniqTechs(m)})).sort((a,b)=>b.techs.length-a.techs.length);
   const cards = sorted.map(m=>{
     const cov = m.techs.map(t=>{ const idx = TACTICS.findIndex(tc=>tc.name===t.tac);
       return `<button class="covchip" data-tac="${idx}" data-tech="${esc(t.id)}"><span class="cc-id">${esc(t.id)}</span>${esc(t.name)}</button>`; }).join('');
@@ -230,9 +229,9 @@ function renderDefense(){
       ${m.gen?`<div class="mc-g">${linkify(m.gen)}</div>`:''}
       <div class="mc-cov"><div class="mc-covh">対応テクニック <b>${m.techs.length}</b> 件</div><div class="covchips">${cov}</div></div></div>`; }).join('');
   $('#view-defense').innerHTML = `
-    <div class="sec-kicker"><span class="num">🛡</span><div><div class="lbl">MITIGATIONS → TECHNIQUES</div><h2>防御マッピング<span class="jp">各緩和策がどの攻撃テクニックを抑止するか</span></h2></div></div>
-    <p class="lead">ATT&CK の緩和策（Mitigation）は攻撃テクニックに対する予防・検知・対応策の集合です。下のカードは緩和策ごとに「カバーするテクニック」を対応件数順に並べています。チップをクリックすると該当テクニックの詳細へ移動します。多くのテクニックには D3FEND の防御技術も別途対応づけられています（戦術別ビューで確認）。</p>
-    <div class="mapnote"><span class="nic">i</span><div class="ntxt"><b>読み方：</b>対応テクニック数が多い緩和策ほど「広く効く土台的な防御」。少数精鋭の緩和策は特定の攻撃に対するピンポイントな統制です。両者を組み合わせて多層防御を構成します。</div></div>
+    <div class="sec-kicker"><span class="num">🛡</span><div><div class="lbl">MITIGATIONS → TECHNIQUES</div><h2>防御マッピング<span class="jp">各緩和策がどの攻撃テクニックに対応づけられているか</span></h2></div></div>
+    <p class="lead">ATT&CK の緩和策（Mitigation）は攻撃テクニックの成功を防ぐために使える、考え方や技術の分類です。下のカードは、緩和策ごとに対応するテクニックを件数の多い順に並べています。同じ技術が複数の戦術にある場合も1件と数えます。チップをクリックすると該当テクニックの詳細へ移動します。多くのテクニックには D3FEND の防御技術も別途対応づけられています（戦術別ビューで確認）。</p>
+    <div class="mapnote"><span class="nic">i</span><div class="ntxt"><b>読み方：</b>件数は公式のデータで対応づけられた技術の数です。効果の大きさや優先順位を示すものではありません。たとえば M1056「侵害前の対策」は件数が多いですが、公式の説明では、対応する技術は予防策で緩和しにくいとされています。各技術の説明と自社の環境に照らして選びます。</div></div>
     <div class="mitgrid">${cards}</div>`;
   $('#view-defense').querySelectorAll('.covchip').forEach(b=>b.addEventListener('click',()=>{ const idx=+b.dataset.tac; if(idx>=0) openTactic(idx,b.dataset.tech); }));
 }
@@ -240,13 +239,13 @@ function renderDefense(){
 let SEARCH_INDEX=null;
 function buildIndex(){ SEARCH_INDEX=[];
   TACTICS.forEach((tc,i)=>tc.techs.forEach(t=>{
-    SEARCH_INDEX.push({tacIdx:i, tac:tacName(tc), id:t.id, name:t.name, type:t.type, desc:t.desc,
-      hay:(t.id+' '+t.name+' '+(t.desc||'')+' '+(t.platforms||'')+' '+t.mits.map(m=>m.name+' '+(m.usage||'')).join(' ')+' '+t.d3.map(d=>d.id+d.name).join(' ')).toLowerCase()}); })); }
+    SEARCH_INDEX.push({tacIdx:i, tac:tacName(tc), id:t.id, name:t.name, type:t.type, desc:t.desc, none:!t.mits.length,
+      hay:(t.id+' '+t.name+' '+(t.desc||'')+' '+(t.platforms||'')+' '+t.mits.map(m=>m.id+' '+m.name+' '+(m.usage||'')).join(' ')+' '+t.d3.map(d=>d.id+d.name).join(' ')+(t.mits.length?'':' 緩和策なし')).toLowerCase()}); })); }
 function runSearch(q){ if(!SEARCH_INDEX) buildIndex(); q=q.trim().toLowerCase();
   if(!q){ showView(currentView==='search'?'home':currentView); return; }
   const terms=q.split(/\s+/); const hits=SEARCH_INDEX.filter(it=>terms.every(t=>it.hay.includes(t)));
   const items=hits.slice(0,200).map(h=>`<button class="sritem" data-tac="${h.tacIdx}" data-tech="${esc(h.id)}">
-    <div class="sr-top"><span class="sr-id">${esc(h.id)}</span><span class="sr-tac">${esc(h.tac)}</span>${h.type==='Sub-Technique'?'<span class="chip sub">sub</span>':''}<span class="sr-n">${esc(h.name)}</span></div>
+    <div class="sr-top"><span class="sr-id">${esc(h.id)}</span><span class="sr-tac">${esc(h.tac)}</span>${h.type==='Sub-Technique'?'<span class="chip sub">sub</span>':''}<span class="sr-n">${esc(h.name)}</span>${h.none?'<span class="chip am">公式の緩和策なし</span>':''}</div>
     <div class="sr-d">${esc(firstSentence(h.desc))}</div></button>`).join('');
   $('#view-search').innerHTML = `
     <div class="sec-kicker"><span class="num">⌕</span><div><div class="lbl">SEARCH</div><h2>検索結果<span class="jp">「${esc(q)}」にマッチするテクニック・緩和策</span></h2></div></div>

@@ -4,8 +4,7 @@ const DATA = window.__ATTACK_DATA__;
 const TACTICS = DATA.tactics;            // 16, ordered
 const MITS = DATA.mitigations;
 const NTAC = TACTICS.length;
-const TACDISP={TA0043:'偵察',TA0042:'リソース開発',TA0001:'初期アクセス',TA0002:'実行',TA0003:'永続化',TA0004:'権限昇格',TA0005:'防御回避',TA0112:'防御機能の妨害',TA0006:'認証情報アクセス',TA0007:'探索',TA0008:'横展開',TA0009:'収集',TA0010:'持ち出し',TA0011:'コマンド&コントロール',TA0040:'影響'};
-function tacName(tc){return TACDISP[tc.id]||tc.name;}
+function tacName(tc){return tc.name;}
 const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* ===================== TOKENS ===================== */
@@ -38,8 +37,8 @@ const NARR = {
  4:'侵害したエンドポイント上で、コマンド/スクリプトや悪性コードを実行する。',
  5:'再起動や資格情報変更後も足場を維持する常駐機構を仕込む。',
  6:'より高い権限（管理者/SYSTEM）を奪い、内部での行動範囲を広げる。',
- 7:'EDR/AV/ログを回避・無効化し、攻撃を隠蔽して継続する。',
- 8:'セキュリティツール・ログ・バックアップを停止/改ざんし、検知と復旧を妨げる。',
+ 7:'正規の動作に紛れ込み、難読化や偽装で活動を目立たなくする。',
+ 8:'セキュリティツールやログを止めたり改ざんしたりし、防御側の検知と対応を妨げる。',
  9:'LSASS/SAM や AD から認証情報を窃取する——認証基盤が狙われる。',
  10:'内部のホスト・アカウント・ネットワーク構成を列挙し、価値ある到達点を探す。',
  11:'窃取した資格情報でホスト間を渡り歩き、認証基盤やデータへ近づく。',
@@ -52,12 +51,8 @@ const NARR = {
 /* ===================== helpers ===================== */
 const $ = s=>document.querySelector(s);
 const esc = s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function linkify(t){ if(t==null)return''; let s=esc(t);
-  s=s.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g,(m,l,p)=>`<a href="https://attack.mitre.org${p}" target="_blank" rel="noopener">${l}</a>`);
-  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,(m,l,u)=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`);
-  return s; }
-function firstSentence(t){ if(!t)return''; const c=String(t).replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\s+/g,' ').trim();
-  const m=c.match(/^(.*?[。．\.])\s/); return m?m[1]:c.slice(0,90); }
+const linkify = RT.html;
+const firstSentence = t => RT.first(t,1,90);
 function tacStats(tc){ let nt=0,ns=0,wm=0; tc.techs.forEach(t=>{t.type==='Technique'?nt++:ns++; if(t.mits.length)wm++;}); return {nt,ns,wm,tot:tc.techs.length}; }
 function tacHasMit(tc){ return tc.techs.some(t=>t.mits.length); }
 function groupTechs(tc){ const tops=[],byP={}; tc.techs.forEach(t=>{if(t.type==='Sub-Technique')(byP[t.parent]=byP[t.parent]||[]).push(t);});
@@ -346,8 +341,8 @@ function openPanel(tc){
   let html=`<div class="pdesc">${linkify(tc.desc)}</div>`;
   html+=`<div class="psub-h">テクニックと緩和策 <b>${tops.length}</b></div>`;
   tops.forEach(({tech,subs})=>{
-    const mit=renderMit(tech.mits); const d3=renderD3(tech.d3);
-    const subHtml=subs.length?`<div class="sub">${subs.map(s=>`<div style="margin-bottom:6px"><span class="sn">${esc(s.id)}</span> <span class="snm">${esc(s.name)}</span>${s.mits.length?renderMit(s.mits):''}</div>`).join('')}</div>`:'';
+    const mit=renderMit(tech.mits,tech); const d3=renderD3(tech.d3);
+    const subHtml=subs.length?`<div class="sub">${subs.map(s=>`<div style="margin-bottom:6px"><span class="sn">${esc(s.id)}</span> <span class="snm">${esc(s.name)}</span>${s.mits.length?renderMit(s.mits,s):'<span class="chip am">公式の緩和策なし</span>'}</div>`).join('')}</div>`:'';
     html+=`<details class="tk" data-tid="${esc(tech.id)}"><summary><span class="tkid">${esc(tech.id)}</span><span class="tknm">${esc(tech.name)}</span><span class="tkx">＋</span></summary>
       <div class="tkbody"><button class="modelbtn" data-mid="${esc(tech.id)}">🖼 攻撃モデル図を見る →</button>${linkify(tech.desc)}
       ${subs.length?`<div style="margin-top:8px"><span class="chip">サブ ${subs.length}</span></div>`:''}
@@ -359,9 +354,9 @@ function openPanel(tc){
   $('#panel').classList.add('open');
   buildTacticTree(tc);
 }
-function renderMit(mits){ if(!mits||!mits.length)return `<div class="mit" style="border-color:rgba(217,189,132,.3);background:var(--sand-d)"><div class="mh" style="color:var(--sand)">緩和策の定義なし</div><div style="font-size:11.5px;color:#e6d5b4">上位の予防的統制（提供面の最小化・入力検証・監視）で対応。</div></div>`;
+function renderMit(mits,t){ if(!mits||!mits.length)return `<div class="mit" style="border-color:rgba(217,189,132,.3);background:var(--sand-d)"><div class="mh" style="color:var(--sand)">公式の緩和策なし</div><div style="font-size:11.5px;color:#e6d5b4">${RT.noMitigation(t)}</div></div>`;
   return `<div class="mit"><div class="mh">🛡 Mitigation ／ 緩和策（${mits.length}）</div>${mits.map(m=>`<div style="margin-bottom:7px"><span class="mid">${esc(m.id)}</span> <span class="mnm">${esc(m.name)}</span>${m.usage?`<div class="mu">${linkify(m.usage)}</div>`:''}</div>`).join('')}</div>`; }
-function renderD3(d3){ if(!d3||!d3.length)return''; return `<div class="d3"><div class="d3h">⛨ D3FEND 防御技術</div>${d3.map(d=>`<div><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.id)} ${esc(d.name)}</a></div>`).join('')}</div>`; }
+function renderD3(d3){ if(!d3||!d3.length)return''; return `<div class="d3"><div class="d3h">⛨ D3FEND 防御技術</div><ul class="d3list">${RT.d3list(d3).map(d=>`<li>${esc(d.id)} ${esc(d.name)}</li>`).join('')}</ul><a href="${esc(d3[0].url)}" target="_blank" rel="noopener">D3FEND の対応表を開く</a></div>`; }
 
 /* ===================== playback state machine ===================== */
 let curStep=0, playing=false, lastAdvance=0, speed=1, stepDur=2600;
@@ -400,7 +395,8 @@ function focusStep(idx,instant){
   const rep=groupTechs(tc)[0];
   $('#narTech').textContent=rep?`代表: ${rep.tech.id} ${rep.tech.name}`:'';
   $('#narTitle').textContent=`${PHASE_OF(idx)}フェーズ — ${zn.name}`;
-  $('#narBody').innerHTML = esc(NARR[idx]||'') + (blocked?` <span style="color:var(--ok)">🛡 この段階には緩和策が定義されています（防御で抑止可能）。</span>`:(tacHasMit(tc)?'':` <span style="color:var(--sand)">⚠ 個別の緩和策が手薄な領域です。</span>`));
+  const st3=tacStats(tc);
+  $('#narBody').innerHTML = esc(NARR[idx]||'') + (blocked?` <span style="color:var(--ok)">🛡 ${st3.tot} 技術のうち ${st3.wm} に公式の緩和策があります。</span>`:(tacHasMit(tc)?'':` <span style="color:var(--sand)">公式の緩和策がない段階です。検知で補います。</span>`));
   // shield flash
   if(blocked && A.shield){ A.shield.visible=true; A.shield.userData.flash=1; }
   // timeline

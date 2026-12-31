@@ -7,6 +7,7 @@
   var FILES={map:'map.html', models:'scenes.html', td:'topology-3d.html'};
   var LABELS=[['map','🗺 全体マップ'],['models','🖼 攻撃モデル図'],['td','🛰 攻撃ストーリー']];
   var inViewer=false; try{ inViewer = window.top!==window; }catch(e){ inViewer=true; }
+  if(inViewer) document.documentElement.classList.add('embedded');
   var curView=null, pending=null;
   function apply(id){ if(!id) return;
     if(typeof window.__gotoId==='function'){ try{ window.__gotoId(id); }catch(e){} pending=null; }

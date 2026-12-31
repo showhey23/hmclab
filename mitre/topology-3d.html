@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MITRE ATT&CK v19 攻撃ストーリー（2.5D俯瞰）</title>
+<title>MITRE ATT&CK v20.2 攻撃ストーリー（2.5D俯瞰）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -10,10 +10,12 @@
 <link rel="stylesheet" href="css/story.css">
 <link rel="stylesheet" href="css/xlink.css">
 <script src="js/xlink.js"></script>
+<link rel="stylesheet" href="css/richtext.css">
+<script src="js/richtext.js"></script>
 </head>
 <body>
 <header id="sbar">
-  <div class="brand"><div class="ub"><b>MITRE ATT&amp;CK</b> v19 · 攻撃ストーリー</div><div class="us">ATTACK PATH · 2.5D OVERHEAD</div></div>
+  <div class="brand"><div class="ub"><b>MITRE ATT&amp;CK</b> v20.2 · 攻撃ストーリー</div><div class="us">ATTACK PATH · 2.5D OVERHEAD</div></div>
   <div class="xswitch" data-cur="td"></div>
   <div class="btns">
     <button class="sbtn kill" id="btnKill">⚡ クラウンジュエルへの最短路</button>
@@ -27,9 +29,7 @@
       <span><i style="background:#f0868f"></i>攻撃パス：侵害済み</span>
       <span><i style="background:#f0868f;height:5px"></i>現在地（点滅）</span>
       <span><i style="background:#928b81;height:2px"></i>未到達</span>
-      <span><i class="dot" style="background:#8dbe9c"></i>防御ゲート 堅牢</span>
-      <span><i class="dot" style="background:#d9bd84"></i>手薄</span>
-      <span><i class="dot" style="background:#f0868f"></i>弱点</span>
+      <span><i style="background:#bdb7ad;height:5px"></i>緩和策の対応づけ率（防御の強さではない）</span>
       <span>⌖ 現在地 ／ ピン＝戦術</span>
     </div>
   </main>
@@ -60,10 +60,10 @@
 
 <script>(function(){
   var FAIL=function(msg){var e=document.getElementById("dataerr");if(e){e.style.display="flex";e.querySelector(".m").textContent=msg;}};
-  fetch("data/attack_v19_data.json",{cache:"force-cache"})
+  fetch("data/attack_v20_data.json")
    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
    .then(function(d){window.__ATTACK_DATA__=d;var s=document.createElement("script");s.src="js/attack_story_app.js";
      s.onerror=function(){FAIL("アプリ(js/attack_story_app.js)の読み込みに失敗しました。");};document.body.appendChild(s);})
-   .catch(function(err){FAIL("データ(data/attack_v19_data.json)の取得に失敗しました："+err.message+" ／ file:// では動作しません。GitHub Pages 等の HTTP 配信でご利用ください。");});
+   .catch(function(err){FAIL("データ(data/attack_v20_data.json)の取得に失敗しました："+err.message+" ／ file:// では動作しません。GitHub Pages 等の HTTP 配信でご利用ください。");});
 })();</script>
 </body></html>

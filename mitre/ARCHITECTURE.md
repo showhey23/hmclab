@@ -1,4 +1,4 @@
-  # mitre/ 構成と保守ガイド（ATT&CK Enterprise v19 ビューア）
+  # mitre/ 構成と保守ガイド（ATT&CK Enterprise v20.2 ビューア）
 
 本番（GitHub Pages・HTTP配信）向けに、**データ／コード／スタイルを分離**した構成。
 旧版は HTML にデータ(8MB)を埋め込み、`viewer.html` で3重（25MB）に重複していた。現構成は共有データを `fetch()` で1回だけ取得し、ブラウザにキャッシュさせる。
@@ -12,28 +12,33 @@ mitre/
 ├─ map.html                A 全体マップ(2D)
 ├─ topology-3d.html        B 攻撃ストーリー（2.5D俯瞰）= 主表示
 ├─ topology-3d-free.html   B-副次 3D自由視点（Three.js r128・WebGL）
-├─ scenes.html             C 全テクニック アーキ攻撃モデル図（全586）
+├─ scenes.html             C 全テクニック アーキ攻撃モデル図
 ├─ css/
 │  ├─ index.css            ポータル用
 │  ├─ map.css / scenes.css / viewer.css
 │  ├─ story.css            攻撃ストーリー(2.5D)用
+│  ├─ richtext.css         richtext.js の出力の見た目
 │  └─ topology.css         3D自由視点(副次)用
 ├─ js/
+│  ├─ richtext.js               文章表示（リンク・コード・引用）と集計の共通部品。4画面が使う
+│  ├─ xlink.js                  画面間の移動
 │  ├─ attack_app.js              2Dロジック
 │  ├─ attack_story_app.js        攻撃ストーリー2.5D（レイヤー/攻撃パス/防御ゲート/フェーズ/最短路）
 │  ├─ attack3d_app.js            3D自由視点(副次)ロジック
-│  └─ attack_scene_full_app.js   586図ロジック
+│  └─ attack_scene_full_app.js   全テクニックの図のロジック
+├─ scripts/
+│  └─ verify-data.py       データと公式 STIX の照合
 └─ data/
-   └─ attack_v19_data.json  正規化データ（唯一の真実・全ページ共有）
+   └─ attack_v20_data.json  正規化データ（唯一の真実・全ページ共有）
 ```
 
 ## 攻撃ストーリービュー（topology-3d.html）
 
 「外部圏→境界→エンドポイント→内部NW→認証基盤(AD/DC/IdP)→クラウンジュエル」の6レイヤーを2.5D俯瞰で固定表示。
 15戦術ピンを各レイヤー上に配置し、赤い攻撃パス（侵害済み/現在地/未到達で色・透明度を変化）で接続。
-レイヤー間には防御ゲート（緩和被覆%で緑/黄/赤）。右ペインは選択戦術の「何が起きているか／攻撃者の狙い／見えるログ・テレメトリ／有効な防御」。
+レイヤー間のゲートは、次の層の技術のうち公式の緩和策があるものの割合を示す。防御の強さではないため、色で良し悪しを付けない。右ペインは選択戦術の「何が起きているか／攻撃者の狙い／見えるログ・テレメトリ／対応する緩和策」。
 下部タイムラインは6フェーズ（準備/侵入/端末支配/ID侵害/内部探索・横展開/目的達成）でグルーピング。
-「クラウンジュエルへの最短路」で主攻撃パスと最弱の防御ゲートを提示。3D自由視点・階層ツリー・技術詳細は副次（上部ボタン／右ペイン折りたたみ）。
+「クラウンジュエルへの最短路」で攻撃経路の一例と、緩和策の対応づけが最も少ない層を提示。3D自由視点・階層ツリー・技術詳細は副次（上部ボタン／右ペイン折りたたみ）。
 
 ## 3ビューの独立＋相互連関（xlink）
 
@@ -49,7 +54,7 @@ mitre/
 
 ## 読み込みフロー
 
-各ページは `<script>` ブートストラップで `data/attack_v19_data.json` を `fetch`（`cache:"force-cache"`）し、`window.__ATTACK_DATA__` に格納してから対応する `js/*.js` を動的読込。失敗時は `#dataerr` オーバーレイで案内。
+各ページは `<script>` ブートストラップで `data/attack_v20_data.json` を `fetch`し、`window.__ATTACK_DATA__` に格納してから対応する `js/*.js` を動的読込。失敗時は `#dataerr` オーバーレイで案内。
 `viewer.html` は3ページを iframe `src=` で遅延ロードし、同一オリジンの `postMessage`（`goModel`／`scrollTo`）で「3D→攻撃モデル図」へ横断ジャンプ。
 
 ## 攻撃モデル図の描画方式（scenes.html）
@@ -89,14 +94,41 @@ mitre/
 | `credential-material` | T1003・T1558・T1539 | 未実装（CURATED で対応中） |
 | `process-memory` | T1055・T1134・T1574 | 未実装 |
 | `persistence-autostart` | T1053・T1543・T1547 | 未実装 |
-| `defense-evasion` | T1562・T1070・T1036 | 未実装 |
+| `stealth` | T1070・T1036 | 未実装 |
 | `discovery-enumeration` | T1018・T1087・T1069 | 未実装 |
 | `collection-exfiltration` | T1005・T1041・T1048 | 未実装 |
 | `cloud-identity` | T1078・T1136・T1530 | 未実装 |
 
+## データの内容（v20.2）
+
+- 出典は公式の STIX（`enterprise-attack-20.2.json`、https://github.com/mitre-attack/attack-stix-data 、2026-12-31 取得）。
+- 15戦術、706技術（テクニック227・サブテクニック479）、緩和策44、技術と緩和策の対応1,477件。
+- `meta` に `version` `released` `checked` `source` を持つ。JS が作る画面の版と件数は、`meta` と配列から求める。HTML に直接書いた版は、更新時に手で直す（`index.html` は件数も）。
+- `tactics` の並びは公式マトリクスの順（13 = コマンド＆コントロール、14 = 持ち出し）。`LAYER_OF` などの表はこの順を前提にしている。
+- 複数の戦術に属する技術は、戦術ごとに同じ内容で入っている。`mitigations[].techs` も戦術ごとに1件ずつある。数えるときは技術 ID でまとめる。
+- `d3` は1件に複数の D3FEND 技術が「; 」区切りで入る。`RT.d3list()` で分ける。
+- 戦術名は TA0005 =「ステルス」、TA0112 =「防御機能の妨害」。前者は紛れ込みと隠蔽、後者は防御の仕組みへの直接の干渉で、公式の定義が分かれている。
+
+### 緩和策がない技術
+
+111技術には公式の緩和策がない。`mits` は空配列にし、画面では `RT.noMitigation()` の文（予防策は公式に示されていない。検知で補う）と公式ページへのリンクを出す。
+空にしないで推測の対策を書き足さないこと。
+
+### 緩和策の対応づけ率
+
+「公式の緩和策が1つ以上ある技術の数 ÷ 技術の数」。防御の強さや実装の進み具合ではない。`RT.mapping()` だけで計算する。
+偵察とリソース開発は M1056「侵害前の対策」だけに対応する技術が多く、100% でも予防しやすいわけではない。画面にもこの説明を出している。
+
+### 次の版に上げるとき
+
+1. 新旧の STIX を比べ、追加・変更・廃止（`revoked-by`）を確かめる。
+2. データを作り、ID・戦術・親子・プラットフォーム・URL・緩和策の関係が STIX と一致することを `scripts/verify-data.py` で検査する。説明文のリンク先と引用も英語と比べる。
+3. ファイル名を変えて置き、4つの HTML の `fetch` 先と版の表記を直す。旧ファイルを消す。
+4. 追加された技術の図を `CURATED` に書く。`index.html` の「v20 で変わったこと」を書き換える。
+
 ## 改修の入口（どこを直すか）
 
-- データ更新（テクニック追加・記述変更）→ `data/attack_v19_data.json` を差し替えるだけ。全ページに反映。
+- データ更新（テクニック追加・記述変更）→ `data/attack_v20_data.json` を差し替える。手順は「次の版に上げるとき」。
 - 図のレイアウト／注記ロジック → `js/attack_scene_full_app.js`（戦術別レイアウト・note生成）。
 - インタラクティブ図解のステップ・ノード・検知情報 → 同ファイル末尾の `LATERAL_DATA[id]` を編集。
 - インタラクティブ図解のスタイル → `css/scenes.css` 末尾の `.lm-*` セレクタ群。
@@ -106,7 +138,7 @@ mitre/
 ## 注意
 
 - `file://` 直開きでは `fetch` がCORSで失敗する。**HTTP配信（GitHub Pages 等）で利用**すること（リポジトリ直下に `.nojekyll` あり）。
-- `data/attack_v19_data.json` は約8MB（日本語のためgzipで大幅圧縮される）。GitHub Pages は自動gzipに対応。
+- `data/attack_v20_data.json` は約8.7MB（日本語のためgzipで大幅圧縮される）。GitHub Pages は自動gzipに対応。
 - 完全自己完結のオフライン単体版（データ埋め込みHTML）は別途 `MITRE ATT&CK - D3FEND` 作業フォルダに保管。
 
-> 出典：MITRE ATT&CK（attack.mitre.org・v19）／ MITRE D3FEND。ATT&CK® は The MITRE Corporation の商標。
+> 出典：MITRE ATT&CK（attack.mitre.org・v20.2）／ MITRE D3FEND。ATT&CK® は The MITRE Corporation の商標。
