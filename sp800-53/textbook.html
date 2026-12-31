@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP 800-53 の教科書</title>
+<meta name="description" content="SP 800-53 の基礎と20ファミリーを、押さえる統制、点検の問い、間違えやすい点、ほかの枠組みとの対応で解説。">
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/sp800-53.css">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<header class="bar"><a href="../index.html">← トップ</a><a class="name" href="index.html">NIST SP 800-53</a><nav aria-label="SP 800-53 の教材"><a href="index.html">概要</a><a href="textbook.html" aria-current="page">教科書</a><a href="diagrams.html">図解</a><a href="controls.html">統制の検索</a></nav></header>
+<div class="book">
+<nav class="toc" id="toc" aria-label="章"></nav>
+<main>
+<label class="pick">章を選ぶ<select id="pick"></select></label>
+<article class="leaf" id="leaf" tabindex="-1"></article>
+</main>
+</div>
+<template id="basics">
+<h1>基礎<small>20ファミリーを読む前に</small></h1>
+<p class="lead">SP 800-53 は、上から順に全部やるための一覧ではありません。守るものに合わせて選び、値を決め、効いているかを確かめる。その材料を集めたカタログです。</p>
+<h2>統制と拡張</h2>
+<p>「AC-2」のような番号が<b>統制</b>です。「AC-2(3)」のようにかっこが付くものは<b>拡張</b>で、元の統制に機能を足すか、強くします。拡張を選ぶときは、元の統制も一緒に選びます。</p>
+<p>拡張の番号は区別のために付いているだけで、強さや優先順位を表しません。廃止された番号は、ほかの統制に使い回されません。</p>
+<h2>組織が決める値</h2>
+<p>要求文の [Assignment: …] は、組織が値を入れる場所です。例えば「何日以内にアカウントを無効にするか」は、カタログではなく自分たちが決めます。[Selection: …] は、示された選択肢から選びます。値を決めないままでは、できているかどうかを評価できません。</p>
+<h2>誰が実装するか</h2>
+<div class="scroll"><table class="rows"><thead><tr><th scope="col">方式</th><th scope="col">内容</th><th scope="col">例</th></tr></thead><tbody>
+<tr><th scope="row">共通（common）</th><td>一度実装し、複数のシステムが引き継ぐ。</td><td>データセンターの入退室管理</td></tr>
+<tr><th scope="row">システム固有（system-specific）</th><td>そのシステムの責任者が実装する。</td><td>アプリの入力の検証</td></tr>
+<tr><th scope="row">ハイブリッド（hybrid）</th><td>一部を引き継ぎ、残りをシステムで実装する。</td><td>全社の対応計画に、システムごとの手順を足す</td></tr>
+</tbody></table></div>
+<p class="note">例はこのノートで考えたものです。クラウドを使う場合は、事業者から何を引き継ぎ、自分で何をするかを、統制ごとに分けて書きます。</p>
+<h2>影響度とベースライン</h2>
+<p>まず、機密性・完全性・可用性のそれぞれについて、失われたときの影響を見積もります。FIPS 199 では、限定的なら Low、深刻なら Moderate、重大または壊滅的なら High です。三つのうち最も高いものを、システムの影響度とします。</p>
+<p>影響度に応じて、SP 800-53B の Low・Moderate・High のベースラインを選びます。プライバシーベースラインは、影響度に関係なく適用します。</p>
+<p>どのベースラインにもない統制は、不要だという意味ではありません。必要かどうかを、組織が調整の中で判断します。</p>
+<h2>ベースラインの調整</h2>
+<p>ベースラインは出発点です。SP 800-53B は、次の作業を調整として挙げています。</p>
+<ul><li>共通の統制を決める。</li><li>適用する範囲を考える（該当する技術がなければ外す、など）。</li><li>そのまま実装できないときの、代わりの統制を選ぶ。</li><li>組織が決める値を入れる。</li><li>足りない統制や拡張を加える。</li><li>実装に必要な情報を書き足す。</li></ul>
+<p>外した統制は、理由と一緒に計画へ残します（PL-2、PL-11）。</p>
+<h2>効いているかを確かめる</h2>
+<p>SP 800-53A は、確かめる方法を三つに分けています。文書や設定を調べる（examine）、担当者に聞く（interview）、実際に動かす（test）です。結果は、項目ごとに「満たしている」か「満たしていない点がある」で書きます。</p>
+<h2>全体の流れ</h2>
+<p>統制を選ぶ作業は、SP 800-37 Rev. 2 のリスクマネジメントフレームワーク（RMF）の一部です。準備、分類、選択、実装、評価、認可、監視の七つのステップがあり、<a href="diagrams.html#rmf">図解</a>で統制との対応を見られます。</p>
+<h2>よくある誤解</h2>
+<div class="scroll"><table class="rows"><thead><tr><th scope="col">誤解</th><th scope="col">実際</th></tr></thead><tbody>
+<tr><th scope="row">High なら全部の統制が入る</th><td>High は370件。1,014件の半分に届きません。</td></tr>
+<tr><th scope="row">多要素認証は Moderate から</th><td>特権・非特権とも Low から入ります（IA-2(1)、IA-2(2)）。</td></tr>
+<tr><th scope="row">パッチは30日以内と書いてある</th><td>期限は組織が決めます（SI-2）。</td></tr>
+<tr><th scope="row">CMMC は SP 800-53 が基準</th><td>レベル2の基準は SP 800-171 Rev. 2 です。</td></tr>
+</tbody></table></div>
+<p class="note">この章の出典：SP 800-53 Rev. 5 2章、SP 800-53B 2章・3章、SP 800-53A Rev. 5 2.4、FIPS 199、FIPS 200、SP 800-37 Rev. 2 2.2、32 CFR § 170.14。URL は<a href="index.html#source">概要の出典</a>にあります。</p>
+</template>
+<script src="js/common.js"></script>
+<script src="js/families.js"></script>
+<script src="js/textbook.js"></script>
+</body>
+</html>

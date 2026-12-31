@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP 800-53 の統制の検索</title>
+<meta name="description" content="SP 800-53 Rev. 5 Release 5.2.0 の統制と拡張1,014件を、番号、日本語名、要点、ベースライン、CSF 2.0 や ISO/IEC 27001 の番号で検索。">
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/sp800-53.css">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<header class="bar"><a href="../index.html">← トップ</a><a class="name" href="index.html">NIST SP 800-53</a><nav aria-label="SP 800-53 の教材"><a href="index.html">概要</a><a href="textbook.html">教科書</a><a href="diagrams.html">図解</a><a href="controls.html" aria-current="page">統制の検索</a></nav></header>
+<main class="page">
+<h1>統制の検索</h1>
+<p class="lead">番号（AC-2、ac-02(3)）、日本語や英語の言葉、CSF 2.0 の番号（PR.AA-05）、ISO/IEC 27001 の番号（A.8.8）で探せます。</p>
+<form class="find" id="form" role="search">
+<label>探す言葉<input id="q" type="search" autocomplete="off" placeholder="例：バックアップ"></label>
+<label>ファミリー<select id="fam"><option value="">すべて</option></select></label>
+<label>ベースライン<select id="base"><option value="">すべて</option><option value="L">Low</option><option value="M">Moderate</option><option value="H">High</option><option value="P">プライバシー</option><option value="none">どれにもない</option></select></label>
+<label>種類<select id="kind"><option value="">すべて</option><option value="base">統制</option><option value="enh">拡張</option></select></label>
+</form>
+<div class="hits"><span id="count" role="status"></span><button class="link" id="clear" type="button">条件を消す</button></div>
+<div class="list" id="list"></div>
+<div class="btns"><button class="btn" id="more" type="button" hidden></button></div>
+<section class="part"><p class="note">L・M・H・P は、Low・Moderate・High・プライバシーのベースラインです。塗られているものに含まれます。要点は、基本の統制すべてと、ベースラインに入る拡張に付けました。日本語はこのノートの要約です。英文は NIST SP 800-53 Rev. 5 Release 5.2.0 の要求文です。出典は<a href="index.html#source">概要</a>にあります。</p></section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/controls.js"></script>
+</body>
+</html>

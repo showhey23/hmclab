@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIST SP 800-53 の学習ノート</title>
+<meta name="description" content="NIST SP 800-53 Rev. 5（Release 5.2.0）の20ファミリー、1,014件の統制と拡張を、日本語の要点、図解、検索で学ぶページ。">
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/sp800-53.css">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<header class="bar"><a href="../index.html">← トップ</a><a class="name" href="index.html">NIST SP 800-53</a><nav aria-label="SP 800-53 の教材"><a href="index.html" aria-current="page">概要</a><a href="textbook.html">教科書</a><a href="diagrams.html">図解</a><a href="controls.html">統制の検索</a></nav></header>
+<main class="page">
+<h1>NIST SP 800-53<br>セキュリティとプライバシーの統制</h1>
+<p class="lead">情報システムと組織を守るための対策（統制）を集めた、米国 NIST のカタログです。どの対策が必要かを選び、実装し、効いているかを評価するときの共通の言葉として使えます。</p>
+<dl class="facts">
+<div><dt>最新版（2025年8月27日）</dt><dd>Release 5.2.0</dd></div>
+<div><dt>ファミリー</dt><dd>20</dd></div>
+<div><dt>統制 300 と拡張 714</dt><dd>1,014</dd></div>
+<div><dt>廃止された番号</dt><dd>182</dd></div>
+</dl>
+<ul class="go">
+<li><a href="textbook.html"><b>教科書</b>基礎と20ファミリー。押さえる統制と、点検で聞くこと。</a></li>
+<li><a href="diagrams.html"><b>図解</b>統制の読み方、ベースライン、進め方、ほかの文書との関係。</a></li>
+<li><a href="controls.html"><b>統制の検索</b>番号、日本語、ベースラインで1,014件を絞り込む。</a></li>
+</ul>
+
+<section class="part" id="families"><h2>20のファミリー</h2>
+<p>統制は分野ごとに20のファミリーに分かれています。数字は、有効な統制と拡張の合計です。</p>
+<ul class="fams"><li><a href="textbook.html#AC"><span class="id">AC</span>アクセス制御<small>131</small></a></li><li><a href="textbook.html#AT"><span class="id">AT</span>意識向上と訓練<small>15</small></a></li><li><a href="textbook.html#AU"><span class="id">AU</span>監査と説明責任<small>56</small></a></li><li><a href="textbook.html#CA"><span class="id">CA</span>評価・認可・監視<small>25</small></a></li><li><a href="textbook.html#CM"><span class="id">CM</span>構成管理<small>56</small></a></li><li><a href="textbook.html#CP"><span class="id">CP</span>緊急時対応計画<small>49</small></a></li><li><a href="textbook.html#IA"><span class="id">IA</span>識別と認証<small>59</small></a></li><li><a href="textbook.html#IR"><span class="id">IR</span>インシデント対応<small>40</small></a></li><li><a href="textbook.html#MA"><span class="id">MA</span>保守<small>28</small></a></li><li><a href="textbook.html#MP"><span class="id">MP</span>媒体の保護<small>20</small></a></li><li><a href="textbook.html#PE"><span class="id">PE</span>物理的・環境的保護<small>51</small></a></li><li><a href="textbook.html#PL"><span class="id">PL</span>計画<small>11</small></a></li><li><a href="textbook.html#PM"><span class="id">PM</span>プログラム管理<small>37</small></a></li><li><a href="textbook.html#PS"><span class="id">PS</span>要員のセキュリティ<small>17</small></a></li><li><a href="textbook.html#PT"><span class="id">PT</span>PII の処理と透明性<small>21</small></a></li><li><a href="textbook.html#RA"><span class="id">RA</span>リスク評価<small>22</small></a></li><li><a href="textbook.html#SA"><span class="id">SA</span>システムとサービスの調達<small>108</small></a></li><li><a href="textbook.html#SC"><span class="id">SC</span>システムと通信の保護<small>139</small></a></li><li><a href="textbook.html#SI"><span class="id">SI</span>システムと情報の完全性<small>102</small></a></li><li><a href="textbook.html#SR"><span class="id">SR</span>サプライチェーンリスク管理<small>27</small></a></li></ul></section>
+
+<section class="part" id="docs"><h2>三つの文書で一組</h2>
+<div class="scroll"><table class="rows"><thead><tr><th scope="col">文書</th><th scope="col">役割</th><th scope="col">最新の状況</th></tr></thead><tbody>
+<tr><th scope="row">SP 800-53 Rev. 5</th><td>統制のカタログ。何をするかが書いてある。</td><td>Release 5.2.0（2025年8月27日）。統制1件と拡張2件を追加し、SI-7(12) などを改めた。</td></tr>
+<tr><th scope="row">SP 800-53A Rev. 5</th><td>評価の手順。統制が効いているかを確かめる方法。</td><td>Release 5.2.0。追加された3件の評価手順が入った。</td></tr>
+<tr><th scope="row">SP 800-53B</th><td>ベースライン。影響度ごとの出発点になる統制の組と、調整の方法。</td><td>Release 5.2.0。番号をそろえただけで、ベースラインの中身は変わっていない。</td></tr>
+</tbody></table></div>
+<p>5.2.0 で加わったのは、<a class="id" href="controls.html?id=SA-15(13)">SA-15(13)</a> ログの構文、<a class="id" href="controls.html?id=SA-24">SA-24</a> サイバーレジリエンスのための設計、<a class="id" href="controls.html?id=SI-2(7)">SI-2(7)</a> 根本原因の分析です。どれもベースラインには入っていません。</p></section>
+
+<section class="part" id="who"><h2>使う義務があるのは誰か</h2>
+<p>義務があるのは米国の連邦政府のシステムです。それ以外の組織は、自分の判断で使えます。</p>
+<div class="scroll"><table class="rows"><thead><tr><th scope="col">対象</th><th scope="col">SP 800-53 との関係</th></tr></thead><tbody>
+<tr><th scope="row">米国の連邦政府のシステム</th><td>OMB Circular A-130 と FISMA に基づき、SP 800-53 から選んだ統制の実装が義務。政府機関に代わって運用する委託先のシステムも含む。国家安全保障システムは FISMA のこの要件の対象外だが、統制を選んで使うことはできる。</td></tr>
+<tr><th scope="row">FedRAMP（政府向けクラウド）</th><td>Rev. 5 の認証の経路では、SP 800-53 Rev. 5.2.0 の統制を使う。Class C の要件として示された統制は322件。</td></tr>
+<tr><th scope="row">CMMC（米国防総省の契約企業）</th><td>直接の基準ではない。レベル1は連邦調達規則の15要件、レベル2は SP 800-171 Rev. 2、レベル3は SP 800-172 から選んだ要件を加える。</td></tr>
+<tr><th scope="row">日本の企業・組織</th><td>義務ではない。自主的に使える。</td></tr>
+</tbody></table></div>
+<p class="note">SP 800-171 は SP 800-53 の統制を土台に作られているため、CMMC とは間接的につながっています。CMMC のレベル2が指すのは Rev. 2 で、最新の Rev. 3 ではありません。</p></section>
+
+<section class="part" id="japan"><h2>日本の組織での使いどころ</h2>
+<h3>自社の統制を点検する</h3>
+<ol><li>対象のシステムを決め、機密性・完全性・可用性の影響度を見積もる。</li><li><a href="controls.html?base=L">Low</a> か <a href="controls.html?base=M">Moderate</a> のベースラインを出発点に選ぶ。</li><li>自社の対策を並べ、「あり・一部・なし・対象外」を書き込む。</li><li>対象外にした理由と、代わりの対策を残す。日数や頻度は自社の値を決める。</li><li>足りないものを、リスクの大きい順に計画へ入れる。</li></ol>
+<p>米国の法律や制度に固有の統制（<a class="id" href="controls.html?id=PT-6">PT-6</a> など）は、日本の法令に読み替えるか、対象外にします。</p>
+<h3>ISO/IEC 27001 や CSF 2.0 と並べて使う</h3>
+<p>CSF 2.0 は「どんな状態を目指すか」を、SP 800-53 は「そのために何をするか」を細かく示します。ISO/IEC 27001 の認証を持つ組織なら、附属書 A の管理策を具体的にする手がかりとして使えます。<a href="controls.html">統制の検索</a>では、<span class="id">PR.AA-05</span> や <span class="id">A.8.8</span> のような番号からも統制を引けます。</p>
+<p class="note">対応表は関連を示すものです。NIST は、対応表だけで両者を同等とみなさないよう注意しています。ISO との対応表は Release 5.1.1 に基づき、すべての関係を網羅してはいません。</p>
+<h3>国内の制度とのつながり</h3>
+<ul><li>ISMAP 管理基準は、案の段階の文書（2020年）で、SP 800-53 Rev. 4 も参照して作成したと説明しています。今の版の本文は確認できていません。</li>
+<li>防衛省の情報セキュリティ基準は、SP 800-171 と同等の要求事項だと、防衛装備庁が説明しています。</li>
+<li>IPA が Rev. 5（2020年9月版）と 800-53B の日本語訳を公開しています。5.1.1 と 5.2.0 の追加は含まれません。</li></ul></section>
+
+<section class="part" id="source"><h2>出典</h2>
+<p>統制の番号、英語名、要求文、ベースラインは NIST の機械可読データから取り込み、別の公式データと全件を照合しました。日本語名と要点はこのノートで書いた要約で、公式の訳ではありません。判断に使うときは英語の原文を確かめてください。確認日はすべて2026年12月31日です。</p>
+<ul>
+<li>NIST, <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" lang="en">SP 800-53 Rev. 5</a>（1.1、2.1〜2.4）、<a href="https://csrc.nist.gov/files/projects/Risk-Management/800-53%20Comment%20Site/SP800-53-r5.2.0-changes.pdf">Release 5.2.0 の変更の要約</a></li>
+<li>NIST, <a href="https://csrc.nist.gov/News/2025/nist-releases-revision-to-sp-800-53-controls">Release 5.2.0 の発表</a>（2025年8月27日）</li>
+<li>NIST, <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final" lang="en">SP 800-53A Rev. 5</a>、<a href="https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final" lang="en">SP 800-53B</a>（1.1、2.1〜2.4、3章）</li>
+<li>NIST, <a href="https://github.com/usnistgov/oscal-content/tree/main/nist.gov/SP800-53/rev5">OSCAL 形式のカタログとベースライン</a>、<a href="https://csrc.nist.gov/projects/cprt/catalog" lang="en">CPRT</a>（照合用）</li>
+<li>NIST, <a href="https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=155">SP 800-53 Rev. 5 と ISO/IEC 27001:2022 の対応表</a>、<a href="https://www.nist.gov/cyberframework" lang="en">CSF 2.0</a></li>
+<li>米国法 <a href="https://www.law.cornell.edu/uscode/text/44/3554" lang="en">44 U.S.C. § 3554</a>、CMMC の規則 <a href="https://www.ecfr.gov/current/title-32/part-170" lang="en">32 CFR Part 170</a>（§ 170.14）</li>
+<li>FedRAMP, <a href="https://www.fedramp.gov/2026/reference/controls/">Consolidated Rules for 2026 の統制リファレンス</a></li>
+<li>総務省, <a href="https://www.soumu.go.jp/main_content/000679441.pdf">ISMAP 管理基準（案）</a>（1.1、参考2）</li>
+<li>防衛装備庁, <a href="https://www.mod.go.jp/atla/cybersecurity/04_FAQ_2024oct.pdf">情報セキュリティ基準に関するよくあるご質問</a>（A-01）</li>
+<li>IPA, <a href="https://www.ipa.go.jp/security/reports/oversea/nist/about.html">セキュリティ関連 NIST 文書の翻訳</a></li>
+</ul></section>
+</main>
+</body>
+</html>

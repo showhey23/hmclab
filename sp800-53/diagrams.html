@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP 800-53 の図解</title>
+<meta name="description" content="統制の読み方、ベースラインの包含関係、RMF の七つのステップ、20ファミリーの大きさ、ほかの文書との関係を図で整理。">
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/sp800-53.css">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<header class="bar"><a href="../index.html">← トップ</a><a class="name" href="index.html">NIST SP 800-53</a><nav aria-label="SP 800-53 の教材"><a href="index.html">概要</a><a href="textbook.html">教科書</a><a href="diagrams.html" aria-current="page">図解</a><a href="controls.html">統制の検索</a></nav></header>
+<main class="page">
+<h1>図解</h1>
+<p class="lead">統制の読み方から、選んで評価するまでの流れ、ほかの文書との関係までを六つの図にまとめました。</p>
+
+<section class="part" id="read"><h2>統制はこう読む</h2>
+<p>アカウントの無効化を求める AC-2(3) を例にします。</p>
+<figure class="fig"><div class="anat">
+<div class="en"><mark>AC</mark>-<mark>2</mark><mark>(3)</mark> <span lang="en">Disable Accounts</span></div><div class="say">AC ファミリー（アクセス制御）の2番の統制に付く、3番の拡張。</div>
+<div class="en" lang="en">Disable accounts within <mark>[Assignment: organization-defined time period]</mark> when the accounts:</div><div class="say">何日以内かは組織が決める。値を決めて計画に書く。</div>
+<div class="en" lang="en">(a) Have expired;<br>(b) Are no longer associated with a user or individual;<br>(c) Are in violation of organizational policy; or</div><div class="say">無効にする条件。一つずつ、満たしているかを評価する。</div>
+<div class="en" lang="en">(d) Have been inactive for <mark>[Assignment: organization-defined time period]</mark>.</div><div class="say">使われていない期間も、組織が決める値。</div>
+<div class="en">SP 800-53B：Moderate と High</div><div class="say">Low では必須ではない。必要なら自分で加える。選ぶときは、元の AC-2 も選ぶ。</div>
+</div><figcaption>英文の出典：SP 800-53 Rev. 5 Release 5.2.0、AC-2(3)</figcaption></figure></section>
+
+<section class="part" id="baseline"><h2>ベースラインは重なっている</h2>
+<p>Moderate は Low を、High は Moderate をすべて含みます。プライバシーベースラインは別の軸で、一部がセキュリティのベースラインと重なります。</p>
+<figure class="fig"><div class="nest" id="nest"></div><figcaption>帯の長さは件数に比例します。統制と拡張の合計で、Release 5.2.0 のデータから計算しています。</figcaption></figure></section>
+
+<section class="part" id="rmf"><h2>選んで、実装して、監視し続ける</h2>
+<p>統制のカタログは、RMF（SP 800-37 Rev. 2）の「選択」で使います。その前後にも、対応する統制があります。</p>
+<figure class="fig"><ol class="steps">
+<li><b>準備</b>役割とリスク管理の方針を決める。<span class="id">PM-9</span></li>
+<li><b>分類</b>影響度を見積もる。<span class="id">RA-2、FIPS 199</span></li>
+<li class="key"><b>選択</b>ベースラインを選び、調整する。<span class="id">PL-10、PL-11、SP 800-53B</span></li>
+<li><b>実装</b>統制を実装し、計画に書く。<span class="id">PL-2</span></li>
+<li><b>評価</b>効いているかを確かめる。<span class="id">CA-2、SP 800-53A</span></li>
+<li><b>認可</b>責任者が残ったリスクを判断する。<span class="id">CA-6</span></li>
+<li><b>監視</b>変化を追い、見直す。<span class="id">CA-7</span></li>
+</ol><p class="loop">監視で見つけた変化に応じて、前のステップへ戻ります。必ず順番どおりに進むとは限りません。</p>
+<figcaption>ステップの出典：SP 800-37 Rev. 2 2.2。統制番号との対応は、統制の本文をもとにこのノートで付けたものです。</figcaption></figure></section>
+
+<section class="part" id="size"><h2>20ファミリーの大きさ</h2>
+<p>件数が多いファミリーほど、どのベースラインにもない拡張が多くあります。まず色の付いた部分から読むと、量に圧倒されません。</p>
+<figure class="fig"><div class="key-row"><span><i class="s1"></i>Low から</span><span><i class="s2"></i>Moderate で追加</span><span><i class="s3"></i>High で追加</span><span><i class="sp"></i>プライバシーだけ</span><span><i class="s0"></i>どれにもない</span></div>
+<div class="stack" id="stack"></div><figcaption>名前を選ぶと、そのファミリーの解説へ移ります。</figcaption></figure></section>
+
+<section class="part" id="where"><h2>どこで効く統制か</h2>
+<p>20ファミリーを、主に働く場所で分けました。公式の分類ではなく、このノートの整理です。</p>
+<figure class="fig"><div class="where">
+<section class="wide"><h3>組織全体</h3><p>方針、予算、リスクの判断、計画、評価を担い、下のすべてを支える。</p><a href="textbook.html#PM">PM プログラム管理</a><a href="textbook.html#RA">RA リスク評価</a><a href="textbook.html#PL">PL 計画</a><a href="textbook.html#CA">CA 評価・認可・監視</a></section>
+<section><h3>人と場所</h3><p>働く人、建物、媒体、保守の作業を扱う。</p><a href="textbook.html#PS">PS 要員</a><a href="textbook.html#AT">AT 訓練</a><a href="textbook.html#PE">PE 物理・環境</a><a href="textbook.html#MP">MP 媒体</a><a href="textbook.html#MA">MA 保守</a></section>
+<section><h3>システムの守り</h3><p>入口、通信、設定、更新を扱う。</p><a href="textbook.html#IA">IA 識別と認証</a><a href="textbook.html#AC">AC アクセス制御</a><a href="textbook.html#SC">SC 通信の保護</a><a href="textbook.html#CM">CM 構成管理</a><a href="textbook.html#SI">SI 完全性</a></section>
+<section><h3>気づいて、戻す</h3><p>記録、対応、復旧を扱う。</p><a href="textbook.html#AU">AU 監査</a><a href="textbook.html#IR">IR インシデント対応</a><a href="textbook.html#CP">CP 緊急時対応</a></section>
+<section><h3>外との関係</h3><p>調達先、供給者、本人との関係を扱う。</p><a href="textbook.html#SA">SA 調達</a><a href="textbook.html#SR">SR サプライチェーン</a><a href="textbook.html#PT">PT PII の処理</a></section>
+</div></figure></section>
+
+<section class="part" id="relation"><h2>ほかの文書との関係</h2>
+<figure class="fig"><div class="flow">
+<div class="root"><b>SP 800-53 Rev. 5</b>統制のカタログ。評価の手順は 800-53A、ベースラインは 800-53B にある。</div>
+<div><span>Moderate を絞り込む</span><b>SP 800-171 Rev. 3</b>政府の外の組織が、管理対象の非機密情報（CUI）を守る要件。17ファミリー。</div>
+<div><span>クラウド向けに使う</span><b>FedRAMP</b>政府が使うクラウドの認証。Rev. 5 の経路で統制を使う。</div>
+<div><span>分野に合わせる</span><b>オーバーレイ</b>特定の技術や環境向けに調整した統制の組。産業用制御システムの SP 800-82 が例。</div>
+<div><span>800-171 を要件にする</span><b>CMMC</b>米国防総省の契約企業の認証。レベル2は SP 800-171 Rev. 2。</div>
+<div><span>関連を対応表で示す</span><b>CSF 2.0</b>六つの機能で、目指す状態を示す枠組み。</div>
+<div><span>関連を対応表で示す</span><b>ISO/IEC 27001:2022</b>情報セキュリティマネジメントシステムの国際規格。</div>
+</div><figcaption>出典：SP 800-171 Rev. 3 2.2、SP 800-53B 2章と付録 C、32 CFR § 170.14、FedRAMP Consolidated Rules for 2026、NIST OLIR。NIST は AI システム向けのオーバーレイも開発中で、2026年12月11日に草案（IR 8605、8605A）を公開しました。URL は <a href="index.html#source">概要の出典</a>と <a href="https://csrc.nist.gov/projects/cosais">NIST のプロジェクトのページ</a>にあります。</figcaption></figure></section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/diagrams.js"></script>
+</body>
+</html>
