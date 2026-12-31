@@ -1,0 +1,66 @@
+/* MITRE の6つの教材（ATT&CK・ATLAS・D3FEND・CWE/CAPEC・ICS/Mobile・EMB3D）に共通する、タブと検索。
+   各ページ固有の図は、そのページの CSS に書く。色は base.css のトークンだけを使う。 */
+/* 明るい地。<body class="on-paper"> か "on-stone"、または節に付けると、中の色のトークンが入れ替わる。
+   同じ要素で --bg と --ink を入れ替えると循環するので、:root で元の値を別名に写しておく。 */
+:root{--o-dark:var(--bg);--o-cream:var(--ink);--o-stone:var(--stone);--o-clay:var(--clay);--o-ok:var(--ok);--o-ng:var(--ng);--o-sand:var(--sand)}
+.on-paper,.on-stone{color:var(--ink);background:var(--bg);
+  --ink:var(--o-dark);--ink2:color-mix(in srgb,var(--o-dark) 86%,var(--o-cream));--ink3:color-mix(in srgb,var(--o-dark) 70%,var(--o-cream));--ink4:color-mix(in srgb,var(--o-dark) 55%,var(--o-cream));
+  --clay:color-mix(in srgb,var(--o-clay) 52%,var(--o-dark));--ok:color-mix(in srgb,var(--o-ok) 45%,var(--o-dark));--ng:color-mix(in srgb,var(--o-ng) 48%,var(--o-dark));--sand:color-mix(in srgb,var(--o-sand) 40%,var(--o-dark));
+  --clay-d:color-mix(in srgb,var(--o-clay) 24%,transparent);--ok-d:color-mix(in srgb,var(--o-ok) 28%,transparent);--ng-d:color-mix(in srgb,var(--o-ng) 24%,transparent);--sand-d:color-mix(in srgb,var(--o-sand) 32%,transparent);
+  --line:color-mix(in srgb,var(--o-dark) 18%,transparent);--line2:color-mix(in srgb,var(--o-dark) 38%,transparent)}
+.on-paper{--bg:var(--o-cream);--bg2:color-mix(in srgb,var(--o-cream) 95%,var(--o-dark));--card:color-mix(in srgb,var(--o-cream) 94%,var(--o-stone));--card2:color-mix(in srgb,var(--o-cream) 72%,var(--o-stone));--raise:color-mix(in srgb,var(--o-cream) 55%,var(--o-stone))}
+.on-stone{--bg:var(--o-stone);--bg2:color-mix(in srgb,var(--o-stone) 92%,var(--o-dark));--card:color-mix(in srgb,var(--o-stone) 45%,var(--o-cream));--card2:var(--o-cream);--raise:color-mix(in srgb,var(--o-stone) 84%,var(--o-dark));
+  --ink2:color-mix(in srgb,var(--o-dark) 94%,var(--o-cream));--ink3:color-mix(in srgb,var(--o-dark) 86%,var(--o-cream));--clay:color-mix(in srgb,var(--o-clay) 27%,var(--o-dark));--ok:color-mix(in srgb,var(--o-ok) 22%,var(--o-dark));--ng:color-mix(in srgb,var(--o-ng) 26%,var(--o-dark));--sand:color-mix(in srgb,var(--o-sand) 20%,var(--o-dark))}
+
+.fam{position:sticky;top:0;z-index:30;display:flex;gap:2px;overflow-x:auto;padding:0 clamp(18px,4vw,56px);background:var(--bg);border-block:1px solid var(--line);margin-bottom:28px;scrollbar-width:none}
+main>section{scroll-margin-top:76px}
+.fam::-webkit-scrollbar{display:none}
+.fam a{flex:none;display:grid;align-content:center;min-height:56px;padding:6px 16px;color:var(--ink2);text-decoration:none;font:600 15px/1.35 var(--sans);border-bottom:3px solid transparent}
+.fam a small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--ink3)}
+.fam a:first-child{margin-left:-16px}
+.fam a:hover{color:var(--ink);background:var(--card)}
+.fam a[aria-current]{color:var(--ink);border-bottom-color:var(--clay)}
+.fam a:focus-visible{outline-offset:-3px}
+
+/* 検索つきの一覧 */
+.ex{--pad:clamp(18px,4vw,56px)}
+.ex-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0}
+.ex-tools input{flex:1 1 260px;max-width:460px;min-height:46px;padding:0 14px;font:16px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line2);border-radius:6px}
+.ex-tools input::placeholder{color:var(--ink3)}
+.ex-tools select{min-height:46px;max-width:100%;padding:0 12px;font:15px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line2);border-radius:6px}
+.ex-tools output{color:var(--ink3);font-size:14px}
+.ex-body{scroll-margin-top:72px;display:grid;grid-template-columns:minmax(280px,5fr) minmax(0,8fr);gap:32px;align-items:start}
+.ex-list{max-height:min(78vh,860px);overflow:auto;border-top:1px solid var(--line);scrollbar-color:var(--ink4) var(--bg)}
+.ex-list>h3{position:sticky;top:0;z-index:1;margin:0;padding:10px 4px 8px;background:var(--bg);font:600 16px/1.5 var(--serif);border-bottom:1px solid var(--line)}
+.ex-list>h3 small{font:400 13px var(--sans);color:var(--ink3);margin-left:.6em}
+.ex-list button{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:10px;width:100%;min-height:44px;padding:9px 6px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink2);font:15px/1.5 var(--sans);cursor:pointer}
+.ex-list button code{font:500 12.5px/1.8 var(--mono);color:var(--ink3);overflow-wrap:anywhere}
+.ex-list button.sub{padding-left:22px}
+.ex-list button:hover{color:var(--ink);background:var(--card)}
+.ex-list button[aria-pressed=true]{color:var(--ink);background:var(--card2);box-shadow:inset 3px 0 0 var(--clay);font-weight:600}
+.ex-list button:focus-visible{outline-offset:-3px}
+.ex-view{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding:22px 26px 28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.ex-view h3{margin:2px 0 2px;font:600 clamp(20px,2vw,26px)/1.45 var(--serif);word-break:auto-phrase}
+.ex-view h3 small{display:block;font:400 14px/1.6 var(--sans);color:var(--ink3)}
+.ex-view .en{color:var(--ink3);font-size:14px}
+.ex-view .id{font:500 13px var(--mono);color:var(--clay)}
+.ex-view p{margin:12px 0 0;max-width:44em}
+.ex-view dl{margin:18px 0 0}
+.ex-view dl>div{padding:11px 0;border-top:1px solid var(--line)}
+.ex-view dt{font-size:13.5px;color:var(--ink3)}
+.ex-view dd{margin:3px 0 0;font-size:15px}
+.ex-view dd ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;padding:0;list-style:none}
+.ex-view dd li{display:flex;align-items:center;max-width:100%}
+.ex-view a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay);text-underline-offset:4px}
+.ex-view .off{display:inline-block;margin-top:16px;font-size:14px}
+.ex-none{padding:18px 6px;color:var(--ink2)}
+@media (max-width:860px){
+  .ex-body{display:block}
+  .ex-list{max-height:none;overflow:visible}
+  .ex-list>h3{top:57px}
+  .ex-list>h3:has(.ex-fold){position:static;padding:0}
+  .ex-list .ex-fold{display:flex;align-items:center;gap:.6em;min-height:52px;padding:8px 6px;border:0;color:var(--ink);font:600 16px/1.5 var(--serif)}
+  .ex-list .ex-fold::after{content:'';margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid var(--ink3);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .ex-list .ex-fold[aria-expanded=true]::after{transform:rotate(-135deg)}
+  .ex-view{position:static;max-height:none;margin:0 0 6px;padding:16px 16px 20px;border-radius:0 0 8px 8px}
+}

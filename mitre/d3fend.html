@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITRE D3FEND 学習ノート｜守りの技術 1.7.0</title>
+<meta name="description" content="守りの技術を7つの働きに整理した MITRE D3FEND 1.7.0 の全272技術を、日本語で読む教材。攻撃者の手口から、守りの候補を引けます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/family.css">
+<link rel="stylesheet" href="css/d3fend.css">
+<!-- favicon / brand icon (merged) -->
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head><body>
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="このページの中"><a href="#board">手口から引く</a><a href="#artifact">対応づけの仕組み</a><a href="#all">全技術</a><a href="#work">仕事での使い方</a></nav></header>
+<nav class="fam" aria-label="MITRE の教材"><a href="index.html">ATT&amp;CK<small>企業の IT への手口</small></a><a href="atlas.html">ATLAS<small>AI への手口</small></a><a href="d3fend.html" aria-current="page">D3FEND<small>守りの技術</small></a><a href="weakness.html">CWE・CAPEC<small>弱点と突き方</small></a><a href="ics-mobile.html">ICS・Mobile<small>工場とスマートフォン</small></a><a href="emb3d.html">EMB3D<small>組込み機器</small></a></nav>
+<main>
+<section class="board" id="board" aria-labelledby="t">
+  <h1 id="t">MITRE D3FEND <small>オントロジー 1.7.0</small></h1>
+  <p class="intro">守りの技術に、共通の名前と番号を付けた公開の知識ベースです。272の技術を、モデル化から復旧までの7つの働きに分けています。</p>
+  <h2 id="b">手口を1つ選ぶと、守りの候補が灯る</h2>
+  <!-- 盤面ここから：scripts/build-d3fend.py が書く -->
+<ol class="pick"><li><a href="#hand-T1566.001" data-hand="T1566.001" data-say="フィッシング：31の技術が、7つの働きすべてで灯りました">フィッシング<small>T1566.001</small></a></li><li><a href="#hand-T1195.002" data-hand="T1195.002" data-say="サプライチェーンの侵害：4の技術が、7つのうち3つの働きで灯りました">サプライチェーンの侵害<small>T1195.002</small></a></li><li><a href="#hand-T1190" data-hand="T1190" data-say="公開サーバーの悪用：14の技術が、7つのうち3つの働きで灯りました">公開サーバーの悪用<small>T1190</small></a></li><li><a href="#hand-T1110.004" data-hand="T1110.004" data-say="パスワードの使い回し：13の技術が、7つのうち2つの働きで灯りました">パスワードの使い回し<small>T1110.004</small></a></li><li><a href="#hand-T1003.001" data-hand="T1003.001" data-say="資格情報のダンプ：12の技術が、7つのうち3つの働きで灯りました">資格情報のダンプ<small>T1003.001</small></a></li><li><a href="#hand-T1021.001" data-hand="T1021.001" data-say="横展開（リモートデスクトップ）：11の技術が、7つのうち3つの働きで灯りました">横展開（リモートデスクトップ）<small>T1021.001</small></a></li><li><a href="#hand-T1567.002" data-hand="T1567.002" data-say="クラウドへの持ち出し：11の技術が、7つのうち2つの働きで灯りました">クラウドへの持ち出し<small>T1567.002</small></a></li><li><a href="#hand-T1486" data-hand="T1486" data-say="ランサムウェアの暗号化：11の技術が、7つのうち6つの働きで灯りました">ランサムウェアの暗号化<small>T1486</small></a></li></ol>
+<div class="panel"><p class="told" id="told" aria-live="polite"></p><div class="wall" id="wall" aria-hidden="true"></div></div>
+<section class="hand" id="hand-T1566.001" aria-labelledby="h-T1566.001">
+<h3 id="h-T1566.001">フィッシング</h3>
+<p class="tid"><a href="map.html#T1566.001">T1566.001 スピアフィッシング添付ファイル</a></p>
+<p class="say">メールは文書ファイルの一種として扱われるので、メールの守りに加えて、ファイルの守りも灯ります。届く前に選別し、届いた後は探して消す。7つの働きのすべてに候補があります。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>社外から来るメールの通信</b>（生み出す）</span><span><b>メール</b>（生み出す）</span></p>
+<ol class="fns">
+<li class="fn" data-n="27" data-on="25"><h4>モデル化<small>守る対象を把握する</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:DataInventory/" data-id="D3-DI">データの棚卸し<small>文書ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="56" data-on="17"><h4>堅牢化<small>突かれにくくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:FileEncryption/" data-id="D3-FE">ファイルの暗号化<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="90" data-on="5,12,15,16,25,40,41,48,70,71,74,83,85,86,87,88"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:UserGeolocationLogonPatternAnalysis/" data-id="D3-UGLPA">ログオン元の地理的パターンの分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:FileAnalysis/" data-id="D3-FA">ファイルの分析<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:DynamicAnalysis/" data-id="D3-DA">動的分析<small>文書ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:EmulatedFileAnalysis/" data-id="D3-EFA">エミュレーションによるファイル分析<small>文書ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:HomoglyphDetection/" data-id="D3-HD">ホモグリフの検知<small>メール</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:SenderMTAReputationAnalysis/" data-id="D3-SMRA">送信側メール転送サーバーの評判分析<small>メール</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:SenderReputationAnalysis/" data-id="D3-SRA">送信者の評判分析<small>メール</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:FileIntegrityMonitoring/" data-id="D3-FIM">ファイルの完全性の監視<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficCommunityDeviation/" data-id="D3-NTCD">通信コミュニティからの逸脱の検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:InboundSessionVolumeAnalysis/" data-id="D3-ISVA">受信セッション量の分析<small>インターネットから入る通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficSignatureAnalysis/" data-id="D3-NTSA">トラフィックのシグネチャ分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationProtocolCommandAnalysis/" data-id="D3-APCA">アプリケーションプロトコルのコマンド分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:PerHostDownload-UploadRatioAnalysis/" data-id="D3-PHDURA">ホスト別のダウンロード・アップロード比の分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Client-serverPayloadProfiling/" data-id="D3-CSPP">クライアント・サーバー間ペイロードのプロファイリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProtocolMetadataAnomalyDetection/" data-id="D3-PMAD">プロトコルのメタデータの異常検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteTerminalSessionDetection/" data-id="D3-RTSD">リモート端末セッションの検知<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="22,23,24,25,46,48,49,55"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteFileAccessMediation/" data-id="D3-RFAM">リモートファイルへのアクセスの仲介<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentFiltering/" data-id="D3-CF">コンテンツのフィルタリング<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentQuarantine/" data-id="D3-CQ">コンテンツの隔離<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentModification/" data-id="D3-CM">コンテンツの変更<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/" data-id="D3-NTF">ネットワークトラフィックのフィルタリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:InboundTrafficFiltering/" data-id="D3-ITF">受信トラフィックのフィルタリング<small>入ってくる通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:EmailFiltering/" data-id="D3-EF">メールのフィルタリング<small>メール</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:LocalFilePermissions/" data-id="D3-LFP">ローカルファイルの権限<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="11" data-on="3"><h4>欺瞞<small>おとりで誘う</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:DecoyFile/" data-id="D3-DF">おとりのファイル<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="19" data-on="1,2"><h4>排除<small>追い出す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:FileEviction/" data-id="D3-FEV">ファイルの除去<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:EmailRemoval/" data-id="D3-ER">メールの削除<small>メール</small></a></li></ul>
+</li>
+<li class="fn" data-n="12" data-on="5,6"><h4>復旧<small>元に戻す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:RestoreFile/" data-id="D3-RF">ファイルの復元<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RestoreEmail/" data-id="D3-RE">メールの復元<small>メール</small></a></li></ul>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1195.002" aria-labelledby="h-T1195.002">
+<h3 id="h-T1195.002">サプライチェーンの侵害</h3>
+<p class="tid"><a href="map.html#T1195.002">T1195.002 ソフトウェアサプライチェーンの侵害</a></p>
+<p class="say">正規のソフトウェアそのものが書き換えられる手口です。ここでは検知が灯りません。まず、どこに何が入っているかの棚卸しが問われます。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>ソフトウェア</b>（変える）</span></p>
+<ol class="fns">
+<li class="fn" data-n="27" data-on="22,23"><h4>モデル化<small>守る対象を把握する</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:SoftwareInventory/" data-id="D3-SWI">ソフトウェアの棚卸し<small>ソフトウェア</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:AssetVulnerabilityEnumeration/" data-id="D3-AVE">資産の脆弱性の列挙<small>ソフトウェア</small></a></li></ul>
+</li>
+<li class="fn" data-n="56" data-on="18"><h4>堅牢化<small>突かれにくくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:SoftwareUpdate/" data-id="D3-SU">ソフトウェアの更新<small>ソフトウェア</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="90" data-on=""><h4>検知<small>気づく</small></h4>
+<p>この手口に、検知の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="57" data-on=""><h4>隔離<small>届かなくする</small></h4>
+<p>この手口に、隔離の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="19" data-on=""><h4>排除<small>追い出す</small></h4>
+<p>この手口に、排除の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="12" data-on="3"><h4>復旧<small>元に戻す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:RestoreSoftware/" data-id="D3-RS">ソフトウェアの復元<small>ソフトウェア</small></a></li></ul>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1190" aria-labelledby="h-T1190">
+<h3 id="h-T1190">公開サーバーの悪用</h3>
+<p class="tid"><a href="map.html#T1190">T1190 公開アプリケーションの悪用</a></p>
+<p class="say">入ってくる通信、データベースへの問い合わせ、プロセスのメモリの3か所で候補が見つかります。ソフトウェアの更新はここに出ませんが、ATT&amp;CK の緩和策 M1051 には挙がっています。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>プロセスのメモリ領域</b>（変える）</span><span><b>インターネットから入る通信</b>（生み出す）</span><span><b>データベースへの問い合わせ</b>（差し込む）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="56" data-on="47,49"><h4>堅牢化<small>突かれにくくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessSegmentExecutionPrevention/" data-id="D3-PSEP">プロセス領域での実行防止<small>プロセスのメモリ領域</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:SegmentAddressOffsetRandomization/" data-id="D3-SAOR">メモリ配置のランダム化<small>プロセスのメモリ領域</small></a></li></ul>
+</li>
+<li class="fn" data-n="90" data-on="5,29,70,71,74,83,85,86,87,88"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:UserGeolocationLogonPatternAnalysis/" data-id="D3-UGLPA">ログオン元の地理的パターンの分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:DatabaseQueryStringAnalysis/" data-id="D3-DQSA">データベースクエリ文字列の分析<small>データベースへの問い合わせ</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficCommunityDeviation/" data-id="D3-NTCD">通信コミュニティからの逸脱の検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:InboundSessionVolumeAnalysis/" data-id="D3-ISVA">受信セッション量の分析<small>インターネットから入る通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficSignatureAnalysis/" data-id="D3-NTSA">トラフィックのシグネチャ分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationProtocolCommandAnalysis/" data-id="D3-APCA">アプリケーションプロトコルのコマンド分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:PerHostDownload-UploadRatioAnalysis/" data-id="D3-PHDURA">ホスト別のダウンロード・アップロード比の分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Client-serverPayloadProfiling/" data-id="D3-CSPP">クライアント・サーバー間ペイロードのプロファイリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProtocolMetadataAnomalyDetection/" data-id="D3-PMAD">プロトコルのメタデータの異常検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteTerminalSessionDetection/" data-id="D3-RTSD">リモート端末セッションの検知<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="46,48"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/" data-id="D3-NTF">ネットワークトラフィックのフィルタリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:InboundTrafficFiltering/" data-id="D3-ITF">受信トラフィックのフィルタリング<small>入ってくる通信</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="19" data-on=""><h4>排除<small>追い出す</small></h4>
+<p>この手口に、排除の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="12" data-on=""><h4>復旧<small>元に戻す</small></h4>
+<p>この手口に、復旧の対応は登録されていません。</p>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1110.004" aria-labelledby="h-T1110.004">
+<h3 id="h-T1110.004">パスワードの使い回し</h3>
+<p class="tid"><a href="map.html#T1110.004">T1110.004 クレデンシャルスタッフィング</a></p>
+<p class="say">灯るのは、ほとんどが検知です。多要素認証は D3FEND では登録がありませんが、ATT&amp;CK の緩和策 M1032 には挙がっています。片方だけを見て、対策がないと決めないでください。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>社内の管理用の通信</b>（生み出すことがある）</span><span><b>認証のログ</b>（変える）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="56" data-on=""><h4>堅牢化<small>突かれにくくする</small></h4>
+<p>この手口に、堅牢化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="90" data-on="5,45,47,70,73,74,76,83,85,86,87,88"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:UserGeolocationLogonPatternAnalysis/" data-id="D3-UGLPA">ログオン元の地理的パターンの分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:OperationalProcessMonitoring/" data-id="D3-OPM">運転プロセスの監視<small>イベントログ</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationExceptionMonitoring/" data-id="D3-AEM">アプリケーションの例外の監視<small>ログ</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficCommunityDeviation/" data-id="D3-NTCD">通信コミュニティからの逸脱の検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:AdministrativeNetworkActivityAnalysis/" data-id="D3-ANAA">管理用ネットワーク活動の分析<small>社内の管理用の通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficSignatureAnalysis/" data-id="D3-NTSA">トラフィックのシグネチャ分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ConnectionAttemptAnalysis/" data-id="D3-CAA">接続の試みの分析<small>社内の通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationProtocolCommandAnalysis/" data-id="D3-APCA">アプリケーションプロトコルのコマンド分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:PerHostDownload-UploadRatioAnalysis/" data-id="D3-PHDURA">ホスト別のダウンロード・アップロード比の分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Client-serverPayloadProfiling/" data-id="D3-CSPP">クライアント・サーバー間ペイロードのプロファイリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProtocolMetadataAnomalyDetection/" data-id="D3-PMAD">プロトコルのメタデータの異常検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteTerminalSessionDetection/" data-id="D3-RTSD">リモート端末セッションの検知<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="46"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/" data-id="D3-NTF">ネットワークトラフィックのフィルタリング<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="19" data-on=""><h4>排除<small>追い出す</small></h4>
+<p>この手口に、排除の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="12" data-on=""><h4>復旧<small>元に戻す</small></h4>
+<p>この手口に、復旧の対応は登録されていません。</p>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1003.001" aria-labelledby="h-T1003.001">
+<h3 id="h-T1003.001">資格情報のダンプ</h3>
+<p class="tid"><a href="map.html#T1003.001">T1003.001 LSASS メモリ</a></p>
+<p class="say">攻撃者は、認証を受け持つプロセスのメモリを読みます。プロセスを見張る、切り離す、止める守りが灯ります。盗まれた後に資格情報を無効にする守りは、別に考えます。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>認証サービス</b>（触れる）</span><span><b>プロセス</b>（触れる）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="56" data-on=""><h4>堅牢化<small>突かれにくくする</small></h4>
+<p>この手口に、堅牢化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="90" data-on="28,37,38"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessSelf-ModificationDetection/" data-id="D3-PSMD">プロセスの自己改変の検知<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessSpawnAnalysis/" data-id="D3-PSA">プロセス起動の分析<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessLineageAnalysis/" data-id="D3-PLA">プロセスの系譜の分析<small>プロセス</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="2,3,4,7,19"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:Kernel-basedProcessIsolation/" data-id="D3-KBPI">カーネルによるプロセスの隔離<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Application-basedProcessIsolation/" data-id="D3-ABPI">アプリケーションによるプロセスの隔離<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Hardware-basedProcessIsolation/" data-id="D3-HBPI">ハードウェアによるプロセスの隔離<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:SystemCallFiltering/" data-id="D3-SCF">システムコールのフィルタリング<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:WebSessionAccessMediation/" data-id="D3-WSAM">Web セッションへのアクセスの仲介<small>サービスのプロセス</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="19" data-on="14,15,16,17"><h4>排除<small>追い出す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessTermination/" data-id="D3-PT">プロセスの終了<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:HostShutdown/" data-id="D3-HS">ホストのシャットダウン<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:HostReboot/" data-id="D3-HR">ホストの再起動<small>プロセス</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProcessSuspension/" data-id="D3-PS">プロセスの一時停止<small>プロセス</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="12" data-on=""><h4>復旧<small>元に戻す</small></h4>
+<p>この手口に、復旧の対応は登録されていません。</p>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1021.001" aria-labelledby="h-T1021.001">
+<h3 id="h-T1021.001">横展開（リモートデスクトップ）</h3>
+<p class="tid"><a href="map.html#T1021.001">T1021.001 リモートデスクトッププロトコル</a></p>
+<p class="say">管理者も使う正規の接続なので、普段との違いに気づく検知が中心です。排除では、つながっているセッションを切る技術が1つだけ灯ります。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>管理用の通信</b>（生み出す）</span><span><b>社内の通信</b>（生み出す）</span><span><b>RDP セッション</b>（作る）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="56" data-on=""><h4>堅牢化<small>突かれにくくする</small></h4>
+<p>この手口に、堅牢化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="90" data-on="5,70,74,76,83,85,86,87,88"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:UserGeolocationLogonPatternAnalysis/" data-id="D3-UGLPA">ログオン元の地理的パターンの分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficCommunityDeviation/" data-id="D3-NTCD">通信コミュニティからの逸脱の検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficSignatureAnalysis/" data-id="D3-NTSA">トラフィックのシグネチャ分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ConnectionAttemptAnalysis/" data-id="D3-CAA">接続の試みの分析<small>社内の通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationProtocolCommandAnalysis/" data-id="D3-APCA">アプリケーションプロトコルのコマンド分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:PerHostDownload-UploadRatioAnalysis/" data-id="D3-PHDURA">ホスト別のダウンロード・アップロード比の分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Client-serverPayloadProfiling/" data-id="D3-CSPP">クライアント・サーバー間ペイロードのプロファイリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProtocolMetadataAnomalyDetection/" data-id="D3-PMAD">プロトコルのメタデータの異常検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteTerminalSessionDetection/" data-id="D3-RTSD">リモート端末セッションの検知<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="46"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/" data-id="D3-NTF">ネットワークトラフィックのフィルタリング<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="19" data-on="18"><h4>排除<small>追い出す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:SessionTermination/" data-id="D3-ST">セッションの終了<small>セッション</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="12" data-on=""><h4>復旧<small>元に戻す</small></h4>
+<p>この手口に、復旧の対応は登録されていません。</p>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1567.002" aria-labelledby="h-T1567.002">
+<h3 id="h-T1567.002">クラウドへの持ち出し</h3>
+<p class="tid"><a href="map.html#T1567.002">T1567.002 クラウドストレージへの持ち出し</a></p>
+<p class="say">出ていく通信を見張るか、選別するか。灯るのは2つの働きだけで、持ち出された後に効く候補はありません。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>社外への Web 通信</b>（生み出す）</span><span><b>社外への暗号化された Web 通信</b>（生み出す）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="56" data-on=""><h4>堅牢化<small>突かれにくくする</small></h4>
+<p>この手口に、堅牢化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="90" data-on="5,70,74,79,83,85,86,87,88"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:UserGeolocationLogonPatternAnalysis/" data-id="D3-UGLPA">ログオン元の地理的パターンの分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficCommunityDeviation/" data-id="D3-NTCD">通信コミュニティからの逸脱の検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficSignatureAnalysis/" data-id="D3-NTSA">トラフィックのシグネチャ分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RelayPatternAnalysis/" data-id="D3-RPA">中継パターンの分析<small>インターネットへ出る通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ApplicationProtocolCommandAnalysis/" data-id="D3-APCA">アプリケーションプロトコルのコマンド分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:PerHostDownload-UploadRatioAnalysis/" data-id="D3-PHDURA">ホスト別のダウンロード・アップロード比の分析<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:Client-serverPayloadProfiling/" data-id="D3-CSPP">クライアント・サーバー間ペイロードのプロファイリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ProtocolMetadataAnomalyDetection/" data-id="D3-PMAD">プロトコルのメタデータの異常検知<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteTerminalSessionDetection/" data-id="D3-RTSD">リモート端末セッションの検知<small>ネットワークの通信</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="46,47"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:NetworkTrafficFiltering/" data-id="D3-NTF">ネットワークトラフィックのフィルタリング<small>ネットワークの通信</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:OutboundTrafficFiltering/" data-id="D3-OTF">送信トラフィックのフィルタリング<small>出ていく通信</small></a></li></ul>
+</li>
+<li class="fn dark" data-n="11" data-on=""><h4>欺瞞<small>おとりで誘う</small></h4>
+<p>この手口に、おとりの対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="19" data-on=""><h4>排除<small>追い出す</small></h4>
+<p>この手口に、排除の対応は登録されていません。</p>
+</li>
+<li class="fn dark" data-n="12" data-on=""><h4>復旧<small>元に戻す</small></h4>
+<p>この手口に、復旧の対応は登録されていません。</p>
+</li>
+</ol></section>
+<section class="hand" id="hand-T1486" aria-labelledby="h-T1486">
+<h3 id="h-T1486">ランサムウェアの暗号化</h3>
+<p class="tid"><a href="map.html#T1486">T1486 影響を与えるためのデータ暗号化</a></p>
+<p class="say">狙われるのはファイルです。モデル化を除く6つの働きに候補があります。業務の再開に直接つながるのは、復旧の「ファイルの復元」です。</p>
+<p class="touch"><span>攻撃者が触れる物</span><span><b>ファイル</b>（暗号化する）</span><span><b>暗号鍵</b>（使う）</span></p>
+<ol class="fns">
+<li class="fn dark" data-n="27" data-on=""><h4>モデル化<small>守る対象を把握する</small></h4>
+<p>この手口に、モデル化の対応は登録されていません。</p>
+</li>
+<li class="fn" data-n="56" data-on="17"><h4>堅牢化<small>突かれにくくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:FileEncryption/" data-id="D3-FE">ファイルの暗号化<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="90" data-on="12,48"><h4>検知<small>気づく</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:FileAnalysis/" data-id="D3-FA">ファイルの分析<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:FileIntegrityMonitoring/" data-id="D3-FIM">ファイルの完全性の監視<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="57" data-on="22,23,24,25,55"><h4>隔離<small>届かなくする</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:RemoteFileAccessMediation/" data-id="D3-RFAM">リモートファイルへのアクセスの仲介<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentFiltering/" data-id="D3-CF">コンテンツのフィルタリング<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentQuarantine/" data-id="D3-CQ">コンテンツの隔離<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:ContentModification/" data-id="D3-CM">コンテンツの変更<small>ファイル</small></a></li><li><a href="https://d3fend.mitre.org/technique/d3f:LocalFilePermissions/" data-id="D3-LFP">ローカルファイルの権限<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="11" data-on="3"><h4>欺瞞<small>おとりで誘う</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:DecoyFile/" data-id="D3-DF">おとりのファイル<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="19" data-on="1"><h4>排除<small>追い出す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:FileEviction/" data-id="D3-FEV">ファイルの除去<small>ファイル</small></a></li></ul>
+</li>
+<li class="fn" data-n="12" data-on="5"><h4>復旧<small>元に戻す</small></h4>
+<ul><li><a href="https://d3fend.mitre.org/technique/d3f:RestoreFile/" data-id="D3-RF">ファイルの復元<small>ファイル</small></a></li></ul>
+</li>
+</ol></section>
+<!-- 盤面ここまで -->
+  <p class="cap"><span class="js">ランプ1つが、D3FEND の技術1つです。</span>灯っているのは、D3FEND が ATT&amp;CK の手口に対応づけている技術です。名前の下に、手口と守りをつなぐ対象物を示しています。効き目の強さや優先順位は、公式も示していません。灯らないことは、効かないという意味ではなく、対応が登録されていないという意味です。ATT&amp;CK Enterprise v20.2 の706技術のうち445に、何らかの対応があります。手口ごとの説明文は、この教材の整理です。</p>
+</section>
+
+<section class="joint" id="artifact" aria-labelledby="a">
+  <h2 id="a">攻めと守りは、同じ「物」でつながる</h2>
+  <p>ATT&amp;CK が攻撃者の手口を整理するのに対し、D3FEND は、どの守りが何に対して働くかを整理します。そのために、手口と守りの間に digital artifact（対象物）を置きます。ファイル、プロセス、通信、資格情報などのことです。手口が触れる物と、守りが扱う物が重なるとき、その2つが対応づけられます。</p>
+  <figure>
+    <div class="hub">
+      <div class="foe"><h3>攻め</h3><a href="map.html#T1486">影響を与えるためのデータ暗号化<small>T1486</small></a><span class="act">暗号化する</span></div>
+      <div class="thing"><b>ファイル</b><small>対象物</small></div>
+      <div class="ward"><h3>守り</h3>
+        <ul>
+          <li data-rel="D3-FE encrypts"><span class="act">暗号化する</span><a href="https://d3fend.mitre.org/technique/d3f:FileEncryption/" data-id="D3-FE">ファイルの暗号化<small>堅牢化</small></a></li>
+          <li data-rel="D3-FIM analyzes"><span class="act">分析する</span><a href="https://d3fend.mitre.org/technique/d3f:FileIntegrityMonitoring/" data-id="D3-FIM">ファイルの完全性の監視<small>検知</small></a></li>
+          <li data-rel="D3-LFP restricts"><span class="act">制限する</span><a href="https://d3fend.mitre.org/technique/d3f:LocalFilePermissions/" data-id="D3-LFP">ローカルファイルの権限<small>隔離</small></a></li>
+          <li data-rel="D3-DF spoofs"><span class="act">偽物を置く</span><a href="https://d3fend.mitre.org/technique/d3f:DecoyFile/" data-id="D3-DF">おとりのファイル<small>欺瞞</small></a></li>
+          <li data-rel="D3-FEV deletes"><span class="act">削除する</span><a href="https://d3fend.mitre.org/technique/d3f:FileEviction/" data-id="D3-FEV">ファイルの除去<small>排除</small></a></li>
+          <li data-rel="D3-RF restores"><span class="act">復元する</span><a href="https://d3fend.mitre.org/technique/d3f:RestoreFile/" data-id="D3-RF">ファイルの復元<small>復旧</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <figcaption>ランサムウェアの暗号化を例に、ファイルを扱う守りのうち6つを、働きごとに1つずつ示しました。関係は公式のデータのとおりです。</figcaption>
+  </figure>
+  <p><span class="ours">この教材の整理</span>この仕組みでは、同じ物を扱う守りがまとめて候補に挙がります。そのまま対策になるとは限りません。たとえば「ファイルの暗号化」は、持ち出されたファイルを読めなくしますが、攻撃者が上からもう一度暗号化することは止めません。候補を挙げるまでが D3FEND の役目で、選ぶのは使う人の仕事です。</p>
+</section>
+
+<section class="list" id="all" aria-labelledby="l">
+  <h2 id="l">全272技術を調べる</h2>
+  <p>技術名と説明は、公式の定義と解説をもとに、実務での意味を補って AI が日本語で書いたものです。公式の翻訳ではありません。公式に短い定義しかない技術は、項目の中でそう示しています。</p>
+  <div id="ex"><p>一覧の表示には JavaScript が必要です。英語の一覧は<a href="https://d3fend.mitre.org/" target="_blank" rel="noopener">公式サイト</a>で見られます。</p></div>
+</section>
+
+<section class="work" id="work" aria-labelledby="w">
+  <h2 id="w">仕事での使い方</h2>
+  <dl>
+    <div><dt>対策の抜けを探す</dt><dd>自社で最も避けたい手口を1つ選び、灯った働きごとに、担当する仕組みと人の名前を書き込みます。検知の欄だけが埋まり、排除と復旧が空いているなら、次に補う場所はそこです。灯らない働きは、ATT&amp;CK の緩和策でも確かめます。</dd></div>
+    <div><dt>製品の機能を比べる</dt><dd>製品の説明にある「AI で脅威を検知」のような言葉を、D3-PLA（プロセスの系譜の分析）のような番号に置き換えてもらいます。同じ番号なら重なり、どの製品にもない番号は抜けです。公式が挙げる使い方の1つです。</dd></div>
+    <div><dt>試験の範囲を決める</dt><dd>導入した製品が受け持つ技術を開き、「効く手口の候補」から試す手口を選びます。うたわれた機能が本当に働くかを、的を絞って確かめられます。これも公式が挙げる使い方です。</dd></div>
+    <div><dt>インシデント対応の手順を点検する</dt><dd>排除と復旧を組にして読みます。<a href="#D3-CR" data-id="D3-CR">資格情報の失効</a>には<a href="#D3-RIC" data-id="D3-RIC">再発行</a>、<a href="#D3-AL" data-id="D3-AL">アカウントのロック</a>には<a href="#D3-ULA" data-id="D3-ULA">解除</a>が対になります。止める手順だけがあり、戻す条件が決まっていないところを見つけます。</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot">
+  <p>出典（2026-12-31 確認）：<a href="https://d3fend.mitre.org/" target="_blank" rel="noopener">MITRE D3FEND</a> オントロジー 1.7.0（2026-12-21 公開。<a href="https://d3fend.mitre.org/api/matrix.json" target="_blank" rel="noopener">技術の表</a>、<a href="https://d3fend.mitre.org/ontologies/d3fend.json" target="_blank" rel="noopener">オントロジー</a>、手口ごとの対応づけの API）、<a href="https://d3fend.mitre.org/faq/" target="_blank" rel="noopener">公式 FAQ</a>（使い方と、効き目を示していないこと）、MITRE ATT&amp;CK Enterprise v20.2。パスワードの変更については <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4</a>。</p>
+  <p>この教材は、MITRE D3FEND の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。技術名と説明は、英語の原文をもとに、実務での意味を補って AI が日本語で書いたものです。正確な内容は公式サイトで確認してください。</p>
+  <p>MITRE D3FEND™ は The MITRE Corporation の商標、ATT&amp;CK® は登録商標です。D3FEND の利用は<a href="https://d3fend.mitre.org/tou/" target="_blank" rel="noopener">公式の利用条件</a>に従います。原文の表記は次のとおりです。</p>
+  <p lang="en">© 2025 The MITRE Corporation. Approved for Public Release; Distribution Unlimited #20-2338 and #23-1207. LICENSE: The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use D3FEND for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.</p>
+</footer>
+<script src="js/explorer.js"></script>
+<script src="js/d3fend.js"></script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>セキュリティとマネジメントの学習ノート</title>
-<meta name="description" content="事業別のセキュリティ参照アーキテクチャ、Claude 認定資格、PMP、AAISM、MITRE ATT&amp;CK、NIST SP 800-53、クラウドと Agentic SecOps を、教科書と演習クイズで学ぶサイト。">
+<meta name="description" content="事業別のセキュリティ参照アーキテクチャ、Claude 認定資格、PMP、AAISM、MITRE（ATT&amp;CK、ATLAS、D3FEND など6教材）、NIST SP 800-53、クラウドと Agentic SecOps を、教科書と演習クイズで学ぶサイト。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
@@ -25,7 +25,7 @@
 </ul>
 <h2>分野</h2><ul>
 <li><a href="#architecture"><b>セキュリティ参照<wbr>アーキテクチャ</b><span>事業の特性から組む守り方</span></a></li>
-<li><a href="#mitre"><b>MITRE ATT&amp;CK</b><span>攻撃者の手口</span></a></li>
+<li><a href="#mitre"><b>MITRE</b><span>攻撃の手口と守り</span></a></li>
 <li><a href="#cloud"><b>AWS・Azure 設計図帳</b><span>クラウドの守り方</span></a></li>
 <li><a href="#sp800-53"><b>SP 800-53</b><span>統制のカタログ</span></a></li>
 <li><a href="#agentic-secops"><b>Agentic SecOps</b><span>AI と進める監視と対応</span></a></li>
@@ -58,9 +58,9 @@
 <figure class="fg pillars"><div class="cols"><div><b>通信</b><strong>止めない</strong><span>可用性</span></div><div><b>金融</b><strong>つなぐ相手まで信頼できる</strong><span>B2B 接続と信頼性</span></div><div><b>メディア</b><strong>内容を書き換えさせない</strong><span>完全性</span></div><div><b>製造</b><strong>図面を守り、設備を止めない</strong><span>機密性と OT</span></div><div><b>宇宙</b><strong>近づけない機体を守る</strong><span>宇宙特有の条件</span></div></div><div class="base">共通の土台<span>ID、通信、検知、復旧</span></div><figcaption>土台は同じでも、いちばん重く見るものは事業で変わります。図は14事業のうち5つの例です。</figcaption></figure>
 </section>
 <section class="open" id="p-mitre">
-<div class="say"><h1>MITRE ATT&amp;CK</h1><p class="lead">攻撃者の戦術と技術をまとめた ATT&amp;CK Enterprise v20.2（2026年12月）を、2D・3D の図で読み解きます。</p>
-<div class="btns"><a class="btn main" href="mitre/viewer.html">ビューアを開く</a><a class="btn" href="mitre/topology-3d.html">攻撃ストーリーを見る</a></div></div>
-<ul class="facts"><li>706の技術を、戦術と緩和策の両方から引けます。v20 で加わった、AI を狙う手口も載せています。</li><li>攻撃ストーリーでは、侵入から重要資産までの経路を順に追えます。</li></ul><figure class="fg sky"><ol><li style="--h:0.305"><em>46</em><i aria-hidden="true"></i><span>偵察</span></li><li style="--h:0.338"><em>51</em><i aria-hidden="true"></i><span>リソース開発</span></li><li style="--h:0.146"><em>22</em><i aria-hidden="true"></i><span>初期アクセス</span></li><li style="--h:0.437"><em>66</em><i aria-hidden="true"></i><span>実行</span></li><li style="--h:0.748"><em>113</em><i aria-hidden="true"></i><span>永続化</span></li><li style="--h:0.636"><em>96</em><i aria-hidden="true"></i><span>権限昇格</span></li><li style="--h:1.000" class=max><em>151</em><i aria-hidden="true"></i><span>ステルス</span></li><li style="--h:0.377"><em>57</em><i aria-hidden="true"></i><span>防御機能の妨害</span></li><li style="--h:0.450"><em>68</em><i aria-hidden="true"></i><span>資格情報アクセス</span></li><li style="--h:0.325"><em>49</em><i aria-hidden="true"></i><span>探索</span></li><li style="--h:0.152"><em>23</em><i aria-hidden="true"></i><span>横展開</span></li><li style="--h:0.272"><em>41</em><i aria-hidden="true"></i><span>収集</span></li><li style="--h:0.298"><em>45</em><i aria-hidden="true"></i><span>コマンド＆コントロール</span></li><li style="--h:0.132"><em>20</em><i aria-hidden="true"></i><span>持ち出し</span></li><li style="--h:0.219"><em>33</em><i aria-hidden="true"></i><span>影響</span></li></ol><figcaption>15の戦術と、それぞれに入る技術の数。複数の戦術に入る技術は、それぞれで数えています。</figcaption></figure>
+<div class="say"><h1>MITRE</h1><p class="lead">攻撃者の手口をまとめた ATT&amp;CK v20.2 を、2D・3D の図で読み解きます。AI への攻撃、守りの技術、弱点、工場とスマートフォン、組込み機器の5教材もあります。</p>
+<div class="btns"><a class="btn main" href="mitre/index.html">教材を開く</a><a class="btn" href="mitre/viewer.html">ビューアを開く</a><a class="btn" href="mitre/atlas.html">AI への攻撃</a><a class="btn" href="mitre/d3fend.html">守りの技術</a></div></div>
+<ul class="facts"><li>ATT&amp;CK の706の技術を、戦術と緩和策の両方から引けます。v20 で加わった、AI を狙う手口も載せています。</li><li>攻撃ストーリーでは、侵入から重要資産までの経路を順に追えます。</li></ul><figure class="fg sky"><ol><li style="--h:0.305"><em>46</em><i aria-hidden="true"></i><span>偵察</span></li><li style="--h:0.338"><em>51</em><i aria-hidden="true"></i><span>リソース開発</span></li><li style="--h:0.146"><em>22</em><i aria-hidden="true"></i><span>初期アクセス</span></li><li style="--h:0.437"><em>66</em><i aria-hidden="true"></i><span>実行</span></li><li style="--h:0.748"><em>113</em><i aria-hidden="true"></i><span>永続化</span></li><li style="--h:0.636"><em>96</em><i aria-hidden="true"></i><span>権限昇格</span></li><li style="--h:1.000" class=max><em>151</em><i aria-hidden="true"></i><span>ステルス</span></li><li style="--h:0.377"><em>57</em><i aria-hidden="true"></i><span>防御機能の妨害</span></li><li style="--h:0.450"><em>68</em><i aria-hidden="true"></i><span>資格情報アクセス</span></li><li style="--h:0.325"><em>49</em><i aria-hidden="true"></i><span>探索</span></li><li style="--h:0.152"><em>23</em><i aria-hidden="true"></i><span>横展開</span></li><li style="--h:0.272"><em>41</em><i aria-hidden="true"></i><span>収集</span></li><li style="--h:0.298"><em>45</em><i aria-hidden="true"></i><span>コマンド＆コントロール</span></li><li style="--h:0.132"><em>20</em><i aria-hidden="true"></i><span>持ち出し</span></li><li style="--h:0.219"><em>33</em><i aria-hidden="true"></i><span>影響</span></li></ol><figcaption>15の戦術と、それぞれに入る技術の数。複数の戦術に入る技術は、それぞれで数えています。</figcaption></figure>
 </section>
 <section class="open" id="p-cloud">
 <div class="say"><h1>AWS・Azure 設計図帳</h1><p class="lead">AWS と Azure の参照アーキテクチャを並べ、守り方の違いを構成図と出典つきで学びます。</p>

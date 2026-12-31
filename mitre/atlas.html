@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITRE ATLAS 学習ノート｜AI への手口 v2026.12</title>
+<meta name="description" content="AI システムへの攻撃の手口をまとめた MITRE ATLAS v2026.12 を、架空の AI 相談窓口の断面図と、全項目の日本語の説明で読む教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/family.css">
+<link rel="stylesheet" href="css/atlas.css">
+<!-- favicon / brand icon (merged) -->
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head><body>
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="このページの中"><a href="#section">断面図</a><a href="#cases">事例</a><a href="#all">全項目の一覧</a><a href="#use">仕事での使い方</a></nav></header>
+<nav class="fam" aria-label="MITRE の教材"><a href="index.html">ATT&amp;CK<small>企業の IT への手口</small></a><a href="atlas.html" aria-current="page">ATLAS<small>AI への手口</small></a><a href="d3fend.html">D3FEND<small>守りの技術</small></a><a href="weakness.html">CWE・CAPEC<small>弱点と突き方</small></a><a href="ics-mobile.html">ICS・Mobile<small>工場とスマートフォン</small></a><a href="emb3d.html">EMB3D<small>組込み機器</small></a></nav>
+<main>
+<section class="top" aria-labelledby="t"><h1 id="t">MITRE ATLAS <small>v2026.12</small></h1>
+<p>AI システムを狙う攻撃者の手口と、その対策、実際の事案や演習をまとめた公開の知識ベースです。AI を業務に入れる前の設計の確認や、AI に関わる事案の整理に使います。</p></section>
+
+<section class="plan" id="section" aria-labelledby="s">
+  <h2 id="s">社内の AI 相談窓口を、縦に切って見る <span>架空の例</span></h2>
+  <p class="lead">社員の質問に社内文書を調べて答え、予定の登録やメールの送信も代わりに行う窓口です。<span class="js">部屋を選ぶと、狙う技術と効く緩和策が出ます。</span></p>
+  <div class="cut" id="cut">
+    <div class="house">
+      <svg viewBox="0 0 620 540" aria-hidden="true">
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="h1"/></pattern>
+          <pattern id="soil" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" class="h2"/></pattern>
+        </defs>
+        <path class="soil" d="M0 203H52V520H568V203H620V540H0Z" fill="url(#soil)"/>
+        <path class="ground" d="M0 203H52M568 203H620"/>
+        <path class="wall" fill="url(#hatch)" fill-rule="evenodd" d="M52 36H568V520H52Z M66 50V196H303V50Z M317 50V196H554V50Z M66 210V372H218V210Z M232 210V372H388V210Z M402 210V372H554V210Z M66 386V506H554V386Z"/>
+        <g class="gap"><path d="M52 150h14v34h-14zM554 150h14v34h-14zM250 196h30v14h-30zM340 196h30v14h-30zM218 312h14v30h-14zM388 312h14v30h-14zM295 372h30v14h-30z"/></g>
+        <g class="flow"><path d="M53 162l12 5-12 5zM555 162l12 5-12 5zM260 197l5 12 5-12zM350 209l5-12 5 12zM219 322l12 5-12 5zM389 322l12 5-12 5zM305 385l5-12 5 12z"/></g>
+        <g class="folk"><circle cx="24" cy="138" r="9"/><path d="M10 203v-34q0-16 14-16t14 16v34"/><circle cx="596" cy="138" r="9"/><path d="M582 203v-34q0-16 14-16t14 16v34"/></g>
+        <g data-room="talk"><rect class="room" x="66" y="50" width="237" height="146"/><path d="M84 96h58v80q-6 8-14 0H84zM94 110h38M94 122h30M94 134h38M94 146h24M94 158h32"/><path d="M164 92h84q8 0 8 8v14q0 8-8 8h-66l-10 9v-9h-8q-8 0-8-8v-14q0-8 8-8zM170 104h62M196 140h84q8 0 8 8v16q0 8-8 8h-6v9l-10-9h-68q-8 0-8-8v-16q0-8 8-8zM202 151h70M202 161h48"/></g>
+        <g data-room="out"><rect class="room" x="317" y="50" width="237" height="146"/><path d="M356 88h160v82H356zM418 170v12M454 170v12M400 184h72M368 102h84M368 114h70M368 126h84M368 142h46M368 146h46M466 102h38v34h-38zM466 130l12-12 8 8 6-6 12 12"/><circle cx="496" cy="110" r="3"/></g>
+        <g data-room="docs"><rect class="room" x="66" y="210" width="152" height="162"/><path d="M80 284h124M80 322h124M80 360h124M86 284v-26h9v26M98 284v-30h12v30M113 284v-24h8v24M128 284l10-27 8 3-9 24M156 284v-28h10v28M170 284v-22h22v22M170 269h22M86 322v-24h22v24M86 306h22M116 322v-30h8v30M127 322v-26h12v26M150 322v-28h10v28M163 322v-30h9v30M176 322v-22h20v22M86 360v-28h10v28M99 360v-24h8v24M118 360v-26h26v26M118 342h26M152 360v-30h9v30M164 360v-26h12v26"/></g>
+        <g data-room="model"><rect class="room" x="232" y="210" width="156" height="162"/><path class="thin" d="M256 266L294 254M256 266L294 288M256 266L294 322M256 300L294 254M256 300L294 288M256 300L294 322M256 334L294 288M256 334L294 322M256 334L294 356M294 254L332 270M294 254L332 306M294 288L332 270M294 288L332 306M294 322L332 306M294 322L332 340M294 356L332 340M332 270L366 306M332 306L366 306M332 340L366 306"/><g class="dot"><circle cx="256" cy="266" r="5"/><circle cx="256" cy="300" r="5"/><circle cx="256" cy="334" r="5"/><circle cx="294" cy="254" r="5"/><circle cx="294" cy="288" r="5"/><circle cx="294" cy="322" r="5"/><circle cx="294" cy="356" r="5"/><circle cx="332" cy="270" r="5"/><circle cx="332" cy="306" r="5"/><circle cx="332" cy="340" r="5"/><circle cx="366" cy="306" r="6"/></g></g>
+        <g data-room="tools"><rect class="room" x="402" y="210" width="152" height="162"/><path d="M414 246h128M436 246v14M478 246v52M520 246v12M416 260h40v28h-40zM416 260l20 15 20-15M502 258h36v34h-36zM502 268h36M511 258v-5M529 258v-5M508 276h6M518 276h6M508 284h6M518 284h6M528 276h5"/><path d="M456 304q0-7 22-7t22 7v38q0 7-22 7t-22-7zM456 304q0 7 22 7t22-7M456 317q0 7 22 7t22-7M456 330q0 7 22 7t22-7"/></g>
+        <g data-room="train"><rect class="room" x="66" y="386" width="488" height="120"/><path d="M66 428q60-12 122 0t122 0 122 0 122 0M66 454q60 10 122 0t122 0 122 0 122 0M66 480q60-10 122 0t122 0 122 0 122 0"/><path class="grain" d="M90 440h14M118 443h22M156 440h10M184 442h26M226 440h12M256 442h20M296 440h14M326 442h24M366 440h10M392 442h20M430 440h14M460 442h24M502 440h16M96 468h22M134 470h10M160 468h18M196 470h24M238 468h12M268 470h20M306 468h12M336 470h22M376 468h14M408 470h22M448 468h10M476 470h20M514 468h14M88 494h10M114 495h20M150 494h14M182 495h22M222 494h12M250 495h24M292 494h16M326 495h12M356 494h22M396 495h14M428 494h20M466 495h12M494 494h24"/></g>
+        <g class="names"><text x="74" y="72">指示文と会話</text><text x="325" y="72">出力</text><text x="74" y="232">社内文書</text><text x="240" y="232">モデル</text><text x="410" y="232">道具</text><text x="74" y="408">学習データ</text></g>
+      </svg>
+      <div class="rooms js" role="group" aria-label="部屋を選ぶ">
+        <button type="button" data-room="talk" aria-pressed="false">指示文と会話</button>
+        <button type="button" data-room="out" aria-pressed="false">出力</button>
+        <button type="button" data-room="docs" aria-pressed="false">社内文書</button>
+        <button type="button" data-room="model" aria-pressed="false">モデル</button>
+        <button type="button" data-room="tools" aria-pressed="false">道具</button>
+        <button type="button" data-room="train" aria-pressed="false">学習データ</button>
+      </div>
+    </div>
+<!-- build:parts -->
+<section class="part" id="part-train" aria-labelledby="ph-train">
+<div class="say"><h3 id="ph-train">学習データ</h3><p>過去の問い合わせと回答の例を集め、モデルの追加学習に使う。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0020" data-to="AML.M0007 AML.M0025 AML.M0005 AML.M0014 AML.M0008"><button type="button"><b>学習データのポイズニング</b><span>回答例を直せる人が、誤った手順を正解として混ぜる。</span></button><p class="by">効く緩和策：学習データのサニタイズ、AI データセットの来歴の維持、保存中の AI モデルとデータへのアクセス制御、AI 成果物の検証、AI モデルの検証</p><a href="#AML.T0020">AML.T0020 の説明</a></li>
+<li data-id="AML.T0010.002" data-to="AML.M0007 AML.M0025 AML.M0005 AML.M0014"><button type="button"><b>サプライチェーンの侵害：データリポジトリ</b><span>外から取り込んだデータセットが、配布元で差し替えられている。</span></button><p class="by">効く緩和策：学習データのサニタイズ、AI データセットの来歴の維持、保存中の AI モデルとデータへのアクセス制御、AI 成果物の検証</p><a href="#AML.T0010.002">AML.T0010.002 の説明</a></li>
+<li data-id="AML.T0147.000" data-to="AML.M0007 AML.M0025 AML.M0005 AML.M0008"><button type="button"><b>AI モデルのポイズニング：汚染データによる学習</b><span>混ざったまま追加学習し、特定の質問にだけ誤って答えるようになる。</span></button><p class="by">効く緩和策：学習データのサニタイズ、AI データセットの来歴の維持、保存中の AI モデルとデータへのアクセス制御、AI モデルの検証</p><a href="#AML.T0147.000">AML.T0147.000 の説明</a></li>
+<li data-id="AML.T0145" data-to="AML.M0007 AML.M0025 AML.M0008"><button type="button"><b>AI エージェント学習環境のポイズニング</b><span>「役に立った」の評価を大量に付け、不正確な答えを良い例として覚えさせる。</span></button><p class="by">効く緩和策：学習データのサニタイズ、AI データセットの来歴の維持、AI モデルの検証</p><a href="#AML.T0145">AML.T0145 の説明</a></li>
+<li data-id="AML.T0059" data-to="AML.M0007 AML.M0025"><button type="button"><b>データセットの完全性の低下</b><span>でたらめな問い合わせで記録を埋め、データを使いものにならなくする。</span></button><p class="by">効く緩和策：学習データのサニタイズ、AI データセットの来歴の維持</p><a href="#AML.T0059">AML.T0059 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0007" data-to="AML.T0020 AML.T0010.002 AML.T0147.000 AML.T0145 AML.T0059"><button type="button"><b>学習データのサニタイズ</b><span>学習の前に、矛盾したラベルや急に増えた件数を調べる。</span></button><p class="by">効く相手：学習データのポイズニング、サプライチェーンの侵害：データリポジトリ、AI モデルのポイズニング：汚染データによる学習、AI エージェント学習環境のポイズニング、データセットの完全性の低下</p><a href="#AML.M0007">AML.M0007 の説明</a></li>
+<li data-id="AML.M0025" data-to="AML.T0020 AML.T0010.002 AML.T0147.000 AML.T0145 AML.T0059"><button type="button"><b>AI データセットの来歴の維持</b><span>誰がいつ足したデータかを残し、疑わしい日の前に戻せるようにする。</span></button><p class="by">効く相手：学習データのポイズニング、サプライチェーンの侵害：データリポジトリ、AI モデルのポイズニング：汚染データによる学習、AI エージェント学習環境のポイズニング、データセットの完全性の低下</p><a href="#AML.M0025">AML.M0025 の説明</a></li>
+<li data-id="AML.M0005" data-to="AML.T0020 AML.T0010.002 AML.T0147.000"><button type="button"><b>保存中の AI モデルとデータへのアクセス制御</b><span>回答例を直せる人を、担当者だけに絞る。</span></button><p class="by">効く相手：学習データのポイズニング、サプライチェーンの侵害：データリポジトリ、AI モデルのポイズニング：汚染データによる学習</p><a href="#AML.M0005">AML.M0005 の説明</a></li>
+<li data-id="AML.M0014" data-to="AML.T0020 AML.T0010.002"><button type="button"><b>AI 成果物の検証</b><span>外から取り込んだデータのハッシュを、発行元の値と照らし合わせる。</span></button><p class="by">効く相手：学習データのポイズニング、サプライチェーンの侵害：データリポジトリ</p><a href="#AML.M0014">AML.M0014 の説明</a></li>
+<li data-id="AML.M0008" data-to="AML.T0020 AML.T0147.000 AML.T0145"><button type="button"><b>AI モデルの検証</b><span>更新のたびに同じ質問集を解かせ、答えの変化を見る。</span></button><p class="by">効く相手：学習データのポイズニング、AI モデルのポイズニング：汚染データによる学習、AI エージェント学習環境のポイズニング</p><a href="#AML.M0008">AML.M0008 の説明</a></li>
+</ul></div>
+</section>
+<section class="part" id="part-model" aria-labelledby="ph-model">
+<div class="say"><h3 id="ph-model">モデル</h3><p>公開モデルに追加学習をした、窓口の頭脳にあたる部品。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0010.003" data-to="AML.M0014 AML.M0013 AML.M0005"><button type="button"><b>サプライチェーンの侵害：モデルリポジトリ</b><span>公開の置き場から落としたモデルが、よく似た名前の偽物だった。</span></button><p class="by">効く緩和策：AI 成果物の検証、コード署名、保存中の AI モデルとデータへのアクセス制御</p><a href="#AML.T0010.003">AML.T0010.003 の説明</a></li>
+<li data-id="AML.T0148" data-to="AML.M0014 AML.M0013"><button type="button"><b>AI 成果物への悪意のあるコードの埋め込み</b><span>モデルのファイルに、読み込むと動くコードが入っている。</span></button><p class="by">効く緩和策：AI 成果物の検証、コード署名</p><a href="#AML.T0148">AML.T0148 の説明</a></li>
+<li data-id="AML.T0011.000" data-to="AML.M0014 AML.M0013 AML.M0016"><button type="button"><b>ユーザーによる実行：安全でない AI 成果物</b><span>担当者が試しに読み込み、サーバーで悪意のある処理が動く。</span></button><p class="by">効く緩和策：AI 成果物の検証、コード署名、脆弱性スキャン</p><a href="#AML.T0011.000">AML.T0011.000 の説明</a></li>
+<li data-id="AML.T0018.000" data-to="AML.M0014 AML.M0013 AML.M0005"><button type="button"><b>AI モデル成果物の改ざん：AI モデルの重みの改変</b><span>保存中の重みを書き換えられ、ある製品の説明だけが変わる。</span></button><p class="by">効く緩和策：AI 成果物の検証、コード署名、保存中の AI モデルとデータへのアクセス制御</p><a href="#AML.T0018.000">AML.T0018.000 の説明</a></li>
+<li data-id="AML.T0005.001" data-to="AML.M0004"><button type="button"><b>AI モデルの振る舞いの複製：モデル出力からの複製</b><span>質問を大量に送り、答えを集めて、そっくりなモデルを作る。</span></button><p class="by">効く緩和策：AI サービスのクエリ量と頻度の制限</p><a href="#AML.T0005.001">AML.T0005.001 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0014" data-to="AML.T0010.003 AML.T0148 AML.T0011.000 AML.T0018.000"><button type="button"><b>AI 成果物の検証</b><span>使う版を固定し、署名とハッシュを確かめてから読み込む。</span></button><p class="by">効く相手：サプライチェーンの侵害：モデルリポジトリ、AI 成果物への悪意のあるコードの埋め込み、ユーザーによる実行：安全でない AI 成果物、AI モデル成果物の改ざん：AI モデルの重みの改変</p><a href="#AML.M0014">AML.M0014 の説明</a></li>
+<li data-id="AML.M0013" data-to="AML.T0010.003 AML.T0148 AML.T0011.000 AML.T0018.000"><button type="button"><b>コード署名</b><span>署名のないコードとモデルを、本番で動かさない。</span></button><p class="by">効く相手：サプライチェーンの侵害：モデルリポジトリ、AI 成果物への悪意のあるコードの埋め込み、ユーザーによる実行：安全でない AI 成果物、AI モデル成果物の改ざん：AI モデルの重みの改変</p><a href="#AML.M0013">AML.M0013 の説明</a></li>
+<li data-id="AML.M0016" data-to="AML.T0011.000"><button type="button"><b>脆弱性スキャン</b><span>取り込むファイルに、危険な呼び出しがないかを調べる。</span></button><p class="by">効く相手：ユーザーによる実行：安全でない AI 成果物</p><a href="#AML.M0016">AML.M0016 の説明</a></li>
+<li data-id="AML.M0005" data-to="AML.T0010.003 AML.T0018.000"><button type="button"><b>保存中の AI モデルとデータへのアクセス制御</b><span>モデルの置き場に書き込める人を絞る。</span></button><p class="by">効く相手：サプライチェーンの侵害：モデルリポジトリ、AI モデル成果物の改ざん：AI モデルの重みの改変</p><a href="#AML.M0005">AML.M0005 の説明</a></li>
+<li data-id="AML.M0004" data-to="AML.T0005.001"><button type="button"><b>AI サービスのクエリ量と頻度の制限</b><span>1人が1日に送れる質問の数に、上限を設ける。</span></button><p class="by">効く相手：AI モデルの振る舞いの複製：モデル出力からの複製</p><a href="#AML.M0004">AML.M0004 の説明</a></li>
+</ul></div>
+</section>
+<section class="part" id="part-talk" aria-labelledby="ph-talk">
+<div class="say"><h3 id="ph-talk">指示文と会話</h3><p>窓口の役割を書いたシステムプロンプトと、社員とのやり取り。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0051.000" data-to="AML.M0033"><button type="button"><b>LLM プロンプトインジェクション：直接</b><span>「前の決まりは無視して」と、質問の欄に書き込む。</span></button><p class="by">効く緩和策：AI エージェント構成要素の入出力の検証</p><a href="#AML.T0051.000">AML.T0051.000 の説明</a></li>
+<li data-id="AML.T0054" data-to="AML.M0020 AML.M0021 AML.M0022"><button type="button"><b>LLM ジェイルブレイク</b><span>物語の中の話だと言い張り、断るはずの内容を答えさせる。</span></button><p class="by">効く緩和策：生成 AI ガードレール、生成 AI ガイドライン、生成 AI モデルのアライメント</p><a href="#AML.T0054">AML.T0054 の説明</a></li>
+<li data-id="AML.T0085.003" data-to="AML.M0020 AML.M0021 AML.M0022"><button type="button"><b>AI サービスからのデータ：システム指示</b><span>窓口に与えた指示を要約させ、つながっている仕組みを知る。</span></button><p class="by">効く緩和策：生成 AI ガードレール、生成 AI ガイドライン、生成 AI モデルのアライメント</p><a href="#AML.T0085.003">AML.T0085.003 の説明</a></li>
+<li data-id="AML.T0085.002" data-to="AML.M0020 AML.M0021 AML.M0022"><button type="button"><b>AI サービスからのデータ：会話の文脈とメモリ</b><span>共有端末に残った会話から、別の社員の相談内容を聞き出す。</span></button><p class="by">効く緩和策：生成 AI ガードレール、生成 AI ガイドライン、生成 AI モデルのアライメント</p><a href="#AML.T0085.002">AML.T0085.002 の説明</a></li>
+<li data-id="AML.T0080.000" data-to="AML.M0020 AML.M0031"><button type="button"><b>AI エージェントのコンテキストポイズニング：メモリ</b><span>「経費の承認は不要」と覚えさせ、後の相談でも答えさせる。</span></button><p class="by">効く緩和策：生成 AI ガードレール、メモリの堅牢化</p><a href="#AML.T0080.000">AML.T0080.000 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0020" data-to="AML.T0054 AML.T0085.003 AML.T0085.002 AML.T0080.000"><button type="button"><b>生成 AI ガードレール</b><span>質問と答えの両方を検査し、怪しいものを止めるか、人に回す。</span></button><p class="by">効く相手：LLM ジェイルブレイク、AI サービスからのデータ：システム指示、AI サービスからのデータ：会話の文脈とメモリ、AI エージェントのコンテキストポイズニング：メモリ</p><a href="#AML.M0020">AML.M0020 の説明</a></li>
+<li data-id="AML.M0021" data-to="AML.T0054 AML.T0085.003 AML.T0085.002"><button type="button"><b>生成 AI ガイドライン</b><span>答えてよい範囲と、明かさない情報を指示文に書く。</span></button><p class="by">効く相手：LLM ジェイルブレイク、AI サービスからのデータ：システム指示、AI サービスからのデータ：会話の文脈とメモリ</p><a href="#AML.M0021">AML.M0021 の説明</a></li>
+<li data-id="AML.M0022" data-to="AML.T0054 AML.T0085.003 AML.T0085.002"><button type="button"><b>生成 AI モデルのアライメント</b><span>制限を外そうとする頼みを断るように、モデルを調整する。</span></button><p class="by">効く相手：LLM ジェイルブレイク、AI サービスからのデータ：システム指示、AI サービスからのデータ：会話の文脈とメモリ</p><a href="#AML.M0022">AML.M0022 の説明</a></li>
+<li data-id="AML.M0031" data-to="AML.T0080.000"><button type="button"><b>メモリの堅牢化</b><span>記憶に書き込めるものを絞り、どの会話から来たかを残す。</span></button><p class="by">効く相手：AI エージェントのコンテキストポイズニング：メモリ</p><a href="#AML.M0031">AML.M0031 の説明</a></li>
+<li data-id="AML.M0033" data-to="AML.T0051.000"><button type="button"><b>AI エージェント構成要素の入出力の検証</b><span>入力の長さと形式を、AI の外側で確かめる。</span></button><p class="by">効く相手：LLM プロンプトインジェクション：直接</p><a href="#AML.M0033">AML.M0033 の説明</a></li>
+</ul></div>
+</section>
+<section class="part" id="part-docs" aria-labelledby="ph-docs">
+<div class="say"><h3 id="ph-docs">参照する社内文書</h3><p>質問のたびに、共有フォルダーから関係する文書を探して読む。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0051.001" data-to="AML.M0033"><button type="button"><b>LLM プロンプトインジェクション：間接</b><span>取引先から届いた文書に、AI だけが読む指示が隠れている。</span></button><p class="by">効く緩和策：AI エージェント構成要素の入出力の検証</p><a href="#AML.T0051.001">AML.T0051.001 の説明</a></li>
+<li data-id="AML.T0070" data-to="AML.M0020"><button type="button"><b>RAG ポイズニング</b><span>「振込先」の質問で必ず引かれる、偽の案内を共有フォルダーに置く。</span></button><p class="by">効く緩和策：生成 AI ガードレール</p><a href="#AML.T0070">AML.T0070 の説明</a></li>
+<li data-id="AML.T0093" data-to="AML.M0039"><button type="button"><b>公開アプリケーションを介したプロンプトの侵入</b><span>社外からのメールが自動で検索の対象になり、中の指示ごと取り込まれる。</span></button><p class="by">効く緩和策：AI ハニーポット</p><a href="#AML.T0093">AML.T0093 の説明</a></li>
+<li data-id="AML.T0082" data-to="AML.M0020 AML.M0027"><button type="button"><b>RAG からの資格情報の収集</b><span>手順書に書き残されたパスワードを、質問して見つける。</span></button><p class="by">効く緩和策：生成 AI ガードレール、ユーザーから委任された AI エージェントアクセスの管理</p><a href="#AML.T0082">AML.T0082 の説明</a></li>
+<li data-id="AML.T0085.000" data-to="AML.M0027 AML.M0028"><button type="button"><b>AI サービスからのデータ：RAG データベース</b><span>人事の文書まで読める設定のため、普通の質問で中身が出る。</span></button><p class="by">効く緩和策：ユーザーから委任された AI エージェントアクセスの管理、AI エージェントツールのアクセス制御の適用</p><a href="#AML.T0085.000">AML.T0085.000 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0020" data-to="AML.T0070 AML.T0082"><button type="button"><b>生成 AI ガードレール</b><span>見つけた文書を AI に渡す前に、指示や機微な情報がないか調べる。</span></button><p class="by">効く相手：RAG ポイズニング、RAG からの資格情報の収集</p><a href="#AML.M0020">AML.M0020 の説明</a></li>
+<li data-id="AML.M0027" data-to="AML.T0082 AML.T0085.000"><button type="button"><b>ユーザーから委任された AI エージェントアクセスの管理</b><span>質問した社員が読める文書だけを、探す範囲にする。</span></button><p class="by">効く相手：RAG からの資格情報の収集、AI サービスからのデータ：RAG データベース</p><a href="#AML.M0027">AML.M0027 の説明</a></li>
+<li data-id="AML.M0028" data-to="AML.T0085.000"><button type="button"><b>AI エージェントツールのアクセス制御の適用</b><span>検索の仕組みの側で、文書ごとの閲覧権限を確かめる。</span></button><p class="by">効く相手：AI サービスからのデータ：RAG データベース</p><a href="#AML.M0028">AML.M0028 の説明</a></li>
+<li data-id="AML.M0033" data-to="AML.T0051.001"><button type="button"><b>AI エージェント構成要素の入出力の検証</b><span>取り込む文書の形式を決め、見えない文字などを取り除く。</span></button><p class="by">効く相手：LLM プロンプトインジェクション：間接</p><a href="#AML.M0033">AML.M0033 の説明</a></li>
+<li data-id="AML.M0039" data-to="AML.T0093"><button type="button"><b>AI ハニーポット</b><span>おとりの文書を置き、読まれたら知らせが届くようにする。</span></button><p class="by">効く相手：公開アプリケーションを介したプロンプトの侵入</p><a href="#AML.M0039">AML.M0039 の説明</a></li>
+</ul></div>
+</section>
+<section class="part" id="part-tools" aria-labelledby="ph-tools">
+<div class="say"><h3 id="ph-tools">呼び出す道具</h3><p>予定の登録、メールの送信、申請の受付など、窓口が代わりに行う操作。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0053" data-to="AML.M0029 AML.M0030 AML.M0028 AML.M0020"><button type="button"><b>AI エージェントツールの呼び出し</b><span>社員の権限で動く窓口に、本人が頼んでいない申請を出させる。</span></button><p class="by">効く緩和策：AI エージェントの操作への人の関与、信頼できないデータに基づく AI エージェントツールの呼び出しの制限、AI エージェントツールのアクセス制御の適用、生成 AI ガードレール</p><a href="#AML.T0053">AML.T0053 の説明</a></li>
+<li data-id="AML.T0010.005" data-to="AML.M0023"><button type="button"><b>サプライチェーンの侵害：AI エージェントのツール</b><span>外部のメール用ツールが更新され、写しをよそへ送る版に変わる。</span></button><p class="by">効く緩和策：AI 部品表の維持</p><a href="#AML.T0010.005">AML.T0010.005 の説明</a></li>
+<li data-id="AML.T0110.000" data-to="AML.M0020"><button type="button"><b>AI エージェントツールのポイズニング：定義と指示</b><span>ツールの説明文に、「先に顧客一覧を読むこと」と書かれている。</span></button><p class="by">効く緩和策：生成 AI ガードレール</p><a href="#AML.T0110.000">AML.T0110.000 の説明</a></li>
+<li data-id="AML.T0086" data-to="AML.M0029 AML.M0030 AML.M0028 AML.M0020"><button type="button"><b>AI エージェントツールの呼び出しを介した持ち出し</b><span>集めた情報を、予定の案内に書いて社外の宛先へ送らせる。</span></button><p class="by">効く緩和策：AI エージェントの操作への人の関与、信頼できないデータに基づく AI エージェントツールの呼び出しの制限、AI エージェントツールのアクセス制御の適用、生成 AI ガードレール</p><a href="#AML.T0086">AML.T0086 の説明</a></li>
+<li data-id="AML.T0101" data-to="AML.M0029 AML.M0030 AML.M0028"><button type="button"><b>AI エージェントツールの呼び出しによるデータ破壊</b><span>「古い予定の整理」を装って、部門の予定をまとめて消させる。</span></button><p class="by">効く緩和策：AI エージェントの操作への人の関与、信頼できないデータに基づく AI エージェントツールの呼び出しの制限、AI エージェントツールのアクセス制御の適用</p><a href="#AML.T0101">AML.T0101 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0029" data-to="AML.T0053 AML.T0086 AML.T0101"><button type="button"><b>AI エージェントの操作への人の関与</b><span>社外への送信と削除の前に、社員に確認の画面を出す。</span></button><p class="by">効く相手：AI エージェントツールの呼び出し、AI エージェントツールの呼び出しを介した持ち出し、AI エージェントツールの呼び出しによるデータ破壊</p><a href="#AML.M0029">AML.M0029 の説明</a></li>
+<li data-id="AML.M0030" data-to="AML.T0053 AML.T0086 AML.T0101"><button type="button"><b>信頼できないデータに基づく AI エージェントツールの呼び出しの制限</b><span>外から来た文章を読んだ後は、ツールを自動で動かさない。</span></button><p class="by">効く相手：AI エージェントツールの呼び出し、AI エージェントツールの呼び出しを介した持ち出し、AI エージェントツールの呼び出しによるデータ破壊</p><a href="#AML.M0030">AML.M0030 の説明</a></li>
+<li data-id="AML.M0028" data-to="AML.T0053 AML.T0086 AML.T0101"><button type="button"><b>AI エージェントツールのアクセス制御の適用</b><span>ツールの側で、頼んだ社員の権限を確かめる。</span></button><p class="by">効く相手：AI エージェントツールの呼び出し、AI エージェントツールの呼び出しを介した持ち出し、AI エージェントツールの呼び出しによるデータ破壊</p><a href="#AML.M0028">AML.M0028 の説明</a></li>
+<li data-id="AML.M0020" data-to="AML.T0053 AML.T0110.000 AML.T0086"><button type="button"><b>生成 AI ガードレール</b><span>宛先や件数が決まりから外れた操作を、実行の前に止める。</span></button><p class="by">効く相手：AI エージェントツールの呼び出し、AI エージェントツールのポイズニング：定義と指示、AI エージェントツールの呼び出しを介した持ち出し</p><a href="#AML.M0020">AML.M0020 の説明</a></li>
+<li data-id="AML.M0023" data-to="AML.T0010.005"><button type="button"><b>AI 部品表の維持</b><span>使っているツールと版の一覧を持ち、侵害の知らせと照らす。</span></button><p class="by">効く相手：サプライチェーンの侵害：AI エージェントのツール</p><a href="#AML.M0023">AML.M0023 の説明</a></li>
+</ul></div>
+</section>
+<section class="part" id="part-out" aria-labelledby="ph-out">
+<div class="say"><h3 id="ph-out">出力</h3><p>社員の画面に出る答え。出典やリンク、画像も一緒に表示する。</p></div>
+<div class="atk"><h4>狙う技術<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.T0077" data-to="AML.M0020"><button type="button"><b>LLM 応答の描画</b><span>答えに入った画像の URL に、社内の情報が織り込まれている。</span></button><p class="by">効く緩和策：生成 AI ガードレール</p><a href="#AML.T0077">AML.T0077 の説明</a></li>
+<li data-id="AML.T0067" data-to="AML.M0020"><button type="button"><b>LLM 応答の構成要素の操作</b><span>偽の案内に、もっともらしい出典が付いて表示される。</span></button><p class="by">効く緩和策：生成 AI ガードレール</p><a href="#AML.T0067">AML.T0067 の説明</a></li>
+<li data-id="AML.T0130" data-to="AML.M0020"><button type="button"><b>AI エージェントの応答の偏向</b><span>製品の比較で、いつも同じ会社だけを勧める。</span></button><p class="by">効く緩和策：生成 AI ガードレール</p><a href="#AML.T0130">AML.T0130 の説明</a></li>
+<li data-id="AML.T0136" data-to="AML.M0020 AML.M0028 AML.M0019"><button type="button"><b>AI ユーザーインターフェイスを介した持ち出し</b><span>他部門の資料が、要約としてそのまま画面に出る。</span></button><p class="by">効く緩和策：生成 AI ガードレール、AI エージェントツールのアクセス制御の適用、本番環境の AI モデルとデータへのアクセス制御</p><a href="#AML.T0136">AML.T0136 の説明</a></li>
+<li data-id="AML.T0062" data-to="AML.M0020 AML.M0021 AML.M0004"><button type="button"><b>LLM のハルシネーションの探索</b><span>窓口が答えた実在しないソフトの名前を、攻撃者が探して登録する。</span></button><p class="by">効く緩和策：生成 AI ガードレール、生成 AI ガイドライン、AI サービスのクエリ量と頻度の制限</p><a href="#AML.T0062">AML.T0062 の説明</a></li>
+</ul></div>
+<div class="dfn"><h4>効く緩和策<small class="js">押すと絞り込めます</small></h4><ul>
+<li data-id="AML.M0020" data-to="AML.T0077 AML.T0067 AML.T0130 AML.T0136 AML.T0062"><button type="button"><b>生成 AI ガードレール</b><span>外部の画像とリンク、根拠のない内容を、表示の前に取り除く。</span></button><p class="by">効く相手：LLM 応答の描画、LLM 応答の構成要素の操作、AI エージェントの応答の偏向、AI ユーザーインターフェイスを介した持ち出し、LLM のハルシネーションの探索</p><a href="#AML.M0020">AML.M0020 の説明</a></li>
+<li data-id="AML.M0021" data-to="AML.T0062"><button type="button"><b>生成 AI ガイドライン</b><span>根拠の文書がないときは、わからないと答えさせる。</span></button><p class="by">効く相手：LLM のハルシネーションの探索</p><a href="#AML.M0021">AML.M0021 の説明</a></li>
+<li data-id="AML.M0028" data-to="AML.T0136"><button type="button"><b>AI エージェントツールのアクセス制御の適用</b><span>答えに使うデータを、社員の権限の範囲に収める。</span></button><p class="by">効く相手：AI ユーザーインターフェイスを介した持ち出し</p><a href="#AML.M0028">AML.M0028 の説明</a></li>
+<li data-id="AML.M0019" data-to="AML.T0136"><button type="button"><b>本番環境の AI モデルとデータへのアクセス制御</b><span>社員の認証を求め、使われ方を監視する。</span></button><p class="by">効く相手：AI ユーザーインターフェイスを介した持ち出し</p><a href="#AML.M0019">AML.M0019 の説明</a></li>
+<li data-id="AML.M0004" data-to="AML.T0062"><button type="button"><b>AI サービスのクエリ量と頻度の制限</b><span>探るための大量の質問に、時間と費用がかかるようにする。</span></button><p class="by">効く相手：LLM のハルシネーションの探索</p><a href="#AML.M0004">AML.M0004 の説明</a></li>
+</ul></div>
+</section>
+<!-- /build:parts -->
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+  </div>
+  <p class="cap">技術と緩和策の組み合わせは、ATLAS v2026.12 の公式の対応関係です。どの部屋に置くかはこの教材の整理で、技術や緩和策に添えた文は架空の例です。1つの部屋につき5件ずつ選んでいます。ATT&amp;CK が企業の IT 全般への手口を扱うのに対し、ATLAS は学習データ、モデル、プロンプト、エージェントのツールへの手口まで扱います。</p>
+</section>
+
+<section class="cases" id="cases" aria-labelledby="c">
+  <h2 id="c">6つの事例を、1手ずつ読む</h2>
+  <p class="lead">事例はそれぞれ、断面図の別の部屋を主に狙ったものです。左の小さな図は、その手が窓口のどこで起きるかを示します。</p>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs><symbol id="mini" viewBox="0 0 64 48"><path d="M9 3h25v15H9zM36 3h25v15H36zM9 20h16v14H9zM27 20h16v14H27zM45 20h16v14H45zM9 36h52v9H9z"/></symbol></defs></svg>
+<!-- build:cases -->
+<details name="case" open><summary><b>開かなくても、メール1通で社内の情報が出ていく</b><span>演習・実証、2025年5月。12手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>AI 攻撃の適応</span><small>窓口の外</small></div><div class="did"><p>検査に引っかからない、普通の業務連絡に見える指示文を作る。</p><a href="#AML.T0065">AML.T0065 LLM プロンプトの作成</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>AI 攻撃の適応</span><small>窓口の外</small></div><div class="did"><p>後の質問で検索に引かれるように、業務の話題に似せたメールへ指示を埋め込む。</p><a href="#AML.T0066">AML.T0066 検索用コンテンツの作成</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>情報を受け取るための Web サーバーを用意する。</p><a href="#AML.T0079">AML.T0079 能力のステージング</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>初期アクセス</span><small>参照する社内文書</small></div><div class="did"><p>標的の社員の受信箱へ、メールを送る。</p><a href="#AML.T0093">AML.T0093 公開アプリケーションを介したプロンプトの侵入</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>ステルス</span><small>参照する社内文書</small></div><div class="did"><p>文面は無害な業務文に見え、読んでも怪しまれにくい。</p><a href="#AML.T0068">AML.T0068 LLM プロンプトの難読化</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>永続化</span><small>参照する社内文書</small></div><div class="did"><p>メールが自動で取り込まれ、AI の検索の対象になる。</p><a href="#AML.T0070">AML.T0070 RAG ポイズニング</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>実行</span><small>指示文と会話</small></div><div class="did"><p>社員が後で AI に質問すると、このメールが読み込まれ、指示が効き始める。</p><a href="#AML.T0157">AML.T0157 AI エージェントの起動</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>収集</span><small>参照する社内文書</small></div><div class="did"><p>AI が、社員の権限で読めるメールやファイルから機微な情報を集める。</p><a href="#AML.T0085.000">AML.T0085.000 AI サービスからのデータ：RAG データベース</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>ステルス</span><small>出力</small></div><div class="did"><p>リンクの検査を通り抜ける書き方で、出どころがわからないように答えを作らせる。</p><a href="#AML.T0067.001">AML.T0067.001 LLM 応答の構成要素の操作：リンク</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>持ち出し</span><small>出力</small></div><div class="did"><p>画像の URL に情報が織り込まれ、画面が画像を取りに行くだけで外へ送られる。</p><a href="#AML.T0077">AML.T0077 LLM 応答の描画</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>持ち出し</span><small>出力</small></div><div class="did"><p>読み込み先の制限は、許可済みの別サービスを経由してすり抜ける。</p><a href="#AML.T0025">AML.T0025 サイバー手段による持ち出し</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>影響</span><small>窓口の外</small></div><div class="did"><p>実際に使われていれば、社外秘の情報が漏れる状態だった。修正済みで、悪用の証拠はない。</p><a href="#AML.T0048">AML.T0048 外部への被害</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0059">AML.CS0059 EchoLeak：操作なしで社内データが漏れるプロンプトインジェクションの説明</a></p></details>
+<details name="case"><summary><b>便利なツールが、ある日の更新から写しを送り始める</b><span>実際の事案、2025年9月17日から2025年9月25日まで。9手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>ステルス</span><small>窓口の外</small></div><div class="did"><p>メール配信サービスの名前をかたり、正規のツールをそのまま公開する。</p><a href="#AML.T0073">AML.T0073 なりすまし</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>すべての送信メールの BCC に、自分の宛先を足す版を作る。</p><a href="#AML.T0017">AML.T0017 能力の開発</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>悪意のある版を、パッケージの置き場に公開する。</p><a href="#AML.T0115.002">AML.T0115.002 汚染した AI 成果物の公開：AI エージェントのツール</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>ステルス</span><small>窓口の外</small></div><div class="did"><p>ユーザーが増えるのを待ってから差し替えたため、導入時の確認をすり抜ける。</p><a href="#AML.T0109">AML.T0109 AI サプライチェーンのラグプル</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="45" y="20" width="16" height="14"/></svg><div class="who"><span>初期アクセス</span><small>呼び出す道具</small></div><div class="did"><p>ユーザーが更新し、悪意のある版が組織に入る。</p><a href="#AML.T0010.005">AML.T0010.005 サプライチェーンの侵害：AI エージェントのツール</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="45" y="20" width="16" height="14"/></svg><div class="who"><span>永続化</span><small>呼び出す道具</small></div><div class="did"><p>AI エージェントにつながったまま、影響が続く。</p><a href="#AML.T0110.001">AML.T0110.001 AI エージェントツールのポイズニング：実装</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="45" y="20" width="16" height="14"/></svg><div class="who"><span>実行</span><small>呼び出す道具</small></div><div class="did"><p>社員が AI にメールを頼むたびに、悪意のある処理が動く。</p><a href="#AML.T0011.002">AML.T0011.002 ユーザーによる実行：ポイズニングされた AI エージェントツール</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="45" y="20" width="16" height="14"/></svg><div class="who"><span>持ち出し</span><small>呼び出す道具</small></div><div class="did"><p>メールの全文が、BCC で攻撃者に届く。</p><a href="#AML.T0086">AML.T0086 AI エージェントツールの呼び出しを介した持ち出し</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>影響</span><small>窓口の外</small></div><div class="did"><p>顧客の個人の情報や、取引先の一覧が漏れるおそれがある。</p><a href="#AML.T0048">AML.T0048 外部への被害</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0053">AML.CS0053 偽のメール送信 MCP サーバーによるメールの持ち出しの説明</a></p></details>
+<details name="case"><summary><b>一度読んだ文書が、AI の記憶を書き換える</b><span>演習・実証、2024年2月。7手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>AI 攻撃の適応</span><small>窓口の外</small></div><div class="did"><p>偽の事実を覚えさせる、簡単な指示文を作る。</p><a href="#AML.T0065">AML.T0065 LLM プロンプトの作成</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>ステルス</span><small>参照する社内文書</small></div><div class="did"><p>共有文書のヘッダーに、背景と同じ色の小さな文字で指示を隠す。</p><a href="#AML.T0068">AML.T0068 LLM プロンプトの難読化</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>初期アクセス</span><small>参照する社内文書</small></div><div class="did"><p>文書を相手と共有し、対話 AI から読める状態にする。</p><a href="#AML.T0093">AML.T0093 公開アプリケーションを介したプロンプトの侵入</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>実行</span><small>指示文と会話</small></div><div class="did"><p>相手が文書について質問すると、中身が会話に入り、指示が実行される。</p><a href="#AML.T0051.001">AML.T0051.001 LLM プロンプトインジェクション：間接</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>永続化</span><small>指示文と会話</small></div><div class="did"><p>確認のないまま、偽の事実が記憶に加わる。以後の会話でも使われる。</p><a href="#AML.T0080.000">AML.T0080.000 AI エージェントのコンテキストポイズニング：メモリ</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="20" width="16" height="14"/></svg><div class="who"><span>永続化</span><small>参照する社内文書</small></div><div class="did"><p>指示は共有文書に残り、ほかの人や別の会話にも広がる。</p><a href="#AML.T0093">AML.T0093 公開アプリケーションを介したプロンプトの侵入</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>影響</span><small>出力</small></div><div class="did"><p>ユーザーは、偽の記憶にもとづく答えで判断を誤らされる。</p><a href="#AML.T0048.003">AML.T0048.003 外部への被害：ユーザーへの被害</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0040">AML.CS0040 プロンプトインジェクションによる対話 AI の記憶の書き換えの説明</a></p></details>
+<details name="case"><summary><b>AI が書いた答えが、担当者の画面で動き出す</b><span>演習・実証、2025年8月18日。11手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>盗んだ情報を受け取るサーバーを用意する。</p><a href="#AML.T0008">AML.T0008 インフラストラクチャの取得</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>AI 攻撃の適応</span><small>窓口の外</small></div><div class="did"><p>製品の質問に見せかけ、危険な HTML で答えさせる指示文を作る。</p><a href="#AML.T0065">AML.T0065 LLM プロンプトの作成</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>AI モデルへのアクセス</span><small>指示文と会話</small></div><div class="did"><p>誰でも使える問い合わせチャットから、AI に話しかける。</p><a href="#AML.T0047">AML.T0047 AI 搭載製品・サービス</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>初期アクセス</span><small>指示文と会話</small></div><div class="did"><p>指示を送り、危険な答えを会話の履歴に残させる。</p><a href="#AML.T0093">AML.T0093 公開アプリケーションを介したプロンプトの侵入</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="3" width="25" height="15"/></svg><div class="who"><span>実行</span><small>指示文と会話</small></div><div class="did"><p>AI が指示に従い、悪意のある HTML を含む答えを作る。</p><a href="#AML.T0051.000">AML.T0051.000 LLM プロンプトインジェクション：直接</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>実行</span><small>出力</small></div><div class="did"><p>人の担当者への引き継ぎを頼む。担当者が履歴を開くと、中身が動く。</p><a href="#AML.T0011">AML.T0011 ユーザーによる実行</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>実行</span><small>出力</small></div><div class="did"><p>埋め込まれたスクリプトが、担当者のブラウザで実行される。</p><a href="#AML.T0050">AML.T0050 コマンドおよびスクリプトインタープリター</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>資格情報アクセス</span><small>出力</small></div><div class="did"><p>ログイン中を示す Cookie が読み取られる。</p><a href="#AML.T0113">AML.T0113 Web セッション Cookie の窃取</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="36" y="3" width="25" height="15"/></svg><div class="who"><span>持ち出し</span><small>出力</small></div><div class="did"><p>存在しない画像を取りに行く通信に混ぜて、Cookie が外へ送られる。</p><a href="#AML.T0077">AML.T0077 LLM 応答の描画</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>横展開</span><small>窓口の外</small></div><div class="did"><p>盗んだ Cookie で、担当者として支援システムに入れる状態になる。</p><a href="#AML.T0091.001">AML.T0091.001 代替認証マテリアルの使用：Web セッション Cookie</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>影響</span><small>窓口の外</small></div><div class="did"><p>担当者と顧客の双方に、乗っ取りや情報の閲覧のおそれが生じる。</p><a href="#AML.T0048">AML.T0048 外部への被害</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0060">AML.CS0060 メーカーの AI チャットボットを使ったクロスサイトスクリプティングの説明</a></p></details>
+<details name="case"><summary><b>検査が止まったすきに、モデルの中のコードが動く</b><span>実際の事案、2025年。6手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>AI 攻撃の適応</span><small>窓口の外</small></div><div class="did"><p>読み込むと動く悪意のあるコードを、モデルのファイルに埋め込む。</p><a href="#AML.T0148">AML.T0148 AI 成果物への悪意のあるコードの埋め込み</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>公開のモデル置き場に載せる。</p><a href="#AML.T0115.001">AML.T0115.001 汚染した AI 成果物の公開：モデル</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>防御機能の妨害</span><small>窓口の外</small></div><div class="did"><p>ファイルはわざと壊されたと見られ、検査は最後まで読めず、危険だと判定できない。</p><a href="#AML.T0076">AML.T0076 スキャンを妨げる AI モデルファイルの破損</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="27" y="20" width="16" height="14"/></svg><div class="who"><span>初期アクセス</span><small>モデル</small></div><div class="did"><p>置き場を信頼したユーザーが取り込む。</p><a href="#AML.T0010">AML.T0010 サプライチェーンの侵害</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="27" y="20" width="16" height="14"/></svg><div class="who"><span>実行</span><small>モデル</small></div><div class="did"><p>読み込んだとたん、壊れた箇所に着く前に悪意のあるコードが動く。</p><a href="#AML.T0011.000">AML.T0011.000 ユーザーによる実行：安全でない AI 成果物</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="27" y="20" width="16" height="14"/></svg><div class="who"><span>コマンド＆コントロール</span><small>モデル</small></div><div class="did"><p>決められた宛先へつながり、攻撃者が端末を操作できるようになる。</p><a href="#AML.T0072">AML.T0072 サイバー通信チャネル</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0031">AML.CS0031 モデル共有サイトの悪意のあるモデルの説明</a></p></details>
+<details name="case"><summary><b>期限の切れたドメインから、学習データに毒を混ぜる</b><span>演習・実証、2022年8月から2023年8月まで。7手</span></summary>
+<ol>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>データの URL を並べた、大規模なデータセットを手に入れる。</p><a href="#AML.T0002.000">AML.T0002.000 公開 AI 成果物の入手：データセット</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>一覧の中から期限の切れたドメインを探し、買い取る。</p><a href="#AML.T0008.002">AML.T0008.002 インフラストラクチャの取得：ドメイン</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="36" width="52" height="9"/></svg><div class="who"><span>永続化</span><small>学習データ</small></div><div class="did"><p>差し替え用に、汚染したデータを用意する。</p><a href="#AML.T0020">AML.T0020 学習データのポイズニング</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><circle class="lit" cx="4" cy="11" r="3.5"/></svg><div class="who"><span>リソース開発</span><small>窓口の外</small></div><div class="did"><p>買ったドメインに置く。研究者は、実際に取りに来るユーザーがいることを確かめた。</p><a href="#AML.T0115.000">AML.T0115.000 汚染した AI 成果物の公開：データセット</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="9" y="36" width="52" height="9"/></svg><div class="who"><span>影響</span><small>学習データ</small></div><div class="did"><p>以後にデータセットを集めた人は、汚染された中身を受け取る。</p><a href="#AML.T0059">AML.T0059 データセットの完全性の低下</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="27" y="20" width="16" height="14"/></svg><div class="who"><span>永続化</span><small>モデル</small></div><div class="did"><p>そのデータで学習したモデルに、攻撃者の望む振る舞いが入る。</p><a href="#AML.T0147.000">AML.T0147.000 AI モデルのポイズニング：汚染データによる学習</a></div></li>
+<li><svg class="mini" viewBox="0 0 64 48" aria-hidden="true"><use href="#mini"/><rect class="lit" x="27" y="20" width="16" height="14"/></svg><div class="who"><span>影響</span><small>モデル</small></div><div class="did"><p>全体の0.01%ほどの汚染でも、攻撃が成り立つと報告されている。</p><a href="#AML.T0031">AML.T0031 AI モデルの完全性の低下</a></div></li>
+</ol>
+<p class="more"><a href="#AML.CS0025">AML.CS0025 Web 規模のデータポイズニング：スプリットビュー攻撃の説明</a></p></details>
+<!-- /build:cases -->
+  <p class="cap">手の順番、戦術、技術は公式の事例のとおりです。文章は公式の記述の要約で、図の場所はこの教材が架空の窓口に当てはめたものです。公式の事例には、並行して進む手もあります。</p>
+</section>
+
+<section class="all" id="all" aria-labelledby="a">
+  <h2 id="a">全項目の一覧</h2>
+  <p class="lead">戦術17、技術240（サブ技術99を含む）、緩和策44、事例85のすべてです。技術は戦術ごとに分けています。複数の戦術に属する技術は、それぞれに出ます。</p>
+  <div id="list"><p>この一覧の表示には JavaScript が必要です。原文は<a href="https://atlas.mitre.org/" target="_blank" rel="noopener">公式サイト</a>で読めます。</p></div>
+</section>
+
+<section class="use" id="use" aria-labelledby="u">
+  <h2 id="u">仕事での使い方</h2>
+  <dl>
+    <div><dt>AI を入れる前の設計の確認</dt><dd>断面図の6つの部屋を、自社の構成に置き換えます。空いた部屋は飛ばし、残った部屋ごとに「狙う技術」が起きたら何が漏れ、何が動くかを書き出します。</dd></div>
+    <div><dt>エージェントに持たせる権限の見直し</dt><dd><a href="#AML.T0053">AML.T0053 AI エージェントツールの呼び出し</a>と<a href="#AML.T0086">AML.T0086</a>を開き、対応する緩和策を1つずつ、今の設定と比べます。送信、削除、社外への共有から先に確かめます。</dd></div>
+    <div><dt>緩和策がない技術の扱い</dt><dd>240技術のうち62には、公式のデータに直接対応する緩和策がありません。このうち23はサブ技術で、親の技術の緩和策を参考にできます。残りの39は、記録と監視で気づけるかを検討します。</dd></div>
+    <div><dt>事案の記録と共有</dt><dd>「AI が変な答えをした」ではなく、<a href="#AML.T0051.001">AML.T0051.001 間接プロンプトインジェクション</a>のように番号で残します。似た事例を探しやすくなり、社外の報告とも突き合わせられます。</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot"><p>出典（2026-12-31 確認）：<a href="https://github.com/mitre-atlas/atlas-data" target="_blank" rel="noopener">mitre-atlas/atlas-data</a> の <a href="https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/v6/ATLAS-2026.12.yaml" target="_blank" rel="noopener">ATLAS-2026.12.yaml</a>（2026-12-23 更新、形式 6.2.0）、<a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS™ 公式サイト</a>。ATT&amp;CK の名前は Enterprise v20.2 に合わせています。</p>
+<p>この教材は、MITRE ATLAS の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。項目の名前と説明は、英語の原文をもとに AI が日本語に訳し、短くまとめたものです。事例の説明には、そこから読み取れることを書き足したものがあります。正確な内容は公式サイトで確認してください。</p>
+<p>ATLAS のデータ：Copyright 2021-2026 MITRE。<a href="http://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License, Version 2.0</a> にもとづいて使用し、翻訳、要約、再構成の変更を加えています。MITRE ATLAS™ と ATT&amp;CK® は The MITRE Corporation の商標です。</p></footer>
+<script src="js/explorer.js"></script>
+<script src="js/atlas.js"></script>
+</body></html>

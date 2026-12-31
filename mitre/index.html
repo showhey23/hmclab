@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/family.css">
 <link rel="stylesheet" href="css/index.css">
 <!-- favicon / brand icon (merged) -->
 <link rel="icon" href="../favicon/favicon.ico" sizes="any">
@@ -16,8 +17,9 @@
 <link rel="stylesheet" href="../assets/theme.css">
 </head><body>
 <header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="MITRE ATT&amp;CK の教材"><a href="viewer.html">統合ビューア</a><a href="map.html">全体マップ</a><a href="topology-3d.html">攻撃ストーリー</a><a href="scenes.html">攻撃モデル図</a></nav></header>
+<nav class="fam" aria-label="MITRE の教材"><a href="index.html" aria-current="page">ATT&amp;CK<small>企業の IT への手口</small></a><a href="atlas.html">ATLAS<small>AI への手口</small></a><a href="d3fend.html">D3FEND<small>守りの技術</small></a><a href="weakness.html">CWE・CAPEC<small>弱点と突き方</small></a><a href="ics-mobile.html">ICS・Mobile<small>工場とスマートフォン</small></a><a href="emb3d.html">EMB3D<small>組込み機器</small></a></nav>
 <main>
-<section class="top" aria-labelledby="t"><h1 id="t">MITRE ATT&amp;CK <small>Enterprise v20.2</small></h1><p>実際に観測された攻撃者の手口を、戦術（目的）と技術（手段）で整理した公開の知識ベース MITRE ATT&amp;CK を、日本語と図で読むための教材です。資格試験の対策用ではありません。15戦術・706技術（テクニック227、サブテクニック479）と44の緩和策を収録しています。</p></section>
+<section class="top" aria-labelledby="t"><h1 id="t">MITRE ATT&amp;CK <small>Enterprise v20.2</small></h1><p>実際に観測された攻撃者の手口を、戦術（目的）と技術（手段）で整理した公開の知識ベース MITRE ATT&amp;CK を、日本語と図で読むための教材です。資格試験の対策用ではありません。15戦術・706技術（親の技術227、サブ技術479）と44の緩和策を収録しています。</p></section>
 
 <section class="route" aria-labelledby="r">
   <h2 id="r">1通のメールから、15の戦術をたどる <span>架空の例</span></h2>
@@ -53,7 +55,7 @@
     </li>
     <li id="step4">
       <h3><span>4</span>実行</h3>
-      <p class="story">担当者がファイルを開き、不正なプログラムが動く。</p>
+      <p class="story">担当者がファイルを開き、悪意のあるプログラムが動く。</p>
       <dl><div><dt>技術</dt><dd><a href="map.html#T1204.002">T1204.002 ユーザーによる実行：悪意のあるファイル</a></dd></div>
       <div><dt>気づく手がかり</dt><dd>文書を開いた直後に動き出す、見慣れないプログラム。</dd></div>
       <div><dt>防ぐ対策</dt><dd>M1038 実行防止、M1040 エンドポイントでの振る舞い防止</dd></div></dl>
@@ -69,7 +71,7 @@
       <h3><span>6</span>権限昇格</h3>
       <p class="story">古いソフトウェアの弱点を突き、管理者の権限を得る。</p>
       <dl><div><dt>技術</dt><dd><a href="map.html#T1068">T1068 権限昇格のための脆弱性の悪用</a></dd></div>
-      <div><dt>気づく手がかり</dt><dd>ふつうの利用者の操作から、急に高い権限で動く処理。</dd></div>
+      <div><dt>気づく手がかり</dt><dd>ふつうのユーザーの操作から、急に高い権限で動く処理。</dd></div>
       <div><dt>防ぐ対策</dt><dd>M1051 ソフトウェアの更新、M1050 エクスプロイト保護</dd></div></dl>
     </li>
     <li id="step7">
@@ -140,6 +142,26 @@
   <p class="cap">ATT&amp;CK の並び順に沿って組み立てた一例です。実際の攻撃は、戦術を飛ばしたり、行き来したりします。技術と対策の名前は、この教材の v20.2 のデータと同じです。</p>
 </section>
 
+<section class="chain" aria-labelledby="ch">
+  <h2 id="ch">6つの教材は、受け持つところが違う</h2>
+  <p>MITRE は、弱点・攻撃・守りを別々の知識ベースにまとめています。番号でつながっているので、1つの出来事を端から端までたどれます。</p>
+  <ol class="cols">
+    <li><h3>弱点</h3><a href="weakness.html"><b>CWE</b>設計や実装の、どこに穴があるか</a></li>
+    <li><h3>突き方</h3><a href="weakness.html"><b>CAPEC</b>その穴を、どんな型で攻めるか</a></li>
+    <li class="wide"><h3>攻撃者の手口</h3>
+      <a href="map.html"><b>ATT&amp;CK</b>企業の IT</a><a href="ics-mobile.html#ics"><b>ICS</b>工場などの制御システム</a><a href="ics-mobile.html#mobile"><b>Mobile</b>スマートフォン</a><a href="atlas.html"><b>ATLAS</b>AI システム</a><a href="emb3d.html"><b>EMB3D</b>組込み機器。対策も含む</a></li>
+    <li><h3>守り</h3><a href="d3fend.html"><b>D3FEND</b>手口に、どの技術が効くか</a></li>
+  </ol>
+  <h3 class="ext">例：漏れたパスワードの使い回しを狙うログイン</h3>
+  <ol class="cols ex1">
+    <li><a href="weakness.html#CWE-307">CWE-307</a>ログインの試行回数を制限していない</li>
+    <li><a href="weakness.html#CAPEC-600">CAPEC-600</a>よそで漏れた ID とパスワードを試す</li>
+    <li class="wide"><a href="map.html#T1110.004">T1110.004</a>クレデンシャルスタッフィング</li>
+    <li><a href="d3fend.html#D3-UGLPA">D3-UGLPA</a>ログオン元の場所の不自然さを見つける</li>
+  </ol>
+  <p class="cap">番号のつながりは、CAPEC 3.9 と D3FEND の公式の対応づけによります。</p>
+</section>
+
 <section class="ways" aria-label="4つの見方"><h2>4つの見方</h2><ul><li><a href="viewer.html">統合ビューア</a><p>全体マップ、攻撃ストーリー、攻撃モデル図の3つを1画面で切り替えます。はじめての方はここからどうぞ。</p></li><li><a href="map.html">全体マップ</a><p>戦術ごとの技術の一覧、説明、対応する緩和策と D3FEND を調べられます。検索もできます。</p></li><li><a href="topology-3d.html">攻撃ストーリー</a><p>外部から社内のデータに届くまでを、6つの層の上で順に追います。何が起き、どのログに表れるかを戦術ごとに確かめられます。</p></li><li><a href="scenes.html">攻撃モデル図</a><p>706技術のそれぞれに、攻撃者・経路・標的の関係を示す図を付けています。</p></li></ul></section>
 
 <section class="news" id="v20">
@@ -171,6 +193,6 @@
     <p class="src">出典（2026-12-31 確認）：<a href="https://attack.mitre.org/resources/updates/updates-october-2026/" target="_blank" rel="noopener">ATT&amp;CK Updates October 2026（v20）</a>、<a href="https://attack.mitre.org/resources/updates/updates-december-2026/" target="_blank" rel="noopener">Updates December 2026（v20.2）</a>、<a href="https://github.com/mitre-attack/attack-stix-data" target="_blank" rel="noopener">ATT&amp;CK STIX Data</a>（enterprise-attack の 19.1 と 20.2 を比較し、件数を集計）。</p>
   </section>
 </main>
-<footer class="foot"><p>この教材は、MITRE ATT&amp;CK® と MITRE D3FEND の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。技術と緩和策の説明は、英語の原文を AI が日本語に訳したものです。原文の内容に注意が要るところには「教材の注」を付けています。正確な内容は公式サイトで確認してください。ATT&amp;CK® は The MITRE Corporation の商標です。</p></footer>
+<footer class="foot"><p>この教材は、MITRE ATT&amp;CK® と MITRE D3FEND の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。技術と緩和策の説明は、英語の原文をもとに AI が日本語に訳したものです。原文の内容に注意が要るところには「教材の注」を付けています。正確な内容は公式サイトで確認してください。MITRE D3FEND™ は The MITRE Corporation の商標です。</p><p lang="en">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. MITRE ATT&amp;CK and ATT&amp;CK are registered trademarks of The MITRE Corporation.</p><p><a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" target="_blank" rel="noopener">ATT&amp;CK の利用条件</a>：The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&amp;CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.</p></footer>
 <script src="js/index.js"></script>
 </body></html>

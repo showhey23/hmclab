@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATT&CK for ICS・Mobile 学習ノート｜工場とスマートフォンへの手口 v20.2</title>
+<meta name="description" content="工場などの制御システムとスマートフォンへの攻撃の手口を整理した、ATT&amp;CK for ICS と ATT&amp;CK for Mobile v20.2 を、断面図と日本語の一覧で読む教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/family.css">
+<link rel="stylesheet" href="css/ics-mobile.css">
+<!-- favicon / brand icon (merged) -->
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#faf9f5">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head><body class="on-paper">
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="このページの中"><a href="#flow">攻撃の流れ</a><a href="#list">一覧</a><a href="#use">仕事での使い方</a><a href="#src">版と出典</a></nav></header>
+<nav class="fam" aria-label="MITRE の教材"><a href="index.html">ATT&amp;CK<small>企業の IT への手口</small></a><a href="atlas.html">ATLAS<small>AI への手口</small></a><a href="d3fend.html">D3FEND<small>守りの技術</small></a><a href="weakness.html">CWE・CAPEC<small>弱点と突き方</small></a><a href="ics-mobile.html" aria-current="page">ICS・Mobile<small>工場とスマートフォン</small></a><a href="emb3d.html">EMB3D<small>組込み機器</small></a></nav>
+<main>
+<section class="top" id="flow" aria-labelledby="t">
+  <h1 id="t">工場とスマートフォンへの手口 <small>ATT&amp;CK for ICS／ATT&amp;CK for Mobile v20.2</small></h1>
+  <nav class="sw" aria-label="見る対象"><a href="#ics" data-go="ics">工場の制御システム<small>ICS　104技術</small></a><a href="#mobile" data-go="mobile">スマートフォン<small>Mobile　125技術</small></a></nav>
+</section>
+
+<section class="flow" id="ics" data-dom="ics" aria-labelledby="h-ics">
+  <div class="cut on-ink">
+    <div class="head on-paper">
+      <h2 id="h-ics">事務所のメールから、タンクがあふれるまで <span>架空の飲料工場</span></h2>
+      <p class="lead">攻撃は上の階から下の階へ下ります。</p>
+    </div>
+    <div class="shaft"><div class="stage plant">
+      <!-- 階。上から下へ暗くなる。色の切り替わりが、階の境目になる -->
+      <div class="fl f1 on-paper"><b>事務所の IT</b><span>先に守る：<i>情報</i></span></div>
+      <div class="fl f2 on-paper dim"><b>境界</b><span>先に守る：<i>通す<wbr>相手を<wbr>絞ること</i></span></div>
+      <div class="fl f3 on-stone"><b>監視・操作</b><span>先に守る：<i>正しく<wbr>見えること</i></span></div>
+      <div class="fl f4 on-ink low"><b>制御装置</b><span>先に守る：<i>止めないこと</i></span></div>
+      <div class="fl f5 on-ink"><b>現場</b><span>先に守る：<i>人の安全</i></span></div>
+      <!-- 事務所 -->
+      <svg class="e desk1 on-paper" viewBox="0 0 126 80" aria-hidden="true"><circle cx="19" cy="21" r="10"/><path d="M4 80V52Q4 35 19 35Q30 35 33 46L46 51V57H33V80zM40 57H124V62H40zM47 62H51V80H47zM114 62H118V80H114zM54 12H112V49H54zM79 49H87V57H79z"/><path class="glass" d="M58 16H108V45H58z"/><path class="mail" d="M69 21H97V40H69zM69 21L83 32L97 21"/></svg>
+      <svg class="e desk2 on-paper" viewBox="0 0 126 80" aria-hidden="true"><circle cx="107" cy="21" r="10"/><path d="M122 80V52Q122 35 107 35Q96 35 93 46L80 51V57H93V80zM86 57H2V62H86zM79 62H75V80H79zM12 62H8V80H12zM72 12H14V49H72zM47 49H39V57H47z"/><path class="glass" d="M68 16H18V45H68z"/></svg>
+      <!-- 境界 -->
+      <svg class="e bricks on-paper dim" aria-hidden="true"><defs><pattern id="brick" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H24V8H0zM0 10H11V18H0zM13 10H26V18H13z"/></pattern></defs><rect width="100%" height="100%" fill="url(#brick)"/></svg>
+      <svg class="e rack on-paper dim" viewBox="0 0 40 66" aria-hidden="true"><path d="M0 0H40V66H0z"/><path class="slot" d="M6 9H34M6 19H34M6 29H34M6 39H20"/></svg>
+      <!-- 監視・操作 -->
+      <svg class="e eng on-stone" viewBox="0 0 90 60" aria-hidden="true"><path d="M2 41H88V46H2zM8 46H12V60H8zM78 46H82V60H78zM20 0H70V33H20zM41 33H49V41H41z"/><path class="glass" d="M24 4H66V29H24z"/><path class="code" d="M29 10H45M29 16H56M29 22H50"/></svg>
+      <div class="hmi on-stone"><span>運転員の画面<strong id="shown">液位 62%</strong></span><u class="gauge"><u></u></u></div>
+      <!-- 制御装置 -->
+      <svg class="e plc on-ink low" viewBox="0 0 90 56" aria-hidden="true"><path d="M0 0H20V56H0zM23 0H43V56H23zM46 0H66V56H46zM69 0H89V56H69z"/><path class="slot" d="M5 8H15M28 8H38M51 8H61M74 8H84M28 20V48M33 20V48M38 20V48M51 20V48M56 20V48M61 20V48"/></svg>
+      <svg class="e hornpic on-ink low" viewBox="0 0 60 52" aria-hidden="true"><path d="M0 17H12L34 2V50L12 35H0z"/><path class="snd" d="M42 16Q48 26 42 36M50 9Q60 26 50 43"/></svg>
+      <svg class="e sis on-ink low" viewBox="0 0 60 52" aria-hidden="true"><path d="M0 0H60V52H0z"/><path class="slot" d="M8 14H16L22 34L30 10L37 30L42 22H52M8 43H52"/></svg>
+      <!-- 現場 -->
+      <div class="tank on-ink"><u class="liq"></u><u class="spill"></u></div>
+      <svg class="e pipe on-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M120 77H52V81.5"/></svg>
+      <svg class="e valve on-ink" viewBox="0 0 60 34" aria-hidden="true"><path d="M0 0L60 34V0L0 34z"/></svg>
+      <svg class="e line on-ink" viewBox="0 0 170 48" aria-hidden="true"><path class="belt" d="M8 34H162A6 6 0 0 1 162 46H8A6 6 0 0 1 8 34z"/><path class="bot" d="M18 33V14L24 7V0H32V7L38 14V33zM58 33V14L64 7V0H72V7L78 14V33zM98 33V14L104 7V0H112V7L118 14V33zM138 33V14L144 7V0H152V7L158 14V33z"/></svg>
+      <!-- 攻撃の道筋。明るい階と暗い階で線の色を変えるので、同じ線を2回かいて切り分ける -->
+      <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+        <clipPath id="day"><path d="M0 0H100V54H0z"/></clipPath><clipPath id="night"><path d="M0 54H100V100H0z"/></clipPath></defs>
+        <g class="on-stone" clip-path="url(#day)"><path d="M50 10H55V25" data-i="1"/><path d="M55 25V45H47" data-i="2"/><path d="M47 45V64" data-i="3"/><path d="M47 64H62" data-i="4"/><path d="M62 64V45" data-i="5"/><path d="M62 45H64V52H79V77" data-i="6"/><path d="M79 77H52V91" data-i="7"/></g>
+        <g class="on-ink low" clip-path="url(#night)"><path d="M50 10H55V25" data-i="1"/><path d="M55 25V45H47" data-i="2"/><path d="M47 45V64" data-i="3"/><path d="M47 64H62" data-i="4"/><path d="M62 64V45" data-i="5"/><path d="M62 45H64V52H79V77" data-i="6"/><path d="M79 77H52V91" data-i="7"/></g>
+      </svg>
+      <span class="eqn n-jump on-paper dim">ジャンプホスト</span>
+      <span class="eqn n-eng on-stone">技術者用端末</span>
+      <span class="eqn n-plc on-ink low">PLC</span>
+      <span class="eqn n-horn on-ink low" id="horn">警報</span>
+      <span class="eqn n-sis on-ink low">安全計装</span>
+      <span class="eqn n-tank on-ink">実際の<strong id="real">液位 62%</strong></span>
+      <span class="eqn n-valve on-ink">給水の弁</span>
+      <ol class="mk">
+        <li class="on-paper" style="left:50%;top:10%"><a href="#i1" aria-label="1 事務所の IT">1</a></li><li class="on-paper dim" style="left:55%;top:25%"><a href="#i2" aria-label="2 境界">2</a></li><li class="on-stone" style="left:47%;top:45%"><a href="#i3" aria-label="3 監視・操作">3</a></li><li class="on-ink low" style="left:47%;top:64%"><a href="#i4" aria-label="4 制御装置">4</a></li><li class="on-ink low" style="left:62%;top:64%"><a href="#i5" aria-label="5 制御装置の警報">5</a></li><li class="on-stone" style="left:62%;top:45%"><a href="#i6" aria-label="6 運転員の画面">6</a></li><li class="on-ink" style="left:79%;top:77%"><a href="#i7" aria-label="7 給水の弁">7</a></li><li class="on-ink" style="left:52%;top:91%"><a href="#i8" aria-label="8 タンク">8</a></li>
+      </ol>
+    </div></div>
+    <div class="tell on-paper">
+      <div class="ctl js"><button type="button" class="next">次へ下りる</button><button type="button" class="prev">戻る</button><button type="button" class="stop" aria-pressed="false">この段で止める</button></div>
+      <ol class="steps" aria-live="polite">
+<li id="i1" data-t="T0865" class="on-paper"><h3 data-n="1">取引先の見積書に見せたメールを、生産管理の担当者が開く</h3>
+<dl><div><dt>戦術と技術</dt><dd>初期アクセス<br><a href="#T0865">T0865 スピアフィッシング添付ファイル</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0001">A0001 ワークステーション</a></dd></div><div><dt>企業の IT との違い</dt><dd>この段は、企業の IT への攻撃と同じです。事務所側の守りが、工場の1枚目の守りになります。</dd></div><div><dt>効く層と対策</dt><dd><b>事務所の IT</b><a href="#M0917">M0917 ユーザートレーニング</a><a href="#M0931">M0931 ネットワーク侵入防止</a><a href="#M0949">M0949 ウイルス対策/マルウェア対策</a></dd></div></dl>
+<p class="cutmsg">止められたら：事務所の端末1台で終わり、工場には何も届きません。</p></li><!--/step-->
+<li id="i2" data-t="T0886" class="on-paper dim"><h3 data-n="2">盗んだ保守担当者のパスワードで、境界のジャンプホストを通る</h3>
+<dl><div><dt>戦術と技術</dt><dd>初期アクセス、横展開<br><a href="#T0886">T0886 リモートサービス</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0012">A0012 ジャンプホスト</a></dd></div><div><dt>企業の IT との違い</dt><dd>工場への道をここだけに絞っておけば、1か所で確かめて断てます。事務所と工場が分かれていないと、この段そのものがありません。</dd></div><div><dt>効く層と対策</dt><dd><b>境界</b><a href="#M0930">M0930 ネットワークのセグメント化</a><a href="#M0801">M0801 アクセス管理</a><a href="#M0804">M0804 人間のユーザーの認証</a></dd></div></dl>
+<p class="cutmsg">止められたら：攻撃は事務所の側にとどまります。工場は動かしたまま、事務所だけを調べられます。</p></li><!--/step-->
+<li id="i3" data-t="T0845" class="on-stone"><h3 data-n="3">技術者用の端末から、PLC のプログラムを読み出す</h3>
+<dl><div><dt>戦術と技術</dt><dd>収集<br><a href="#T0845">T0845 プログラムのアップロード</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0003">A0003 プログラマブルロジックコントローラー（PLC）</a></dd></div><div><dt>企業の IT との違い</dt><dd>盗むのは顧客の情報ではなく、液位をどう保っているかという工程の仕組みです。技術者がふだん行う操作と同じ機能なので、見分けにくくなります。</dd></div><div><dt>効く層と対策</dt><dd><b>監視・操作と制御装置の間</b><a href="#M0800">M0800 認可の強制</a><a href="#M0807">M0807 ネットワークの許可リスト</a><a href="#M0937">M0937 ネットワークトラフィックのフィルタリング</a></dd></div></dl>
+<p class="cutmsg">止められたら：攻撃者は工程の仕組みを知らないままで、狙いを定めた操作が難しくなります。</p></li><!--/step-->
+<li id="i4" data-t="T0843.002" class="on-ink low"><h3 data-n="4">PLC を止めずに、プログラムの一部だけを書き換える</h3>
+<dl><div><dt>戦術と技術</dt><dd>横展開<br><a href="#T0843.002">T0843.002 オンライン編集</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0003">A0003 プログラマブルロジックコントローラー（PLC）</a></dd></div><div><dt>企業の IT との違い</dt><dd>事務所の PC なら、怪しければ止めて切り離せます。PLC は、止めると工程も止まり、止め方を誤ると危険です。生産が続いている間は、書き換えにも気づきにくくなります。</dd></div><div><dt>効く層と対策</dt><dd><b>制御装置</b><a href="#M0800">M0800 認可の強制</a><a href="#M0945">M0945 コード署名</a><a href="#M0947">M0947 監査</a></dd></div></dl>
+<p class="cutmsg">止められたら：許可のない書き込みは拒まれ、PLC は正しいプログラムのまま動きます。</p></li><!--/step-->
+<li id="i5" data-t="T0838" class="on-ink low"><h3 data-n="5">液位が高すぎるときの警報を、鳴らない設定に変える</h3>
+<dl><div><dt>戦術と技術</dt><dd>応答機能の抑止 <mark>ICS だけの戦術</mark><br><a href="#T0838">T0838 アラーム設定の変更</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0003">A0003 プログラマブルロジックコントローラー（PLC）</a><a href="#A0002">A0002 ヒューマンマシンインターフェイス（HMI）</a></dd></div><div><dt>企業の IT との違い</dt><dd>狙いは、異常のときに人と機械が動くための仕組みです。ふだんは働かない機能なので、壊されても見た目は変わりません。</dd></div><div><dt>効く層と対策</dt><dd><b>制御装置</b><a href="#M0800">M0800 認可の強制</a><a href="#M0804">M0804 人間のユーザーの認証</a><a href="#M0918">M0918 ユーザーアカウント管理</a></dd></div></dl>
+<p class="cutmsg">止められたら：警報は生きています。後で液位が上がっても、運転員が気づいて給水を止められます。</p></li><!--/step-->
+<li id="i6" data-t="T1692.002" class="on-stone"><h3 data-n="6">運転員の画面へ、「液位 62%」の偽の報告を送り続ける</h3>
+<dl><div><dt>戦術と技術</dt><dd>回避、プロセス制御の妨害 <mark>ICS だけの戦術</mark><br><a href="#T1692.002">T1692.002 無許可の報告メッセージ</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0002">A0002 ヒューマンマシンインターフェイス（HMI）</a></dd></div><div><dt>企業の IT との違い</dt><dd>運転員は、画面を見て工程を動かします。画面が偽物になると、手順を守る人ほど異常に気づけません。</dd></div><div><dt>効く層と対策</dt><dd><b>監視・操作</b><a href="#M0802">M0802 通信の真正性</a><a href="#M0813">M0813 ソフトウェアプロセスと機器の認証</a><a href="#M0937">M0937 ネットワークトラフィックのフィルタリング</a></dd></div></dl>
+<p class="cutmsg">止められたら：偽の報告は受け付けられず、画面は本当の液位を示します。警報が鳴らなくても、目で気づけます。</p></li><!--/step-->
+<li id="i7" data-t="T0836" class="on-ink"><h3 data-n="7">給水を止める液位の値を、タンクの上限より高くする</h3>
+<dl><div><dt>戦術と技術</dt><dd>プロセス制御の妨害 <mark>ICS だけの戦術</mark><br><a href="#T0836">T0836 パラメーターの変更</a></dd></div><div><dt>狙う機器</dt><dd><a href="#A0003">A0003 プログラマブルロジックコントローラー（PLC）</a></dd></div><div><dt>企業の IT との違い</dt><dd>データは盗まれず、機械も故障していません。弁が命令どおりに開き続けた結果として、危険になります。</dd></div><div><dt>効く層と対策</dt><dd><b>制御装置</b><a href="#M0818">M0818 プログラム入力の検証</a><a href="#M0800">M0800 認可の強制</a><a href="#M0947">M0947 監査</a></dd></div></dl>
+<p class="cutmsg">止められたら：PLC が範囲を外れた値を受け付けません。弁は、いつもの液位で閉まります。</p></li><!--/step-->
+<li id="i8" data-t="T0879" class="on-ink"><h3 data-n="8">タンクがあふれて設備が壊れ、生産が止まる</h3>
+<dl><div><dt>戦術と技術</dt><dd>影響<br><a href="#T0879">T0879 財物の損害</a></dd></div><div><dt>害を受けるもの</dt><dd>タンク、周りの設備、近くで働く人</dd></div><div><dt>企業の IT との違い</dt><dd>被害は画面の外で起きます。バックアップで戻るのはデータと設定だけで、けがと壊れた設備は戻りません。</dd></div><div><dt>効く層と対策</dt><dd><b>現場</b><a href="#M0805">M0805 機械的な保護層</a><a href="#M0812">M0812 安全計装システム（SIS）</a></dd></div></dl>
+<p class="cutmsg">止められたら：制御とは別に動く安全の仕組みが、給水を止めます。生産は止まりますが、タンクはあふれません。</p></li><!--/step-->
+      </ol>
+    </div>
+  </div>
+  <div class="under on-ink deep"><p class="sum">最後に失われるのは情報ではなく、安全に動かし続ける力です。各段は「この段で止める」で断ち切れます。</p>
+  <p class="cap">工場、段の順番、「先に守る」「企業の IT との違い」「止められたら」は、この教材が考えた例と整理です。技術・戦術・機器・対策の組み合わせは、公式の対応づけ（v20.2）のとおりです。実際には、1つの対策で必ず止まるとは限りません。</p></div>
+</section>
+
+<section class="flow on-stone" id="mobile" data-dom="mobile" aria-labelledby="h-mob">
+  <h2 id="h-mob">不在通知の SMS から、口座の確認コードが抜かれるまで <span>架空の配送アプリ</span></h2>
+  <p class="lead">手前は持ち主に見える画面、奥はその裏で動く4つの層です。</p>
+  <div class="cut">
+    <div class="stage phone">
+      <!-- 画面の後ろに、4つの層を奥へずらして重ねる。横が層、縦が時間 -->
+      <div class="pl p4"><b>通信</b></div>
+      <div class="pl p3"><b>OS</b><span class="perm">許可</span></div>
+      <div class="pl p2"><b>アプリ</b></div>
+      <div class="pl p1"><b>持ち主の操作</b></div>
+      <div class="ph"><div class="face on-paper"></div></div>
+      <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M47.5 20L62.5 29.7" data-i="1"/><path d="M62.5 29.7L77.5 39.4" data-i="2"/><path d="M77.5 39.4L62.5 49.1" data-i="3"/><path d="M62.5 49.1L47.5 58.8" data-i="4"/><path d="M47.5 58.8L77.5 68.5" data-i="5"/><path d="M77.5 68.5L92.5 78.2" data-i="6"/><path d="M92.5 78.2L77.5 87.9" data-i="7"/></svg>
+      <ol class="mk">
+        <li style="left:47.5%;top:20%"><a href="#m1" aria-label="1 持ち主の操作">1</a></li><li style="left:62.5%;top:29.7%"><a href="#m2" aria-label="2 アプリ">2</a></li><li style="left:77.5%;top:39.4%"><a href="#m3" aria-label="3 OS">3</a></li><li style="left:62.5%;top:49.1%"><a href="#m4" aria-label="4 アプリ">4</a></li><li style="left:47.5%;top:58.8%"><a href="#m5" aria-label="5 持ち主の操作">5</a></li><li style="left:77.5%;top:68.5%"><a href="#m6" aria-label="6 OS">6</a></li><li style="left:92.5%;top:78.2%"><a href="#m7" aria-label="7 通信">7</a></li><li style="left:77.5%;top:87.9%"><a href="#m8" aria-label="8 OS">8</a></li>
+      </ol>
+    </div>
+    <div class="tell">
+      <div class="ctl js"><button type="button" class="next">次へ進む</button><button type="button" class="prev">戻る</button><button type="button" class="stop" aria-pressed="false">この段で止める</button></div>
+      <ol class="steps" aria-live="polite">
+<li id="m1" data-t="T1660"><h3 data-n="1">「お荷物を持ち帰りました」という SMS のリンクを押す</h3>
+<div class="scr on-paper"><i>メッセージ</i><p class="sms">お荷物を持ち帰りました。確認はこちら<u>偽のリンク</u></p></div>
+<dl><div><dt>戦術と技術</dt><dd>初期アクセス<br><a href="#T1660">T1660 フィッシング</a></dd></div><div><dt>対象の OS</dt><dd>Android、iOS</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>SMS、QR コード、電話と、だましの入り口が多くあります。画面が小さく、偽サイトとの違いにも気づきにくくなります。</dd></div><div><dt>効く層と対策</dt><dd><b>持ち主の操作</b><a href="#M1011">M1011 ユーザーガイダンス</a><a href="#M1058">M1058 ウイルス対策/マルウェア対策</a></dd></div></dl>
+<p class="cutmsg">止められたら：リンクを開かず、いつもの公式アプリで荷物を確かめます。何も入りません。</p></li><!--/step-->
+<li id="m2" data-t="T1476"><h3 data-n="2">開いたページから、配送会社に似せたアプリを入れる</h3>
+<div class="scr on-paper"><i>ブラウザ</i><p><b>配送アプリ</b>を入れますか</p><p class="btns"><span>やめる</span><span class="on">入れる</span></p><small>公式ストア以外から</small></div>
+<dl><div><dt>戦術と技術</dt><dd>初期アクセス<br><a href="#T1476">T1476 その他の手段による悪意のあるアプリケーションの配布</a></dd></div><div><dt>対象の OS</dt><dd>Android、iOS</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>公式のストアを通らないため、審査を受けていないアプリが入ります。</dd></div><div><dt>効く層と対策</dt><dd>公式の緩和策はありません。システムの本来の機能を使うので、予防の対策では防ぎにくい技術とされています。前後の段で止めます。</dd></div></dl></li><!--/step-->
+<li id="m3" data-t="T1453"><h3 data-n="3">アプリが求める「画面を読む許可」に、持ち主が応じる</h3>
+<div class="scr on-paper"><i>設定：ユーザー補助</i><p><b>配送アプリ</b></p><p class="tg">画面の内容を読む</p><p class="tg">代わりに操作する</p></div>
+<dl><div><dt>戦術と技術</dt><dd>資格情報アクセス、収集<br><a href="#T1453">T1453 アクセシビリティ機能の悪用</a></dd></div><div><dt>対象の OS</dt><dd>Android</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>脆弱性は使っていません。障害のある人を助けるための機能に、持ち主が自分で許可を出しています。</dd></div><div><dt>効く層と対策</dt><dd><b>持ち主の操作と OS の間</b><a href="#M1011">M1011 ユーザーガイダンス</a></dd></div></dl>
+<p class="cutmsg">止められたら：許可を断ります。偽のアプリは残っていますが、ほかのアプリの画面や入力は、この方法では読めません。</p></li><!--/step-->
+<li id="m4" data-t="T1418"><h3 data-n="4">入っているアプリを調べ、銀行アプリを見つける</h3>
+<div class="scr on-paper"><i>ホーム</i><p class="apps"><span>電話</span><span>銀行</span><span>写真</span><span>配送</span></p><small>見た目は変わらない</small></div>
+<dl><div><dt>戦術と技術</dt><dd>探索<br><a href="#T1418">T1418 ソフトウェアの探索</a></dd></div><div><dt>対象の OS</dt><dd>Android、iOS</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>アプリの顔ぶれから、使っている銀行や、セキュリティ製品の有無がわかります。結果を見て、攻撃を続けるかどうかを決めます。</dd></div><div><dt>効く層と対策</dt><dd><b>OS</b><a href="#M1006">M1006 新しい OS バージョンの使用</a><a href="#M1011">M1011 ユーザーガイダンス</a></dd></div></dl>
+<p class="cutmsg">止められたら：Android 11 以降では、アプリから見えるほかのアプリの範囲が絞られ、狙う相手を選びにくくなります。</p></li><!--/step-->
+<li id="m5" data-t="T1417.002"><h3 data-n="5">本物の銀行アプリの上に、偽のログイン画面を重ねる</h3>
+<div class="scr on-paper"><i>銀行アプリ</i><p class="lay"><b>ログイン</b><span>番号</span><span>暗証番号</span><small>偽の画面が上に重なっている</small></p></div>
+<dl><div><dt>戦術と技術</dt><dd>資格情報アクセス、収集<br><a href="#T1417.002">T1417.002 GUI 入力キャプチャ</a></dd></div><div><dt>対象の OS</dt><dd>Android、iOS</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>持ち主が開いたのは本物のアプリです。画面が小さく、誰が出した画面かを示す情報も少ないため、疑うきっかけがありません。</dd></div><div><dt>効く層と対策</dt><dd><b>OS</b><a href="#M1006">M1006 新しい OS バージョンの使用</a><a href="#M1012">M1012 企業ポリシー</a></dd></div></dl>
+<p class="cutmsg">止められたら：Android 12 以降は、ほかのアプリの重ね表示を、アプリの側から隠せます。銀行アプリが対応していれば、偽の画面は出ません。</p></li><!--/step-->
+<li id="m6" data-t="T1517"><h3 data-n="6">銀行から届いた確認コードの通知を、読み取って消す</h3>
+<div class="scr on-paper"><i>通知</i><p class="gone">確認コードが届きました</p><small>持ち主が見る前に消える</small></div>
+<dl><div><dt>戦術と技術</dt><dd>資格情報アクセス、収集<br><a href="#T1517">T1517 通知へのアクセス</a></dd></div><div><dt>対象の OS</dt><dd>Android</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>パスワードを入れる場所と、確認コードが届く場所が同じスマートフォンです。1台を取られると、2つの要素がそろってしまいます。</dd></div><div><dt>効く層と対策</dt><dd><b>OS と、銀行アプリの作り手</b><a href="#M1011">M1011 ユーザーガイダンス</a><a href="#M1012">M1012 企業ポリシー</a><a href="#M1013">M1013 アプリケーション開発者向けガイダンス</a></dd></div></dl>
+<p class="cutmsg">止められたら：通知への許可を断るか、通知の文にコードを載せない作りなら、暗証番号だけでは入れません。</p></li><!--/step-->
+<li id="m7" data-t="T1646"><h3 data-n="7">暗証番号と確認コードを、携帯回線で攻撃者へ送る</h3>
+<div class="scr off on-paper"><small>画面は消えている</small></div>
+<dl><div><dt>戦術と技術</dt><dd>持ち出し<br><a href="#T1646">T1646 C2 チャネルを介した持ち出し</a></dd></div><div><dt>対象の OS</dt><dd>Android、iOS</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>携帯回線を通るので、会社のネットワークの監視には映りません。</dd></div><div><dt>効く層と対策</dt><dd>公式の緩和策はありません。ここまで来る前に止めるか、銀行の側で、いつもと違う取引に気づく必要があります。</dd></div></dl></li><!--/step-->
+<li id="m8" data-t="T1629.001"><h3 data-n="8">持ち主がアプリを消そうとすると、確認の画面が勝手に閉じる</h3>
+<div class="scr on-paper"><i>設定</i><p class="gone"><b>配送アプリ</b>を削除しますか</p><small>押す前に閉じてしまう</small></div>
+<dl><div><dt>戦術と技術</dt><dd>防御回避<br><a href="#T1629.001">T1629.001 アプリケーションの削除の妨害</a></dd></div><div><dt>対象の OS</dt><dd>Android</dd></div><div><dt>スマートフォン<span>ならでは</span></dt><dd>3段目で渡した「代わりに操作する」力が、ここでは削除の邪魔に使われます。</dd></div><div><dt>効く層と対策</dt><dd><b>持ち主の操作と OS</b><a href="#M1006">M1006 新しい OS バージョンの使用</a><a href="#M1011">M1011 ユーザーガイダンス</a><a href="#M1012">M1012 企業ポリシー</a></dd></div></dl>
+<p class="cutmsg">止められたら：セーフモードで起動してアプリを消せます。暗証番号はすでに送られているので、銀行への連絡と変更も必要です。</p></li><!--/step-->
+      </ol>
+    </div>
+  </div>
+  <p class="sum">Android のスマートフォンで、持ち主が渡した1回の許可が、後のほとんどの段を支えます。</p>
+  <p class="cap">配送アプリ、画面、段の順番、「スマートフォンならでは」「止められたら」は、この教材が考えた例と整理です。技術・戦術・OS・対策の組み合わせは、公式の対応づけ（v20.2）のとおりです。実際には、1つの対策で必ず止まるとは限りません。</p>
+</section>
+
+<div class="tail on-ink deep">
+<section class="about" aria-label="2つの版の違い">
+  <p>ATT&amp;CK には、企業の IT（Enterprise）のほかに2つの版があります。ICS は工場や電力などの制御システム、Mobile はスマートフォンやタブレットへの、実際に観測された手口をまとめたものです。守る相手が違うので、戦術も、対策の選び方も変わります。</p>
+</section>
+
+<section class="list" id="list" aria-labelledby="l">
+  <h2 id="l">全項目の一覧</h2>
+  <nav class="sw" aria-label="一覧の対象"><a href="#ics" data-go="ics" data-stay>ICS<small>戦術・技術・緩和策・資産</small></a><a href="#mobile" data-go="mobile" data-stay>Mobile<small>戦術・技術・緩和策</small></a></nav>
+  <div data-dom="ics"><p class="note">有効な104技術（親78、サブ26）、53の緩和策、18の資産を収録しています。複数の戦術に属する技術は、それぞれの戦術に出ます。</p><div id="ex-ics"></div></div>
+  <div data-dom="mobile"><p class="note">有効な125技術（親78、サブ47）、13の緩和策を収録しています。36の技術には公式の緩和策がなく、検知で補う必要があります。</p><div id="ex-mobile"></div></div>
+  <noscript><p class="note">一覧の表示には JavaScript が必要です。公式の <a href="https://attack.mitre.org/matrices/ics/">ICS</a> と <a href="https://attack.mitre.org/matrices/mobile/">Mobile</a> のマトリクスで、英語の原文を読めます。</p></noscript>
+</section>
+
+<section class="use" id="use" aria-labelledby="u">
+  <h2 id="u">仕事での使い方</h2>
+  <dl>
+    <div><dt>工場の構成図を点検する</dt><dd>図にある機器を、公式の18の資産（<a href="#A0002">A0002 ヒューマンマシンインターフェイス（HMI）</a> など）に当てはめます。資産を開くと、その機器を対象にする技術が並ぶので、対策の抜けを機器ごとに探せます。</dd></div>
+    <div><dt>工場に対策を頼む前に、動かせる条件を確かめる</dt><dd>公式の説明にも条件があります。<a href="#M0951">M0951 ソフトウェアの更新</a> は停止の時期に合わせ、<a href="#M0949">M0949 ウイルス対策/マルウェア対策</a> は試験環境で確かめ、<a href="#M0931">M0931 ネットワーク侵入防止</a> は制御の通信を止めないように設定します。</dd></div>
+    <div><dt>IT と OT の担当で、境界の持ち分を決める</dt><dd>事務所から境界までは <a href="map.html">Enterprise の全体マップ</a>、境界から下は ICS で洗い出し、<a href="#T0886">T0886 リモートサービス</a> と <a href="#T0822">T0822 外部リモートサービス</a> を、誰が止めて、誰が見張るかを書き込みます。</dd></div>
+    <div><dt>業務用スマートフォンの方針を見直す</dt><dd><a href="#M1012">M1012 企業ポリシー</a> を開き、並んだ技術に、いまの端末管理の設定で答えられるかを確かめます。緩和策のない技術は、ユーザーからの連絡の受け方と、端末を失効させる手順で備えます。</dd></div>
+  </dl>
+</section>
+
+<section class="src" id="src" aria-labelledby="s">
+  <h2 id="s">版と出典</h2>
+  <p>ATT&amp;CK for ICS と ATT&amp;CK for Mobile の v20.2（2026年12月23日付のデータ）を収録しています。確認日は2026年12月31日です。v20 では、ICS に T1701 とそのサブ技術6件、T0869 のサブ技術2件が加わり、T0807 と T0853 が廃止されました。Mobile では、廃止されていた T1476 が見直されて戻りました。</p>
+  <p>出典：<a href="https://github.com/mitre-attack/attack-stix-data" target="_blank" rel="noopener">ATT&amp;CK STIX Data</a>、<a href="https://attack.mitre.org/matrices/ics/" target="_blank" rel="noopener">ICS Matrix</a>、<a href="https://attack.mitre.org/matrices/mobile/" target="_blank" rel="noopener">Mobile Matrix</a>、<a href="https://attack.mitre.org/resources/updates/updates-october-2026/" target="_blank" rel="noopener">Updates October 2026（v20）</a>、<a href="https://attack.mitre.org/resources/updates/updates-december-2026/" target="_blank" rel="noopener">Updates December 2026（v20.2）</a></p>
+</section>
+</div>
+</main>
+<footer class="foot on-ink deep"><p>この教材は、MITRE ATT&amp;CK for ICS と ATT&amp;CK for Mobile の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。項目の名前と説明は、英語の原文をもとに AI が日本語に訳し、短くまとめたものです。正確な内容は公式サイトで確認してください。</p><p lang="en">© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. MITRE ATT&amp;CK and ATT&amp;CK are registered trademarks of The MITRE Corporation.</p><p><a href="https://attack.mitre.org/resources/legal-and-branding/terms-of-use/" target="_blank" rel="noopener">ATT&amp;CK の利用条件</a>：The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&amp;CK® for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.</p></footer>
+<script src="js/explorer.js"></script>
+<script src="js/ics-mobile.js"></script>
+</body></html>

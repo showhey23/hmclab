@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWE・CAPEC 学習ノート｜弱点と突き方</title>
+<meta name="description" content="設計や実装の弱点をまとめた CWE 5.1 と、弱点の突き方をまとめた CAPEC 3.9 を、設計レビューの例と日本語の一覧で読む教材。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/family.css">
+<link rel="stylesheet" href="css/weakness.css">
+<!-- favicon / brand icon (merged) -->
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#bdb7ad">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head><body class="on-stone">
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="このページの中"><a href="#desk">設計レビュー</a><a href="#top25">Top 25</a><a href="#list">一覧</a><a href="#use">仕事での使い方</a></nav></header>
+<nav class="fam" aria-label="MITRE の教材"><a href="index.html">ATT&amp;CK<small>企業の IT への手口</small></a><a href="atlas.html">ATLAS<small>AI への手口</small></a><a href="d3fend.html">D3FEND<small>守りの技術</small></a><a href="weakness.html" aria-current="page">CWE・CAPEC<small>弱点と突き方</small></a><a href="ics-mobile.html">ICS・Mobile<small>工場とスマートフォン</small></a><a href="emb3d.html">EMB3D<small>組込み機器</small></a></nav>
+<main>
+<div class="table"><div class="sheet on-paper">
+<div class="first" id="desk">
+  <header class="side">
+    <h1>CWE・<br>CAPEC</h1>
+    <p>CWE は設計や実装にある弱点の種類、CAPEC はその弱点の突き方の型を、番号で整理した公開の知識ベースです。</p>
+    <p class="ver">CWE 5.1、CAPEC 3.9</p>
+    <div class="tabs js" role="tablist" aria-label="見直す例">
+      <button type="button" role="tab" id="tab1" aria-controls="c1">ログイン</button><button type="button" role="tab" id="tab2" aria-controls="c2">ファイルの<wbr>受け取り</button><button type="button" role="tab" id="tab3" aria-controls="c3">URL の取得</button><button type="button" role="tab" id="tab4" aria-controls="c4">注文の照会</button>
+    </div>
+  </header>
+  <section class="review" aria-labelledby="d">
+  <h2 id="d"><span>設計レビュー：</span>直すべき行はどれか</h2>
+  <p>4つの例に、直すべき行が2つずつあります。選ぶと赤字で直し、弱点、突き方、起きる手口につなげます。</p>
+
+  <article class="case" id="c1" aria-labelledby="h1c">
+      <h3 id="h1c">会員サイトのログイン<span>仕様書（架空の例）</span></h3>
+      <ol>
+        <li><details><summary>通信は、ログイン画面を開くときからログアウトまで、すべて暗号化する。</summary>
+          <p class="ok">直さなくてよい行です。最初の画面だけでなく全体を暗号化しており、<a href="#CWE-319">CWE-319 平文での送信</a>を防いでいます。</p></details></li>
+        <li><details class="weak" name="c1" open><summary>ログイン名とパスワードで本人を確かめる。失敗した回数は数えず、何度でもやり直せる。</summary>
+          <div class="red"><h4>直した行</h4><q>失敗をログイン名と接続元ごとに数え、続いたら待ち時間を延ばす。確認コードも求める。</q><p>試せる速さが落ち、漏れたパスワードだけでは入れなくなります。すぐに止めすぎると、わざと締め出される<a href="#CWE-645">CWE-645</a>になります。</p></div>
+          <div class="chain" data-map="CWE-307 公式 CAPEC-600 公式 T1110.004"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-307" data-name>CWE-307 過度な認証試行の制限の不備</a><p>何回まちがえても止まらないので、当たるまで試せます。</p></li>
+            <li class="o"><h4>突き方</h4><a href="#CAPEC-600" data-name>CAPEC-600 クレデンシャルスタッフィング</a><p>よそで漏れた ID とパスワードの組を、次々に試します。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1110.004" data-name>T1110.004 ブルートフォース：クレデンシャルスタッフィング</a><p>使い回していた会員のアカウントに、正しいパスワードで入られます。</p></li>
+          </ol></div></details></li>
+        <li><details><summary>パスワードは、元に戻せない方式で変換して保存する。</summary>
+          <p class="ok">直さなくてよい行です。盗まれても元のパスワードを読めず、<a href="#CWE-257">CWE-257 復元できる形式での保存</a>を防いでいます。</p></details></li>
+        <li><details class="weak" name="c1"><summary>ログインに成功したら、最初に渡したセッション ID をそのまま使い続ける。</summary>
+          <div class="red"><h4>直した行</h4><q>ログインに成功したら、前のセッション ID を無効にし、新しい ID を発行する。</q><p>前から知られている ID が、そこで使えなくなります。</p></div>
+          <div class="chain" data-map="CWE-384 公式 CAPEC-60 公式 T1550.004"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-384" data-name>CWE-384 セッションの固定化</a><p>ログインの前と後で ID が変わらないので、前から知っている人も使えます。</p></li>
+            <li class="o"><h4>突き方</h4><a href="#CAPEC-60" data-name>CAPEC-60 セッション ID の再利用（セッションリプレイ）</a><p>知っている ID を送り、本人のふりをします。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1550.004" data-name>T1550.004 代替認証マテリアルの使用：Web セッション Cookie</a><p>認証が済んだ後の ID なので、パスワードも確認コードも聞かれません。</p></li>
+          </ol></div></details></li>
+        <li><details><summary>ログアウトしたら、サーバー側でセッションを無効にする。</summary>
+          <p class="ok">直さなくてよい行です。画面を閉じるだけでなくサーバー側で切るので、盗まれた ID を後から使う<a href="#CAPEC-60">CAPEC-60</a>が成り立ちにくくなります。</p></details></li>
+      </ol>
+    <p class="empty">直すべきだと思う行を選んでください。</p>
+  </article>
+
+  <article class="case code" id="c2" aria-labelledby="h2c">
+      <h3 id="h2c">領収書のファイルを受け取る<span>擬似コード（架空の例）</span></h3>
+      <ol>
+        <li><details><summary>ログインしていなければ、断る</summary>
+          <p class="ok">直さなくてよい行です。受け取る前に本人を確かめており、<a href="#CWE-306">CWE-306 重要な機能への認証の欠如</a>を防いでいます。</p></details></li>
+        <li><details><summary>ファイルが 10 MB より大きければ、断る</summary>
+          <p class="ok">直さなくてよい行です。大きなファイルで保存場所を埋められる、<a href="#CWE-400">CWE-400 リソースの消費の制御の欠如</a>を防いでいます。</p></details></li>
+        <li><details class="weak" name="c2"><summary>種類 ＝ 送り主が申告した種類</summary>
+          <div class="red"><h4>直した行</h4><q>種類 ＝ 中身から判定した種類。PDF・JPEG・PNG でなければ、断る</q><p>受け取る種類を絞り、申告ではなく中身で決めます。保存先を公開フォルダーの外にすると、すり抜けても動きにくくなります。</p></div>
+          <div class="chain" data-map="CWE-434 整理 CAPEC-650 公式 T1505.003"><ol class="on-stone">
+            <li class="m"><h4>弱点</h4><a href="#CWE-434" data-name>CWE-434 危険な種類のファイルの無制限なアップロード</a><p>申告を信じるので、画像と名乗るプログラムも受け取ります。</p></li>
+            <li class="o"><h4>突き方</h4><a href="#CAPEC-650" data-name>CAPEC-650 Web サーバーへの Web シェルのアップロード</a><p>遠隔から操作できる小さなプログラムを送り込みます。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1505.003" data-name>T1505.003 サーバーソフトウェアコンポーネント：Web シェル</a><p>サーバーの中に、攻撃者がいつでも戻れる入口ができます。</p></li>
+          </ol></div></details></li>
+        <li><details class="weak" name="c2"><summary>場所 ＝ 公開フォルダー ＋ 送り主が付けたファイル名</summary>
+          <div class="red"><h4>直した行</h4><q>場所 ＝ 非公開フォルダー ＋ サーバーが新しく付けた名前</q><p>外から来た文字を場所の決定に使わないので、行き先を変えられません。元の名前は、表示用に別の欄へ残します。</p></div>
+          <div class="chain" data-map="CWE-22 公式 CAPEC-126 整理 T1190"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-22" data-name>CWE-22 制限されたディレクトリへのパス名の制限の不備（パストラバーサル）</a><p>名前の中に上の階層を指す記号があると、決めたフォルダーの外に保存されます。</p></li>
+            <li class="m"><h4>突き方</h4><a href="#CAPEC-126" data-name>CAPEC-126 パストラバーサル</a><p>名前を細工し、別の場所のファイルに届かせます。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1190" data-name>T1190 公開アプリケーションの悪用</a><p>設定やプログラムのファイルが上書きされ、侵入の入口になります。</p></li>
+          </ol></div></details></li>
+        <li><details><summary>誰が、いつ、どのファイルを保存したかを記録する</summary>
+          <p class="ok">直さなくてよい行です。後から経緯を追えるようにしており、<a href="#CWE-778">CWE-778 ログの記録の不足</a>を防いでいます。</p></details></li>
+      </ol>
+    <p class="empty">直すべきだと思う行を選んでください。</p>
+  </article>
+
+  <article class="case code" id="c3" aria-labelledby="h3c">
+      <h3 id="h3c">リンク先の見出しを取ってくる<span>擬似コード（架空の例）</span></h3>
+      <ol>
+        <li><details><summary>url ＝ ユーザーが入力した URL</summary>
+          <p class="ok">この行だけでは弱点になりません。受け取った値を、次にどこで使うかが問題です。</p></details></li>
+        <li><details class="weak" name="c3"><summary>応答 ＝ サーバーが url を取りに行く</summary>
+          <div class="red"><h4>直した行</h4><q>応答 ＝ 許可したドメインだけを取りに行く。社内のアドレスと、転送された先は断る</q><p>行き先をサーバー側で決めます。名前だけでなく、実際につながるアドレスも確かめます。</p></div>
+          <div class="chain" data-map="CWE-918 公式 CAPEC-664 整理 T1552.005"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-918" data-name>CWE-918 サーバーサイドリクエストフォージェリ（SSRF）</a><p>行き先を確かめないので、社内のアドレスにも取りに行きます。</p></li>
+            <li class="m"><h4>突き方</h4><a href="#CAPEC-664" data-name>CAPEC-664 サーバーサイドリクエストフォージェリ（SSRF）</a><p>外からは届かない相手へ、サーバーに代わりに通信させます。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1552.005" data-name>T1552.005 保護されていない資格情報：クラウドインスタンスメタデータ API</a><p>クラウド上のサーバーなら、内部だけに見せている資格情報を読まれることがあります。</p></li>
+          </ol></div></details></li>
+        <li><details><summary>10 秒で応答がなければ、やめる</summary>
+          <p class="ok">直さなくてよい行です。遅い相手につかまり続けないので、<a href="#CWE-400">CWE-400 リソースの消費の制御の欠如</a>を防ぐ助けになります。</p></details></li>
+        <li><details class="weak" name="c3"><summary>失敗したら、製品名と版、社内のサーバー名を画面に出す</summary>
+          <div class="red"><h4>直した行</h4><q>失敗したら、画面に「取得できませんでした」と出す。詳細は社内のログに残す</q><p>ユーザーには次の行動だけを伝え、調べる材料は社内に残します。</p></div>
+          <div class="chain" data-map="CWE-200 公式 CAPEC-169 公式 T1592"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-200" data-name>CWE-200 権限のない相手への機微な情報の露出</a><p>ユーザーには要らない内部の情報を、誰にでも見せています。</p></li>
+            <li class="o"><h4>突き方</h4><a href="#CAPEC-169" data-name>CAPEC-169 フットプリンティング（対象の調査）</a><p>わざと失敗させ、画面の文字から構成を調べます。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1592" data-name>T1592 被害者のホスト情報の収集</a><p>製品と版がわかると、既知の弱点を選んで狙えます。</p></li>
+          </ol></div></details></li>
+      </ol>
+    <p class="empty">直すべきだと思う行を選んでください。</p>
+  </article>
+
+  <article class="case code" id="c4" aria-labelledby="h4c">
+      <h3 id="h4c">注文の詳細を見せる<span>擬似コード（架空の例）</span></h3>
+      <ol>
+        <li><details><summary>ユーザー ＝ ログイン中の人。いなければ、断る</summary>
+          <p class="ok">直さなくてよい行です。<a href="#CWE-306">CWE-306 重要な機能への認証の欠如</a>を防いでいます。ただし「誰か」がわかっただけで、「何を見てよいか」はまだ決まっていません。</p></details></li>
+        <li><details class="weak" name="c4"><summary>検索文 ＝「番号が次の値の注文を探す：」＋ 届いた番号</summary>
+          <div class="red"><h4>直した行</h4><q>検索文 ＝「番号が ? の注文を探す」。届いた番号は、値として別に渡す</q><p>届いた文字は、最後まで値として扱われます。命令の形は変わりません。</p></div>
+          <div class="chain" data-map="CWE-89 公式 CAPEC-66 整理 T1190"><ol class="on-stone">
+            <li class="o"><h4>弱点</h4><a href="#CWE-89" data-name>CWE-89 SQL コマンドの特殊要素の無害化の不備（SQL インジェクション）</a><p>命令と値を1本の文字につなぐので、値の一部が命令として読まれます。</p></li>
+            <li class="m"><h4>突き方</h4><a href="#CAPEC-66" data-name>CAPEC-66 SQL インジェクション</a><p>番号の欄に、検索の条件を変える文字を入れます。</p></li>
+            <li><h4>起きる手口</h4><a href="map.html#T1190" data-name>T1190 公開アプリケーションの悪用</a><p>公開された画面が入口になり、データベースの中身を読まれたり変えられたりします。</p></li>
+          </ol></div></details></li>
+        <li><details><summary>見つからなければ、「見つかりません」と出す</summary>
+          <p class="ok">直さなくてよい行です。データベースのエラーをそのまま見せないので、内部の構造を調べる手がかりを渡しません。</p></details></li>
+        <li><details class="weak" name="c4"><summary>見つかった注文を、画面に出す</summary>
+          <div class="red"><h4>直した行</h4><q>注文の持ち主がユーザーと違えば、「見つかりません」と出す。同じなら、画面に出す</q><p>データに触れるたびに、その人のものかを確かめます。他人の注文があることも知らせません。</p></div>
+          <div class="chain" data-map="CWE-639 整理 CAPEC-21 なし"><ol class="on-stone">
+            <li class="m"><h4>弱点</h4><a href="#CWE-639" data-name>CWE-639 ユーザーが制御するキーによる認可の回避</a><p>誰の注文かを見ていないので、番号を変えると他人の注文が出ます。</p></li>
+            <li class="n"><h4>突き方</h4><a href="#CAPEC-21" data-name>CAPEC-21 信頼された識別子の悪用</a><p>注文番号を推測し、正規の画面で順に開きます。</p></li>
+            <li><h4>起きる手口</h4><b>ぴったり当てはまる技術はない</b><p>CAPEC-21 の公式の対応先は、トークンや Cookie の窃取などです。番号を変えるだけの操作は、ふだんの利用と見分けにくいので、弱点の側から見つけます。</p></li>
+          </ol></div></details></li>
+      </ol>
+    <p class="empty">直すべきだと思う行を選んでください。</p>
+  </article>
+  <p class="found js" id="found" aria-live="polite"></p>
+  <p class="key"><span class="o">公式の対応づけ（CWE 5.1、CAPEC 3.9）</span><span class="m">この教材の整理</span><span class="n">ぴったり当てはまる技術がない</span></p>
+  <p class="cap">例はどれも架空のものです。CWE と CAPEC は、設計やコードを見直すとき、脆弱性の報告を読むときに使います。ATT&amp;CK が、実際に観測された攻撃者の行動をまとめるのに対し、この2つは、攻撃を許す原因と攻め方をまとめています。</p>
+  </section>
+</div>
+
+<section id="top25" class="top" aria-labelledby="k">
+  <h2 id="k">よく見つかる弱点と、よく悪用される弱点は違う</h2>
+  <p>2026年の Top 25 を、見つかった件数と、実際に悪用された件数の2つで比べます。クロスサイトスクリプティングは CVE が最も多い7,945件ですが、悪用が確認されたものは3件です。OS コマンドインジェクションは2,034件で、悪用は最も多い16件です。</p>
+  <div class="plotwrap js">
+    <figure>
+      <figcaption><b>悪用が確認された CVE の数</b>（KEV に載った件数）</figcaption>
+      <div class="plot" id="plot" role="group" aria-label="25の弱点の散布図。矢印キーで隣の弱点に移れます"></div>
+      <p class="xname">見つかった CVE の件数（1目盛りごとに2倍）</p>
+    </figure>
+    <div class="pick on-stone" id="pick" aria-live="polite"></div>
+  </div>
+  <details class="tbl" open><summary>25件を表で見る</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="2026年の Top 25 の表（横に動かせます）"><table>
+      <thead><tr><th scope="col">順位</th><th scope="col">弱点</th><th scope="col">CVE の件数</th><th scope="col">KEV に載った件数</th><th scope="col">CVE 1,000件あたりの KEV</th><th scope="col">平均 CVSS</th><th scope="col">平均 EPSS</th></tr></thead>
+      <tbody>
+<!-- top25 -->
+<tr data-id="CWE-79" data-cve="7945" data-kev="3"><td>1</td><th scope="row"><a href="#CWE-79">CWE-79</a> <span>クロスサイトスクリプティング</span></th><td>7,945</td><td>3</td><td>0.4</td><td>6.11</td><td>0.32%</td></tr>
+<tr data-id="CWE-78" data-cve="2034" data-kev="16"><td>2</td><th scope="row"><a href="#CWE-78">CWE-78</a> <span>OS コマンドインジェクション</span></th><td>2,034</td><td>16</td><td>7.9</td><td>8.17</td><td>2.56%</td></tr>
+<tr data-id="CWE-89" data-cve="3901" data-kev="7"><td>3</td><th scope="row"><a href="#CWE-89">CWE-89</a> <span>SQL インジェクション</span></th><td>3,901</td><td>7</td><td>1.8</td><td>7.43</td><td>0.62%</td></tr>
+<tr data-id="CWE-306" data-cve="1603" data-kev="13"><td>4</td><th scope="row"><a href="#CWE-306">CWE-306</a> <span>重要な機能への認証の欠如</span></th><td>1,603</td><td>13</td><td>8.1</td><td>8.17</td><td>1.38%</td></tr>
+<tr data-id="CWE-284" data-cve="3587" data-kev="7"><td>5</td><th scope="row"><a href="#CWE-284">CWE-284</a> <span>アクセス制御の不備</span></th><td>3,587</td><td>7</td><td>2.0</td><td>7.19</td><td>0.52%</td></tr>
+<tr data-id="CWE-94" data-cve="1857" data-kev="14"><td>6</td><th scope="row"><a href="#CWE-94">CWE-94</a> <span>コードインジェクション</span></th><td>1,857</td><td>14</td><td>7.5</td><td>6.83</td><td>1.4%</td></tr>
+<tr data-id="CWE-22" data-cve="2630" data-kev="10"><td>7</td><th scope="row"><a href="#CWE-22">CWE-22</a> <span>パストラバーサル</span></th><td>2,630</td><td>10</td><td>3.8</td><td>7.03</td><td>1.06%</td></tr>
+<tr data-id="CWE-502" data-cve="1219" data-kev="11"><td>8</td><th scope="row"><a href="#CWE-502">CWE-502</a> <span>信頼できないデータのデシリアライズ</span></th><td>1,219</td><td>11</td><td>9.0</td><td>8.35</td><td>1.85%</td></tr>
+<tr data-id="CWE-416" data-cve="2733" data-kev="5"><td>9</td><th scope="row"><a href="#CWE-416">CWE-416</a> <span>解放済みメモリの使用</span></th><td>2,733</td><td>5</td><td>1.8</td><td>7.83</td><td>0.44%</td></tr>
+<tr data-id="CWE-862" data-cve="4530" data-kev="2"><td>10</td><th scope="row"><a href="#CWE-862">CWE-862</a> <span>認可の欠如</span></th><td>4,530</td><td>2</td><td>0.4</td><td>6.09</td><td>0.34%</td></tr>
+<tr data-id="CWE-20" data-cve="1924" data-kev="8"><td>11</td><th scope="row"><a href="#CWE-20">CWE-20</a> <span>入力検証の不備</span></th><td>1,924</td><td>8</td><td>4.2</td><td>6.99</td><td>0.75%</td></tr>
+<tr data-id="CWE-787" data-cve="1563" data-kev="8"><td>12</td><th scope="row"><a href="#CWE-787">CWE-787</a> <span>範囲外の書き込み</span></th><td>1,563</td><td>8</td><td>5.1</td><td>7.57</td><td>0.42%</td></tr>
+<tr data-id="CWE-918" data-cve="1921" data-kev="8"><td>13</td><th scope="row"><a href="#CWE-918">CWE-918</a> <span>SSRF</span></th><td>1,921</td><td>8</td><td>4.2</td><td>6.79</td><td>0.74%</td></tr>
+<tr data-id="CWE-287" data-cve="803" data-kev="10"><td>14</td><th scope="row"><a href="#CWE-287">CWE-287</a> <span>認証の不備</span></th><td>803</td><td>10</td><td>12.5</td><td>7.77</td><td>1.53%</td></tr>
+<tr data-id="CWE-434" data-cve="910" data-kev="6"><td>15</td><th scope="row"><a href="#CWE-434">CWE-434</a> <span>危険なファイルのアップロード</span></th><td>910</td><td>6</td><td>6.6</td><td>7.86</td><td>1.77%</td></tr>
+<tr data-id="CWE-122" data-cve="1509" data-kev="4"><td>16</td><th scope="row"><a href="#CWE-122">CWE-122</a> <span>ヒープのオーバーフロー</span></th><td>1,509</td><td>4</td><td>2.7</td><td>7.65</td><td>0.64%</td></tr>
+<tr data-id="CWE-288" data-cve="299" data-kev="7"><td>17</td><th scope="row"><a href="#CWE-288">CWE-288</a> <span>別の経路による認証の回避</span></th><td>299</td><td>7</td><td>23.4</td><td>7.83</td><td>2.35%</td></tr>
+<tr data-id="CWE-269" data-cve="1200" data-kev="4"><td>18</td><th scope="row"><a href="#CWE-269">CWE-269</a> <span>権限管理の不備</span></th><td>1,200</td><td>4</td><td>3.3</td><td>7.91</td><td>0.4%</td></tr>
+<tr data-id="CWE-121" data-cve="1337" data-kev="2"><td>19</td><th scope="row"><a href="#CWE-121">CWE-121</a> <span>スタックのオーバーフロー</span></th><td>1,337</td><td>2</td><td>1.5</td><td>7.97</td><td>0.74%</td></tr>
+<tr data-id="CWE-125" data-cve="2119" data-kev="2"><td>20</td><th scope="row"><a href="#CWE-125">CWE-125</a> <span>範囲外の読み取り</span></th><td>2,119</td><td>2</td><td>0.9</td><td>6.66</td><td>0.41%</td></tr>
+<tr data-id="CWE-200" data-cve="1944" data-kev="3"><td>21</td><th scope="row"><a href="#CWE-200">CWE-200</a> <span>機微な情報の露出</span></th><td>1,944</td><td>3</td><td>1.5</td><td>6.04</td><td>0.53%</td></tr>
+<tr data-id="CWE-863" data-cve="1796" data-kev="2"><td>22</td><th scope="row"><a href="#CWE-863">CWE-863</a> <span>誤った認可</span></th><td>1,796</td><td>2</td><td>1.1</td><td>6.47</td><td>0.43%</td></tr>
+<tr data-id="CWE-693" data-cve="500" data-kev="5"><td>23</td><th scope="row"><a href="#CWE-693">CWE-693</a> <span>防御の仕組みの失敗</span></th><td>500</td><td>5</td><td>10.0</td><td>7.17</td><td>0.8%</td></tr>
+<tr data-id="CWE-77" data-cve="752" data-kev="2"><td>24</td><th scope="row"><a href="#CWE-77">CWE-77</a> <span>コマンドインジェクション</span></th><td>752</td><td>2</td><td>2.7</td><td>7.39</td><td>3.07%</td></tr>
+<tr data-id="CWE-98" data-cve="810" data-kev="2"><td>25</td><th scope="row"><a href="#CWE-98">CWE-98</a> <span>PHP のファイル読み込み</span></th><td>810</td><td>2</td><td>2.5</td><td>7.97</td><td>0.7%</td></tr>
+<!-- /top25 -->
+      </tbody></table></div>
+  </details>
+  <p class="cap">2025年10月1日から2026年9月30日に公開された CVE が対象です。KEV は、米国の CISA がまとめる「悪用が確認された脆弱性」のカタログ、EPSS は、30日以内に悪用される確率の予測値（2026年12月1日時点）です。「CVE 1,000件あたり」は、この教材で計算しました。公式の順位は、件数・深刻さ・悪用の状況を掛け合わせたスコアで決まります。KEV に載っていないことは、悪用がないことを意味しません。図では、CWE-20 と重なる CWE-918（SSRF）の点を、少し上にずらしています。</p>
+</section>
+</div></div>
+
+<section id="list" class="list" aria-labelledby="l">
+  <h2 id="l">弱点と突き方の一覧</h2>
+  <p>CWE は957件のうち95件を収録しました。2026年の Top 25 とその上の分類、CWE-307、EMB3D の脅威が参照する弱点です。EMB3D が参照する見出し（CWE-1218、CWE-1371）も2件加えています。CAPEC は559件のうち110件です。最上位の型61件のすべて、Top 25 に結び付いて ATT&amp;CK への対応を持つもの、設計レビューで使ったものなどを選びました。残りは、<a href="https://cwe.mitre.org/data/index.html" target="_blank" rel="noopener">CWE</a> と <a href="https://capec.mitre.org/data/index.html" target="_blank" rel="noopener">CAPEC</a> の公式サイトで見られます。</p>
+  <div id="ex"><p class="ex-none">一覧の表示には JavaScript が必要です。使えないときは、上の公式サイトをご覧ください。</p></div>
+</section>
+
+<section id="use" class="use" aria-labelledby="u">
+  <h2 id="u">仕事での使い方</h2>
+  <dl>
+    <div><dt>レビューの指摘に、番号を添える</dt><dd>「入力の確認が甘い」ではなく「届いた番号を SQL につないでいる。CWE-89」と書きます。直し方と前例を、書いた人が自分で調べられます。</dd></div>
+    <div><dt>診断の結果を、原因でまとめる</dt><dd>たとえば、10件の指摘のうち7件が <a href="#CWE-862">CWE-862 認可の欠如</a>なら、1件ずつ直すより、権限を確かめる処理を共通にするほうが早く終わります。</dd></div>
+    <div><dt>CVE に番号を付けるときは、具体的なものを選ぶ</dt><dd>公式は、広い分類（Pillar や Class）より、Base か Variant を勧めています。他人のデータが見えた原因なら、<a href="#CWE-284">CWE-284 アクセス制御の不備</a>で止めず、<a href="#CWE-639">CWE-639</a> まで下ります。使ってよい番号かは、一覧の「CVE の原因の番号として」でわかります。</dd></div>
+    <div><dt>突き方から、試験と監視を決める</dt><dd>CAPEC に ATT&amp;CK への対応があれば、検知の材料を ATT&amp;CK で探せます。対応がない突き方は、ATT&amp;CK から監視の手がかりを得にくいので、設計と試験で先に防ぎます。</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot">
+  <p>出典（2026-12-31 確認）：<a href="https://cwe.mitre.org/data/downloads.html" target="_blank" rel="noopener">CWE 5.1</a>（2026-12-16 公開）、<a href="https://capec.mitre.org/data/downloads.html" target="_blank" rel="noopener">CAPEC 3.9</a>（2023-01-24 公開）、<a href="https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html" target="_blank" rel="noopener">2026 CWE Top 25</a> と<a href="https://cwe.mitre.org/top25/archive/2026/2026_methodology.html" target="_blank" rel="noopener">算出の方法</a>。ATT&amp;CK への対応は、Enterprise v20.2 にある技術だけを載せています。</p>
+  <p>この教材は、CWE と CAPEC の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。名前と説明、対策の要約は、英語の原文をもとに AI が日本語に訳したものです。正確な内容は公式サイトで確認してください。</p>
+  <p lang="en">Copyright © 2006–2026, The MITRE Corporation. CWE, CWSS, CWRAF, and the CWE logo are trademarks of The MITRE Corporation. Copyright © 2007–2026, The MITRE Corporation. CAPEC and the CAPEC logo are trademarks of The MITRE Corporation. ATT&amp;CK® is a registered trademark of The MITRE Corporation.</p>
+  <details><summary>利用条件（原文）</summary>
+    <p lang="en">CWE™ is free to use by any organization or individual for any research, development, and/or commercial purposes, per these CWE Terms of Use. Accordingly, The MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE’s copyright designation and this license in any such copy. (<a href="https://cwe.mitre.org/about/termsofuse.html" target="_blank" rel="noopener">CWE Terms of Use</a>)</p>
+    <p lang="en">The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use Common Attack Pattern Enumeration and Classification (CAPEC™) for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE’s copyright designation and this license in any such copy. (<a href="https://capec.mitre.org/about/termsofuse.html" target="_blank" rel="noopener">CAPEC Terms of Use</a>)</p>
+  </details>
+</footer>
+<script src="js/explorer.js"></script>
+<script src="js/weakness.js"></script>
+</body></html>

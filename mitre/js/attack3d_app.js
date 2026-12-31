@@ -336,10 +336,10 @@ function openPanel(tc){
   $('#panel').style.setProperty('--accent',col);
   $('#pnEyebrow').textContent=`${tc.id} · ${PHASE_OF(tc.order)} · ${zn.name}`;
   $('#pnTitle').textContent=tacName(tc);
-  $('#pnSub').textContent=`${tc.id} ／ ${st.nt} テクニック・${st.ns} サブ・緩和 ${st.wm}`;
+  $('#pnSub').textContent=`${tc.id} ／ ${st.nt} 技術・${st.ns} サブ・緩和 ${st.wm}`;
   const tops=groupTechs(tc);
   let html=`<div class="pdesc">${linkify(tc.desc)}</div>`;
-  html+=`<div class="psub-h">テクニックと緩和策 <b>${tops.length}</b></div>`;
+  html+=`<div class="psub-h">技術と緩和策 <b>${tops.length}</b></div>`;
   tops.forEach(({tech,subs})=>{
     const mit=renderMit(tech.mits,tech); const d3=renderD3(tech.d3);
     const subHtml=subs.length?`<div class="sub">${subs.map(s=>`<div style="margin-bottom:6px"><span class="sn">${esc(s.id)}</span> <span class="snm">${esc(s.name)}</span>${s.mits.length?renderMit(s.mits,s):'<span class="chip am">公式の緩和策なし</span>'}</div>`).join('')}</div>`:'';
@@ -356,7 +356,7 @@ function openPanel(tc){
 }
 function renderMit(mits,t){ if(!mits||!mits.length)return `<div class="mit" style="border-color:rgba(217,189,132,.3);background:var(--sand-d)"><div class="mh" style="color:var(--sand)">公式の緩和策なし</div><div style="font-size:11.5px;color:#e6d5b4">${RT.noMitigation(t)}</div></div>`;
   return `<div class="mit"><div class="mh">🛡 Mitigation ／ 緩和策（${mits.length}）</div>${mits.map(m=>`<div style="margin-bottom:7px"><span class="mid">${esc(m.id)}</span> <span class="mnm">${esc(m.name)}</span>${m.usage?`<div class="mu">${linkify(m.usage)}</div>`:''}</div>`).join('')}</div>`; }
-function renderD3(d3){ if(!d3||!d3.length)return''; return `<div class="d3"><div class="d3h">⛨ D3FEND 防御技術</div><ul class="d3list">${RT.d3list(d3).map(d=>`<li>${esc(d.id)} ${esc(d.name)}</li>`).join('')}</ul><a href="${esc(d3[0].url)}" target="_blank" rel="noopener">D3FEND の対応表を開く</a></div>`; }
+function renderD3(d3){ if(!d3||!d3.length)return''; return `<div class="d3"><div class="d3h">⛨ D3FEND 防御技術</div><ul class="d3list">${RT.d3list(d3).map(d=>`<li><a href="d3fend.html#${esc(d.id)}" target="_top">${esc(d.id)}</a> ${esc(d.name)}</li>`).join('')}</ul><a href="${esc(d3[0].url)}" target="_blank" rel="noopener">D3FEND の対応表を開く</a></div>`; }
 
 /* ===================== playback state machine ===================== */
 let curStep=0, playing=false, lastAdvance=0, speed=1, stepDur=2600;

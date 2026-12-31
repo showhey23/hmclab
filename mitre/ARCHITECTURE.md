@@ -126,6 +126,51 @@ mitre/
 3. ファイル名を変えて置き、4つの HTML の `fetch` 先と版の表記を直す。旧ファイルを消す。
 4. 追加された技術の図を `CURATED` に書く。`index.html` の「v20 で変わったこと」を書き換える。
 
+## ATT&CK 以外の5教材
+
+| ページ | データ | 訳文 | 作り直すスクリプト |
+|---|---|---|---|
+| `atlas.html` | `data/atlas.json` | `scripts/ja/atlas.json` | `scripts/build-atlas.py` |
+| `d3fend.html` | `data/d3fend.json` | `scripts/ja/d3fend.json` | `scripts/build-d3fend.py` |
+| `weakness.html` | `data/weakness.json` | `scripts/ja/weakness.json` | `scripts/build-weakness.py` |
+| `ics-mobile.html` | `data/ics-mobile.json` | `scripts/ja/ics-mobile.json` | `scripts/build-ics-mobile.py` |
+| `emb3d.html` | `data/emb3d.json` | `scripts/ja/emb3d.json` | `scripts/build-emb3d.py` |
+
+- 訳文は `scripts/ja/*.json` だけを直し、スクリプトで `data/` を作り直す。`data/` を直接直さない。件数や対応が公式と合わないときは、スクリプトが止まる。
+- タブ、一覧、明るい地（`.on-paper` 生成り、`.on-stone` 石色）は `css/family.css`、一覧の動きは `js/explorer.js` にある。`atlas.html#AML.T0051` のように、番号で項目を直接開ける。
+- 見せ方は教材ごとに変える。ATLAS は機械の断面、D3FEND は点灯盤、CWE・CAPEC は机の上の紙、ICS は地上から現場へ下りる断面、EMB3D は組立図と部品表。
+- `attack_v20_data.json` の `d3` は、`scripts/sync-d3fend.py` で D3FEND の公式の対応に合わせる。
+- 出典、版、利用条件は `SOURCES.md` に書く。
+
+## 6教材でそろえる訳語
+
+| 英語 | そろえる訳 | 使わない訳 |
+|---|---|---|
+| user | ユーザー | 利用者（「利用者」は一般の人を指す説明文だけ） |
+| resource | リソース | 資源 |
+| browser | ブラウザ | ブラウザー |
+| behavior | 振る舞い | 挙動、ビヘイビア |
+| interface | インターフェイス | インターフェース |
+| default | 既定 | デフォルト |
+| credential | 資格情報 | 認証情報 |
+| malicious | 悪意のある（攻撃者が作ったもの） | 「不正な」は unauthorized / rogue に使う |
+| unauthorized | 無許可の、許可されていない | |
+| detect | 検知（攻撃や異常に気づく） | 「検出」は、欠陥や値を見つける機能の名前だけ |
+| exfiltration | 持ち出し | 流出（結果として漏れたときは「漏えい」） |
+| vulnerability / weakness | 脆弱性（製品にある個々の穴）／弱点（CWE の型） | 混ぜない |
+| technique / sub-technique | 技術／サブ技術 | テクニック |
+| lateral movement | 横展開 | ラテラルムーブメント |
+| persistence | 永続化 | 居座り（説明の言いかえだけ） |
+| steganography | ステガノグラフィー | ステガノグラフィ |
+| hard-coded credentials | ハードコードされた資格情報 | 埋め込まれた資格情報 |
+| encrypt network traffic | ネットワークトラフィックの暗号化 | ネットワーク通信の暗号化 |
+| pointer authentication | ポインター認証 | |
+| poisoning | ポイズニング（技術名）／汚染（説明文） | |
+| role / device / smartphone | ロール／デバイス（端末・機器は、説明で具体を指すとき）／スマートフォン | |
+
+- 同じ英語名には、教材が違っても同じ日本語名を付ける。違う意味のときだけ分け、理由を残す。
+- 説明は原文にある内容だけで書く。原文にない理由・例・助言を足さない。要約で省いてよいのは、例の細部と引用だけ。条件（〜の場合、〜できることがある）と否定は省かない。
+
 ## 改修の入口（どこを直すか）
 
 - データ更新（テクニック追加・記述変更）→ `data/attack_v20_data.json` を差し替える。手順は「次の版に上げるとき」。

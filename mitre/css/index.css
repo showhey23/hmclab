@@ -79,6 +79,7 @@ main .strip{overflow-x:auto;margin:0 calc(-1*clamp(18px,4vw,56px));scrollbar-col
 .news .newtech a{font-weight:600}
 .news .src{font:14px/1.75 var(--sans);white-space:normal;padding:0;color:var(--ink3);margin-top:22px}
 .foot p{max-width:72em}
+.foot p+p{margin-top:8px}
 @media(max-width:820px){
   .top{grid-template-columns:minmax(0,1fr)}
   .steps>li{grid-template-columns:minmax(0,1fr)}
@@ -88,3 +89,23 @@ main .strip{overflow-x:auto;margin:0 calc(-1*clamp(18px,4vw,56px));scrollbar-col
   .ways ul{grid-template-columns:minmax(0,1fr);gap:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 6つの教材の受け持ち */
+.chain{margin-top:72px}
+.chain h2{font-size:clamp(24px,2.8vw,36px);line-height:1.45}
+.chain>p{max-width:44em;margin-top:8px;color:var(--ink2)}
+.chain>.cap{font-size:14px;color:var(--ink3)}
+.cols{display:grid;grid-template-columns:1fr 1fr 2.2fr 1fr;margin-top:22px;border-block:1px solid var(--line2)}
+.cols>li{padding:14px 18px 18px;border-left:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.cols>li:first-child{border-left:0;padding-left:0}
+.cols h3{font:500 14px var(--sans);color:var(--ink3);margin-bottom:8px}
+.cols a{display:block;min-height:44px;color:var(--ink2);text-decoration:none;line-height:1.55}
+.cols a b{display:block;font:600 21px/1.4 var(--serif);color:var(--ink)}
+.cols a:hover b{color:var(--clay)}
+.cols .wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px;align-content:start}
+.cols .wide h3{grid-column:1/-1;margin-bottom:-4px}
+.chain .ext{margin-top:30px;font:600 18px/1.6 var(--serif)}
+.ex1{margin-top:10px;border-block-color:var(--line)}
+.ex1 .wide{display:block}
+.ex1 a{min-height:0;padding:4px 0;font:600 15px var(--mono);color:var(--clay);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.cols>li,.cols>li:first-child{border-left:0;border-top:1px solid var(--line);padding:12px 0 14px}.cols>li:first-child{border-top:0}}

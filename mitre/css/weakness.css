@@ -1,0 +1,230 @@
+/* CWE・CAPEC。石色の机に、送り穴の付いた長い印刷用紙を1枚置く。選んだ行は紙の上で赤字で直し、
+   引き出し線を紙の外の札（弱点・突き方・手口）へ伸ばす。Top 25 の図も、同じ紙の続きに描く。
+   明るい地の色は family.css の on-stone（机と札）と on-paper（紙）。
+   文字の大きさは、題 --t1、見出し --t2、本文 --t3、注記 --t4 の4段。 */
+:root{
+  --pad:clamp(18px,4vw,56px);
+  --t1:36px;--t2:21px;--t3:16px;--t4:14px;
+  /* 赤ペン。--red は紙の上、--pen は石色の机と札の上（地が暗い分だけ濃くする） */
+  --red:color-mix(in srgb,var(--o-ng) 54%,var(--o-dark));--pen:color-mix(in srgb,var(--o-ng) 48%,var(--o-dark));
+  --hand:"UD デジタル 教科書体 NP","UD Digi Kyokasho NP","Klee One","Klee","YuKyokasho",var(--serif);
+}
+body{margin:0;font:var(--t3)/1.75 var(--sans);-webkit-font-smoothing:antialiased;text-spacing-trim:trim-start}
+h1,h2,h3,h4,p,ol,dl,dd,figure{margin:0;padding:0}
+ol{list-style:none}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+[hidden]{display:none!important}
+.js{display:none}
+.bar{display:flex;justify-content:space-between;gap:0 20px;flex-wrap:wrap;padding:8px var(--pad);font-size:15px}
+.bar a{display:flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.bar nav a{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.bar a:hover{color:var(--clay)}
+.fam{margin-bottom:24px}
+[id]{scroll-margin-top:76px}
+h2{font-size:var(--t2);line-height:1.5;text-wrap:balance}
+h2+p{color:var(--ink2);word-break:auto-phrase}
+.cap{margin-top:24px;word-break:auto-phrase;font-size:var(--t4);line-height:1.75;color:var(--ink3)}
+
+/* —— 紙 —— */
+.table{max-width:1440px;margin:0 auto;padding:0 max(18px,calc(var(--pad) - 14px))}
+.sheet{--strip:28px;--in:46px;position:relative;box-shadow:0 1px 0 var(--line2),0 2px 3px var(--line),0 26px 44px -22px var(--line2);
+  background:
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) var(--strip) 0/calc(100% - 2*var(--strip)) 100% no-repeat,
+    linear-gradient(270deg,var(--line) 1px,transparent 1px) var(--strip) 0/calc(100% - 2*var(--strip)) 100% no-repeat,
+    radial-gradient(circle,var(--o-stone) 0 5px,var(--line2) 5.6px 6px,transparent 6.6px) 0 0/var(--strip) 26px repeat-y,
+    radial-gradient(circle,var(--o-stone) 0 5px,var(--line2) 5.6px 6px,transparent 6.6px) 100% 0/var(--strip) 26px repeat-y,
+    var(--bg)}
+.first,.top{position:relative;padding:30px var(--in) 48px}
+/* 折り目 */
+.top{padding-top:56px;padding-bottom:40px;border-top:1px dashed var(--ink4)}
+.top::before{content:"";position:absolute;inset:0 0 auto;height:26px;background:linear-gradient(var(--line),transparent);opacity:.6;pointer-events:none}
+.pen{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4}
+.plot>.pen{z-index:1}
+.pen stop{stop-color:var(--red)}
+.pen .out{stop-color:var(--pen)}
+.pen path{fill:none;stroke-linecap:round;stroke-width:2.5;stroke-linejoin:round}
+
+.side h1{font-size:var(--t1);line-height:1.12;letter-spacing:-.02em}
+.side p{margin-top:12px;font-size:var(--t4);line-height:1.7;color:var(--ink2);word-break:auto-phrase}
+.side .ver{margin-top:6px;color:var(--ink3)}
+.on .tabs{display:grid;margin-top:18px}
+.tabs button{min-height:44px;padding:4px 10px;text-align:left;font:600 var(--t4)/1.4 var(--sans);color:var(--ink2);background:none;border:0;border-top:1px solid var(--line);cursor:pointer;word-break:keep-all}
+.tabs button:hover{color:var(--ink);background:var(--card2)}
+.tabs button[aria-selected=true]{color:var(--bg);background:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px;outline-color:var(--clay)}
+.tabs button[aria-selected=true]:focus-visible{outline-color:var(--bg);box-shadow:0 0 0 3px var(--clay)}
+
+.case{margin-top:14px}
+.case h3{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;padding:8px 0;font:600 var(--t3)/1.6 var(--sans);border-bottom:2px solid var(--ink)}
+.case h3 span{font-weight:400;font-size:var(--t4);color:var(--ink3)}
+.case>ol{counter-reset:n}
+.case>ol>li{counter-increment:n}
+.case>ol>li:nth-child(odd){background:var(--bg2)}
+.case summary{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:0 8px;align-items:start;min-height:46px;padding:9px 12px 9px 8px;line-height:1.75;list-style:none;cursor:pointer;word-break:auto-phrase}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:counter(n);font:500 var(--t4)/2 var(--mono);color:var(--ink3)}
+@media (hover:hover){.case summary:hover{background:var(--card2)}.case .weak[open]>summary:hover{background:none}}
+.case summary:focus-visible{outline-offset:-3px}
+/* --mono の末尾の monospace は、日本語を細い等幅の書体にするので使わない */
+.code summary,.code q{font-family:"JetBrains Mono",var(--sans)}
+.seen:not(.weak[open])>summary::after,html:not(.on) summary::after{grid-column:3;font:600 var(--t4)/2 var(--sans);white-space:nowrap}
+.case .weak.seen:not([open])>summary::after,html:not(.on) .weak>summary::after{content:"直す行";color:var(--red)}
+.case .seen:not(.weak)>summary::after,html:not(.on) details:not(.weak)>summary::after{content:"このままでよい";color:var(--ok)}
+.weak.seen:not([open])>summary,html:not(.on) .weak>summary{text-decoration:underline 2px var(--red);text-underline-offset:5px}
+.case .ok{padding:0 12px 12px 41.6px;font-size:var(--t4);word-break:auto-phrase;color:var(--ink2)}
+.sheet p a{color:var(--ink);text-underline-offset:4px}
+
+/* 赤字 */
+.red{position:relative;padding:6px 12px 14px calc(16px + 1.6em)}
+.red h4{font:600 var(--t4)/1.6 var(--sans);color:var(--red)}
+.red q{display:block;font:600 var(--t2)/1.5 var(--hand)!important;color:var(--red);letter-spacing:-.03em;quotes:none;word-break:auto-phrase;text-wrap:pretty}
+.red p{margin-top:6px;word-break:auto-phrase;font-size:var(--t4);line-height:1.7;color:var(--ink2)}
+
+/* 札。穴から穴へ渡す線は、対応づけの出どころを表す（実線は公式、破線は教材の整理、点線は対応なし） */
+.chain>ol{--hole:22px;background:none;display:grid;gap:16px}
+.chain li{position:relative;padding:11px 16px 14px 46px;filter:drop-shadow(0 1px 1px var(--line2)) drop-shadow(0 8px 8px var(--line))}
+.chain li:nth-child(1){z-index:3}
+.chain li:nth-child(2){z-index:2}
+.chain li::before,.pick::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 22px 24px,var(--o-stone) 0 5px,var(--ink2) 5.6px 7px,transparent 7.6px) var(--card);clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:20.5px;top:24px;height:calc(100% + 16px);border-left:3px solid var(--pen)}
+.chain .m::after{border-left-style:dashed!important}
+.chain .n::after{border-left-style:dotted!important}
+.chain h4{font:500 var(--t4)/1.6 var(--sans);color:var(--ink3)}
+.chain a[data-name],.chain b{display:block;padding:10px 0;margin:-8px 0 -6px;font:600 var(--t3)/1.5 var(--sans);color:var(--ink);text-decoration:underline 1px var(--ink3);text-underline-offset:5px;word-break:auto-phrase;overflow-wrap:anywhere}
+.chain b{text-decoration:none}
+.chain a[data-name]:hover{text-decoration-thickness:2px}
+.chain p{font-size:var(--t4);line-height:1.65;color:var(--ink2);word-break:auto-phrase}
+.empty{display:none}
+.on .case:not(:has(.weak[open]))>.empty{display:block;margin-top:12px;font-size:var(--t4);color:var(--ink3)}
+.on .found{display:block;margin-top:16px;font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:4px;font-size:var(--t4);color:var(--ink3)}
+.key span::before{content:"";display:inline-block;width:30px;margin-right:8px;vertical-align:4px;border-top:3px solid var(--pen)}
+.key .m::before{border-top-style:dashed}
+.key .n::before{border-top-style:dotted}
+
+/* 広い画面：紙の右に机を空け、札を机に置く */
+@media (min-width:1001px){
+  .table{container-type:inline-size}
+  .sheet{width:64cqw}
+  .first{display:grid;grid-template-columns:148px minmax(0,1fr);gap:0 26px;align-items:start}
+  .on .chain,.on .pick{position:absolute;left:calc(100% + 58px);width:calc(36cqw - 58px)}
+  .on .chain{top:26px}
+  .on .pick{left:calc(100% + var(--in) + 58px);top:0}
+  /* 線の凡例は、札のすぐ下（位置は weakness.js が決める） */
+  .on .key{position:absolute;left:calc(100% + 58px);width:calc(36cqw - 58px);top:var(--key,30px);margin:0;padding-left:2px;color:var(--ink2)}
+}
+@media (max-width:1000px){
+  .first{padding-top:22px}
+  .side{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;margin-bottom:22px}
+  .side h1{grid-row:span 2}
+  .side p{margin-top:0}
+  .on .tabs{grid-column:1/-1;grid-template-columns:repeat(4,1fr);margin-top:16px;border-bottom:1px solid var(--line)}
+  .tabs button{text-align:center}
+  /* 札は行のすぐ下に置き、右の端を紙から少しはみ出させる */
+  .chain{padding:4px 0 20px}
+  .chain>ol{--hole:8px;margin:0 calc(-1*var(--in) - 6px) 0 -4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pen .go{stroke-dasharray:1;animation:pen .22s var(--ease) both}
+  .pen .go+.go{animation-delay:.18s}
+  @keyframes pen{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .on .go .chain li,.on .pick.go{animation:tag .24s .16s var(--ease) both}
+  @keyframes tag{from{opacity:0;translate:-14px 0}}
+}
+
+/* —— Top 25：同じ紙に描いた作図 —— */
+.top h2+p{max-width:44em}
+.on .plotwrap{position:relative;display:block;margin-top:26px}
+figcaption,.xname{font-size:var(--t4);color:var(--ink3)}
+figcaption b{font-weight:600;color:var(--ink)}
+.plot{position:relative;height:470px;margin:14px 0 30px 30px;border:solid var(--ink);border-width:0 0 2px 2px;cursor:pointer;touch-action:manipulation}
+.plot .grid{position:absolute;inset:0;width:100%;height:100%}
+.plot line{stroke:var(--line);stroke-width:1}
+.plot line.b{stroke:var(--line2)}
+.plot .gy,.plot .gx{position:absolute;font:var(--t4)/1 var(--sans);color:var(--ink3);font-variant-numeric:tabular-nums}
+.plot .gy{right:calc(100% + 9px);transform:translateY(-50%)}
+.plot .gx{top:calc(100% + 11px);transform:translateX(-50%)}
+/* 押せる範囲は44px。見える点はその中に描く */
+.plot button{position:absolute;z-index:2;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.plot button::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.plot button:focus-visible{outline:0}
+.plot button:focus-visible::before{outline:3px solid var(--clay);outline-offset:4px}
+.plot button[aria-pressed=true]:focus-visible::before{outline-offset:13px}
+.plot button.hot::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.plot button[aria-pressed=true]{z-index:3}
+.plot button[aria-pressed=true]::before{background:var(--red)}
+.plot button span{position:absolute;top:50%;left:33px;transform:translateY(-50%);font:500 var(--t4)/1.3 var(--sans);color:var(--ink2);background:var(--bg);padding:0 3px;white-space:nowrap;display:none;pointer-events:none}
+.plot button.l span{left:auto;right:33px}
+.plot button.u span{left:auto;right:12px;top:auto;bottom:32px;transform:none}
+.plot button.d span{left:auto;right:12px;top:33px;transform:none}
+.plot button.c span{left:calc(22px + var(--dx));right:auto;top:33px;transform:none}
+.plot button.named span,.plot button[aria-pressed=true] span,.plot button.hot span{display:block}
+.plot button[aria-pressed=true] span,.plot button.hot span{color:var(--ink);font-weight:700;z-index:4}
+.plot button[aria-pressed=true]:not(.u,.d,.c) span{left:42px}
+.plot button.l[aria-pressed=true]:not(.u,.d,.c) span{left:auto;right:42px}
+.plot button.u[aria-pressed=true] span{bottom:43px}
+.plot button.d[aria-pressed=true] span{top:43px}
+.xname{text-align:right}
+.pick{padding:13px 18px 8px 46px;isolation:isolate;background:none!important;filter:drop-shadow(0 1px 1px var(--line2)) drop-shadow(0 8px 8px var(--line))}
+.pick h3{font:600 var(--t2)/1.45 var(--serif);word-break:auto-phrase}
+.pick code{font:500 var(--t4)/1.6 var(--mono);color:var(--ink3)}
+.pick dl{margin:8px 0 0}
+.pick dl div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid var(--line);font-size:var(--t4)}
+.pick dt{color:var(--ink2)}
+.pick dd{font-weight:600;font-variant-numeric:tabular-nums}
+.pick a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-size:var(--t4);font-weight:600;text-underline-offset:4px}
+.tbl{margin-top:26px;border-block:1px solid var(--line2)}
+.tbl summary,.foot summary{display:flex;align-items:center;gap:.6em;min-height:48px;font-weight:600;cursor:pointer;list-style:none}
+.tbl summary::-webkit-details-marker,.foot summary::-webkit-details-marker{display:none}
+.tbl summary::before,.foot summary::before{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform var(--t) var(--ease)}
+.tbl[open] summary::before,.foot details[open] summary::before{transform:rotate(45deg)}
+.scroll{overflow-x:auto;scrollbar-color:var(--ink4) var(--bg)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:var(--t4);margin-bottom:12px}
+th,td{padding:6px 0 6px 12px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:400;line-height:1.5}
+thead th{color:var(--ink3);border-top:0;vertical-align:bottom;word-break:auto-phrase}
+th:first-child,td:first-child{padding-left:4px;width:2.8em;text-align:center}
+thead th:nth-child(2),th[scope=row]{text-align:left}
+thead th:nth-child(2){width:44%}
+th[scope=row]>*{vertical-align:middle}
+th[scope=row] span{display:inline-block;max-width:calc(100% - 5.3em);line-height:1.45;word-break:auto-phrase}
+tbody tr:nth-child(odd){background:var(--bg2)}
+th[scope=row]{padding-block:0}
+th a{display:inline-block;min-width:4.8em;color:var(--ink);font:500 var(--t4) var(--mono);line-height:44px;text-underline-offset:4px}
+
+/* —— 一覧、使い方、末尾 —— */
+.list,.use,.foot{padding-inline:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)))}
+.list,.use{margin-top:96px}
+.list h2+p{max-width:60em}
+.list>p a,.use a,.foot a{color:var(--clay);text-underline-offset:4px}
+/* 番号で直接開いたとき、上に固定したタブに説明が隠れないようにする */
+.ex-body{scroll-margin-top:76px}
+.use dl{margin-top:14px;max-width:1080px}
+.use dl>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 40px;padding:16px 0;border-top:1px solid var(--line2)}
+.use dt{font-weight:600;word-break:auto-phrase}
+.use dd{color:var(--ink2)}
+.foot{margin-top:96px;border-top:1px solid var(--line2);padding-block:24px 52px;font-size:var(--t4);line-height:1.75;color:var(--ink3)}
+.foot p{max-width:78em}
+.foot p+p{margin-top:10px}
+@media (max-width:640px){
+  .table{padding:0 10px}
+  .sheet{--strip:15px;--in:24px;background-size:calc(100% - 2*var(--strip)) 100%,calc(100% - 2*var(--strip)) 100%,var(--strip) 20px,var(--strip) 20px,auto}
+  :root{--t1:30px}
+  h2+p{font-size:var(--t4)}
+  #d span{display:none}
+  .pick{margin-top:14px}
+  .pick h3{font:700 var(--t3)/1.5 var(--sans)}
+  .plot button.u span{right:2px;line-height:1.2;text-align:right;white-space:normal;word-break:keep-all;width:8.6em}
+  .fam{margin-bottom:12px}
+  .side{display:block;margin-bottom:14px;font-size:var(--t4);line-height:1.65}
+  .side h1 br{display:none}
+  .side h1{margin-bottom:6px}
+  .side p{display:inline}
+  .side .ver{margin-left:.5em;white-space:nowrap}
+  .case summary::after{grid-column:2!important}
+  .on .tabs{grid-template-columns:1fr 1fr;margin-top:10px}
+  .plot{height:430px;margin-left:24px}
+  .plot button.named:not(.keep):not([aria-pressed=true]):not(.hot) span{display:none}
+  .use dl>div{grid-template-columns:minmax(0,1fr)}
+  .list,.use{margin-top:72px}
+}

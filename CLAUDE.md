@@ -18,6 +18,7 @@
 - CISSP は載せない。
 - AAISM は現行の試験要綱（2027-05-17 まで有効）に対応している。ISACA が新しい要綱を公開したら `aaism/` を見直す。教科書の節の id（`d1-1a`〜`d3-3e`）はクイズの解説から参照しているので、変えるときは `aaism/js/quiz.js` も直す。
 - MITRE は ATT&CK Enterprise v20.2。版を上げる手順は `mitre/ARCHITECTURE.md` と `mitre/scripts/`。
+- MITRE の5教材（ATLAS、D3FEND、CWE・CAPEC、ICS・Mobile、EMB3D）の訳文は `mitre/scripts/ja/` を直し、`mitre/scripts/build-*.py` で作り直す。`mitre/data/` を直接書き換えない。訳語は `mitre/ARCHITECTURE.md` の表に合わせ、版と利用条件は `mitre/SOURCES.md` に書く。
 - SP 800-53 の `controls.json` は `sp800-53/scripts/build-controls.py` で NIST の公式データから作る。手で編集しない。
 - Agentic SecOps は「組織・アーキテクチャ・プロセス」の3部構成。公的な文書の内容と、教材独自の案を印で区別する。
 - `cloud-security/index.html` は PC 幅（901px 以上）で全体を `zoom:.8` にしている。
