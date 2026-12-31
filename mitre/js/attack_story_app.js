@@ -190,7 +190,7 @@ function drawPathsAndPins(){
 }
 function buildSpine(){
   // canonical shortest route to crown jewels (one representative per traversed layer)
-  const route=[3,4,9,11,15]; // 初期アクセス→実行→認証情報→横展開→影響
+  const route=[3,4,9,11,15]; // 初期アクセス→実行→資格情報→横展開→影響
   window.__SPINE_ROUTE__=route;
   let d=`M${px(route[0])},${py(route[0])}`;
   for(let i=1;i<route.length;i++){ const o=route[i],p=route[i-1];

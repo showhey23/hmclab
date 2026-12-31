@@ -142,7 +142,7 @@ function autoScene(t,tc){
     a={bnd:'侵害済み環境',note,
        S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'edr',label:'防御機構 / 監視 / ログ',sub:'impaired',t:1}],
        E:[{a:'atk',b:'S0',k:'attack',l:'操作'},{a:'S0',b:'S1',k:'attack',l:'妨害'}]};
-  } else if(id==='TA0006'){ // 認証情報アクセス
+  } else if(id==='TA0006'){ // 資格情報アクセス
     a={bnd:'認証基盤',note,
        S:[{k:'endpoint',label:'侵害ホスト',sub:'host'},{k:'cred',label:'資格情報ストア',sub:tgt,t:1},{k:'ad',label:'AD / ドメイン',sub:'domain'}],
        E:[{a:'atk',b:'S0',k:'attack',l:'操作'},{a:'S0',b:'S1',k:'attack',l:'窃取'},{a:'S1',b:'S2',k:'data',l:'横展開準備'}]};
@@ -520,7 +520,7 @@ const LATERAL_DATA={
      desc:'攻撃者はC2経由で既に侵害したホスト上で操作権を持つ。NT Hashがあればパスワードを知らなくてもよい——これがPtHの前提。',
      active:['atk','srchost'],flowing:['atk→srchost'],detect:[],mit:[]},
     {n:2,title:'LSASS/SAMからNT Hashを窃取',
-     desc:'Mimikatz等でLSASSメモリやSAMレジストリハイブからNTハッシュを抽出する。これが「パスザハッシュ」の核心。',
+     desc:'Mimikatz等でLSASS メモリやSAMレジストリハイブからNTハッシュを抽出する。これが「パスザハッシュ」の核心。',
      active:['srchost','srcproc','lsass','hash'],flowing:['srchost→srcproc','srcproc→lsass','lsass→hash'],
      detect:['det-lsass'],mit:['M1043 Credential Guard','M1028 OS設定強化（LSASS保護）']},
     {n:3,title:'NT HashをNTLM認証に直接注入',
