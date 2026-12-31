@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+private/
+output/generated/
+output/logs/
+.DS_Store
+Thumbs.db

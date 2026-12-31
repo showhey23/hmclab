@@ -1,0 +1,11 @@
+/* theme.css — hmclab の見た目の仕上げ。各ページの CSS と responsive.css の後に読み込む。
+   色は base.css のトークンだけを使う。 */
+body{background:var(--bg)}
+h1,h2,.h1,.group-title{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;word-break:auto-phrase}
+h1 .en,h2 .en,.h1 .en,h2 .jp{letter-spacing:.02em}
+.eyebrow,.hero .eyebrow{letter-spacing:.06em}
+/* 入口ページのカードは、絵文字より見出しを先に読ませる */
+.cards>.c>.ic{display:none}
+.cards>.c{box-shadow:none}
+.hero h1{margin-bottom:22px}
+a:where(:not([class])){color:var(--clay)}

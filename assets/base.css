@@ -1,0 +1,65 @@
+/* ============================================================
+   base.css — hmclab の共有デザイントークン
+   HMC の配色（ink #1f1e1d・cream #faf9f5・clay #c96442）を暗い地に展開したもの。
+   --clay は、暗い地で文字が読めるように #c96442 を明るくした値。
+   mitre/ と cloud-security/ は独自の :root を持つ。色を変えるときは一緒に直す。
+   ============================================================ */
+
+:root{
+  /* —— surfaces —— */
+  --bg:#1f1e1d;
+  --bg2:#242321;
+  --card:#2a2826;
+  --card2:#32302d;
+  --raise:#3a3733;
+
+  /* —— lines —— */
+  --line:rgba(250,249,245,.13);
+  --line2:rgba(250,249,245,.26);
+
+  /* —— ink (text) —— */
+  --ink:#faf9f5;
+  --ink2:#d6d3ce;
+  --ink3:#aaa398;
+  --ink4:#9d968b;
+
+  /* —— accents —— */
+  --clay:#e08a68;
+  --ok:#8dbe9c;
+  --sand:#d9bd84;
+  --ng:#f0868f;
+  --stone:#bdb7ad;
+
+  /* —— accent tints —— */
+  --clay-d:rgba(224,138,104,.13);
+  --ok-d:rgba(141,190,156,.14);
+  --sand-d:rgba(217,189,132,.13);
+  --ng-d:rgba(240,134,143,.13);
+  --stone-d:rgba(189,183,173,.12);
+
+  /* —— elevation / shadows —— */
+  --sh-1:0 1px 2px rgba(0,0,0,.30);
+  --sh-2:0 6px 20px -8px rgba(0,0,0,.45);
+  --sh-3:0 18px 48px -16px rgba(0,0,0,.55);
+  --glow-clay:0 0 0 1px rgba(224,138,104,.30), 0 8px 28px -10px rgba(224,138,104,.35);
+  --hl-top:inset 0 1px 0 rgba(255,255,255,.04);
+
+  /* —— motion —— */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --t-fast:140ms;
+  --t:200ms;
+  --t-slow:300ms;
+
+  /* —— typography —— */
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:Georgia,"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+  --sans:"Noto Sans JP",-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  /* —— layout defaults (rail / appbar) —— */
+  --rail:256px;
+  --appbar:64px;
+
+}
+
+/* shared reset (全ページ共通) */
+*{box-sizing:border-box}
