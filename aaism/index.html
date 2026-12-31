@@ -11,36 +11,57 @@
 <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
 <link rel="manifest" href="../favicon/site.webmanifest">
-<meta name="theme-color" content="#1f1e1d">
+<meta name="theme-color" content="#bdb7ad">
 <link rel="stylesheet" href="../assets/responsive.css">
 <link rel="stylesheet" href="../assets/theme.css">
-</head><body>
-<div class="wrap">
-  <a class="back" href="../index.html">← トップ</a>
+</head><body class="folder">
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="AAISM の教材"><a href="textbook.html">教科書</a><a href="quiz.html">演習クイズ</a></nav></header>
+<main>
+<div class="ttl"><h1>AAISM <span lang="en">Advanced in AI Security Management</span></h1>
+<p>AIのセキュリティを管理する人に向けた、ISACA の認定試験の学習教材です。現行の試験要綱の3ドメイン・13小項目に沿って、統治、リスク、技術と統制を学べます。</p></div>
 
-  <div class="eyebrow">ISACA の認定試験</div>
-  <h1>AAISM 学習サイト<span class="en" lang="en">Advanced in AI Security Management</span></h1>
-  <p class="lead">AIのセキュリティを管理する人に向けた、ISACA の認定試験の学習教材です。現行の試験要綱の3ドメイン・13小項目に沿って、統治、リスク、技術と統制を学べます。</p>
-  <div class="cards">
-    <a class="c tb" href="textbook.html">
-      <div class="sub">読んで理解する</div>
-      <h2>教科書</h2>
-      <p>試験の全体像と要綱との対応表から、13の小項目の解説、場面問題、確認問題まで。参考として NIST AI RMF の章があります。</p>
-      <div class="go">教科書を開く →</div>
-    </a>
-    <a class="c qz" href="quiz.html">
-      <div class="sub">解いて確かめる</div>
-      <h2>演習クイズ</h2>
-      <p>独自の問題309問。小項目別に選んで、解説を読みながら解けます。本試験と同じ配分の90問で、時間を計って試すこともできます。</p>
-      <div class="go">クイズを始める →</div>
-    </a>
+<section class="form" aria-labelledby="t">
+  <div class="fh"><h2 id="t">AI 利用の申請書</h2><p>架空の例です。あなたが受け付けた人なら、どう答えますか。</p></div>
+  <dl class="cells"><div><dt>申請した部署</dt><dd>営業部</dd></div><div><dt>使い道</dt><dd>問い合わせへの返信文の下書き</dd></div><div><dt>使う道具</dt><dd>社外の生成 AI サービス</dd></div><div><dt>入れるデータ</dt><dd>客の名前と、問い合わせの内容</dd></div><div><dt>学習への利用</dt><dd>確かめていない</dd></div><div><dt>出力の扱い</dt><dd>担当者が読み、直してから送る</dd></div></dl>
+  <fieldset><legend>判定</legend>
+    <label><input type="radio" name="j" id="ja"><span>承認</span></label>
+    <label><input type="radio" name="j" id="jb"><span>条件つき<wbr>承認</span></label>
+    <label><input type="radio" name="j" id="jc"><span>差し戻し</span></label>
+  </fieldset>
+  <div class="reply" aria-live="polite">
+    <p class="v0 say">判を押すと、3つのドメインの考え方で理由が返ります。</p>
+    <div class="va"><p class="say">早すぎます。確かめていないことが残っています。</p><dl><div><dt><a href="textbook.html#d1-1b">ガバナンス</a></dt><dd>顧客への回答は、影響が中くらいの用途です。部門の責任者の承認と、出力の抜き取り確認が、まだ決まっていません。</dd></div><div><dt><a href="textbook.html#d2-2c">リスク管理</a></dt><dd>入力がモデルの学習に使われるかを確かめていません。残るリスクを受け入れる人も決まっていません。</dd></div><div><dt><a href="textbook.html#d3-3c">技術と統制</a></dt><dd>客の名前が、そのまま社外に出ます。学習に使われた情報は、モデルから取り除くことが難しくなります。</dd></div></dl></div>
+    <div class="vb"><p class="say">この申請に合う判断です。条件を満たすまで、客の情報は入れません。</p><dl><div><dt><a href="textbook.html#d1-1b">ガバナンス</a></dt><dd>部門の責任者が承認し、台帳に載せます。出力は、抜き取りで確かめます。</dd></div><div><dt><a href="textbook.html#d2-2c">リスク管理</a></dt><dd>学習に使わない設定と、契約の条項を確かめます。残るリスクは、事業の責任者が、理由と期限を記録して受け入れます。</dd></div><div><dt><a href="textbook.html#d3-3c">技術と統制</a></dt><dd>客の名前は、別の符号に置き換えてから入れます。担当者は、返信文を読んでから送ります。</dd></div></dl></div>
+    <div class="vc"><p class="say">重すぎます。この用途なら、条件を付けて進められます。</p><dl><div><dt><a href="textbook.html#d1-1b">ガバナンス</a></dt><dd>全部を同じ重さで審査すると、現場は届け出を避けるようになります。承認済みの道具がないと、無断の利用も減りません。</dd></div><div><dt><a href="textbook.html#d2-2c">リスク管理</a></dt><dd>分からないのは、学習への利用と契約です。ベンダーに聞けば確かめられるので、条件にできます。</dd></div><div><dt><a href="textbook.html#d3-3c">技術と統制</a></dt><dd>入れる前に名前を置き換え、送る前に人が読めば、リスクを下げられます。</dd></div></dl></div>
   </div>
-  <div class="meta">
-    <span class="chip"><b>ドメイン1</b> ガバナンス 31%</span>
-    <span class="chip"><b>ドメイン2</b> リスク管理 31%</span>
-    <span class="chip"><b>ドメイン3</b> 技術と統制 38%</span>
-  </div>
+  <p class="own">用途の区分と承認のしかたは、教科書に載せたこの教材の例に合わせています。公式の解答ではありません。</p>
+</section>
 
+<section class="ways" aria-label="学び方">
+  <a href="textbook.html"><b>教科書を読む</b><span>試験の全体像と要綱との対応表から、13の小項目の解説、場面問題、確認問題まで。参考として NIST AI RMF の章があります。</span></a>
+  <a href="quiz.html"><b>演習クイズを解く</b><span>独自の問題309問。小項目別に選んで、解説を読みながら解けます。本試験と同じ配分の90問で、時間を計って試すこともできます。</span></a>
+</section>
+
+<section class="files" aria-labelledby="w">
+  <h2 id="w">3ドメイン13小項目のとじ込み</h2>
+  <p>厚みが試験の配点です。見出しを押すと、教科書のその節が開きます。</p>
+  <div class="stack">
+    <section class="fd f1" style="--w:31" aria-labelledby="f1">
+      <h3 id="f1"><small>ドメイン1</small> ガバナンス <em>31%</em></h3>
+      <ul><li><a href="textbook.html#d1-1a"><b>1A</b>利害関係者、業界の枠組み、規制要件</a></li><li><a href="textbook.html#d1-1b"><b>1B</b>AIに関する戦略・方針・手順</a></li><li><a href="textbook.html#d1-1c"><b>1C</b>AI資産とデータのライフサイクル管理</a></li><li><a href="textbook.html#d1-1d"><b>1D</b>AIセキュリティプログラムの構築と管理</a></li><li><a href="textbook.html#d1-1e"><b>1E</b>事業継続とインシデント対応</a></li></ul>
+    </section>
+    <section class="fd f2" style="--w:31" aria-labelledby="f2">
+      <h3 id="f2"><small>ドメイン2</small> リスク管理 <em>31%</em></h3>
+      <ul><li><a href="textbook.html#d2-2a"><b>2A</b>AIリスクの評価・しきい値・対応</a></li><li><a href="textbook.html#d2-2b"><b>2B</b>AIの脅威と脆弱性の管理</a></li><li><a href="textbook.html#d2-2c"><b>2C</b>AIベンダーとサプライチェーンの管理</a></li></ul>
+    </section>
+    <section class="fd f3" style="--w:38" aria-labelledby="f3">
+      <h3 id="f3"><small>ドメイン3</small> 技術と統制 <em>38%</em></h3>
+      <ul><li><a href="textbook.html#d3-3a"><b>3A</b>AIセキュリティのアーキテクチャと設計</a></li><li><a href="textbook.html#d3-3b"><b>3B</b>AIのライフサイクル（モデルの選定・学習・検証など）</a></li><li><a href="textbook.html#d3-3c"><b>3C</b>データ管理の統制</a></li><li><a href="textbook.html#d3-3d"><b>3D</b>プライバシー・倫理・信頼・安全の統制</a></li><li><a href="textbook.html#d3-3e"><b>3E</b>セキュリティ統制と監視</a></li></ul>
+    </section>
+  </div>
+</section>
+
+<div class="two">
   <section class="info">
     <h2>試験の概要</h2>
     <dl>
@@ -56,8 +77,8 @@
     <h2>2027年5月18日に試験要綱が変わります</h2>
     <p>この教材は、2027年5月17日までに受験する人に向けた内容です。ISACA は、5月18日から新しい要綱で出題し、対応する公式教材を4月20日に発売すると予告しています。新しい要綱の中身は、まだ公開されていません。</p>
   </section>
-
-  <p class="srcline">出典：ISACA <a href="https://www.isaca.org/credentialing/aaism">AAISM 認定ページ</a>、<a href="https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline">試験要綱</a>、<a href="https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/aaism/aaism-exam-candidate-guide.pdf">受験者ガイド Version 1.26</a>（確認日 2026-12-31）</p>
-  <div class="foot">本サイトは、公開資料を基に独自に作成した教材で、ISACA の公認教材ではありません。実際の試験問題は載せていません。AAISM、CISM は ISACA の、CISSP は ISC2 の商標です。最新の受験要項は、ISACA の公式情報で確認してください。</div>
 </div>
+<p class="srcline">出典：ISACA <a href="https://www.isaca.org/credentialing/aaism">AAISM 認定ページ</a>、<a href="https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline">試験要綱</a>、<a href="https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/aaism/aaism-exam-candidate-guide.pdf">受験者ガイド Version 1.26</a>（確認日 2026-12-31）</p>
+</main>
+<footer class="foot"><p>本サイトは、公開資料を基に独自に作成した教材で、ISACA の公認教材ではありません。実際の試験問題は載せていません。AAISM、CISM は ISACA の、CISSP は ISC2 の商標です。最新の受験要項は、ISACA の公式情報で確認してください。</p></footer>
 </body></html>

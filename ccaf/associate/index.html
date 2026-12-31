@@ -13,59 +13,70 @@
 <link rel="stylesheet" href="../../assets/responsive.css">
 <link rel="stylesheet" href="../../assets/theme.css">
 </head><body>
-<div class="wrap">
-  <div class="crumbs">
-    <a class="back" href="../index.html">← Claude 認定資格トップ</a>
-    <a class="back" href="../architect/index.html">Architect トラックへ →</a>
+<header class="bar"><a href="../index.html">← Claude 認定資格</a><nav aria-label="Associate の教材"><a href="textbook.html">教科書</a><a href="quiz.html">演習クイズ</a><a href="../architect/index.html">Architect へ</a></nav></header>
+<main>
+<section class="desk" aria-labelledby="t">
+  <div class="ttl">
+    <p class="whose">Claude Associate（CCAO-F）の学習</p>
+    <h1 id="t">この報告文を、そのまま出せますか</h1>
+    <p>Claude が書いた想定の、架空の報告文です。確かめるべき箇所を押してください。<span class="js">文章の中に4つ、元の資料との見比べで1つあります。</span></p>
   </div>
-
-  <div class="eyebrow">CCAO-F · STUDY SITE</div>
-  <h1>Claude Certified Associate<br>Foundations 学習サイト<span class="en">PROMPTING · QUALITY CONTROL · SELECTION · WORKFLOW · CONFIGURATION · RESPONSIBLE USE</span></h1>
-  <p class="lead">Claude を業務の生産性ツールとして使う人のための認定資格です。API や開発の経験は不要で、問われるのは「Claude の出力をどう検証するか」「どの機能とモデルを選ぶか」「どこから先は人間が判断すべきか」という実務判断です。公式試験ガイドと Anthropic 公式ドキュメントを基に再構成した教材を、Textbook と演習クイズの2本立てで用意しました。</p>
-
-  <div class="cards">
-    <a class="c tb" href="textbook.html">
-      <div class="ic">📖</div><div class="sub">Read &amp; understand</div>
-      <h2>Textbook</h2>
-      <p><b>2026年12月改訂の試験ガイド v1.1</b> に合わせた6ドメイン。各記述に出典バッジを付け、<b>旧版からの変更点</b>も明示します。</p>
-      <div class="go">Textbook を開く →</div>
-    </a>
-    <a class="c qz" href="quiz.html">
-      <div class="ic">📝</div><div class="sub">Test yourself</div>
-      <h2>Practice Quiz</h2>
-      <p>ドメイン別のオリジナル想定問題 全80問。本番と同じく<b>いくつ選ぶか</b>が書かれ、複数選ぶ問題も含みます。</p>
-      <div class="go">クイズを始める →</div>
-    </a>
+  <div class="sheet">
+      <div class="para"><p class="to">人事部長あて（下書き）</p><h2>在宅勤務アンケートの報告</h2></div>
+      <div class="margin"></div>
+      <div class="para"><p><span class="seg" data-k="m1">上半期に行ったアンケートの結果をまとめます。</span><span class="seg" data-k="k3">回答者は312人でした。</span><span class="seg" data-k="k1">在宅勤務を週に1日以上使う人は、48.6%です。</span></p></div>
+      <div class="margin"><div class="note" data-for="k1"><b>細かい数字</b><p>小数まで書いてあると、正しく見えます。もっともらしい細部ほど疑い、集計の元データと照らし合わせます。<a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Associate – Foundations Exam Guide（PDF, Version 1.1 / 2026-12-07 発効）">P-EXAM-01 D2</a></p></div><p class="miss" data-for="m1" hidden>書き出しの案内です。まず、数字、引用、固有名詞、日付、因果の主張を探します。</p></div>
+      <div class="para"><p><span class="seg" data-k="k2">在宅勤務は、就業規則の第23条第4項で、週3日まで認めています。</span><span class="seg" data-k="m2">次に、使わない人の理由を見ます。</span></p></div>
+      <div class="margin"><div class="note" data-for="k2"><b>条番号の引用</b><p>条番号は、実在しなくても、それらしく書けてしまいます。就業規則の原本を開いて確かめます。Claude に「合っている？」と聞き返しても、確かめたことにはなりません。<a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Associate – Foundations Exam Guide（PDF, Version 1.1 / 2026-12-07 発効）">P-EXAM-01 §7</a> <abbr class="src pe" title="Associate 試験ガイドの旧版（Version 1.0 / 2026年7月）">P-EXAM-07 §8</abbr></p></div><p class="miss" data-for="m2" hidden>話をつなぐ文です。確かめる事実は入っていません。</p></div>
+      <div class="para"><p><span class="seg" data-k="k3">回答した298人のうち、最も多かった理由は「自宅に作業の場所がない」でした。</span></p></div>
+      <div class="margin"><div class="note" data-for="k3"><b>数字の食い違い</b><p>初めの段落では312人、ここでは298人です。同じ文書の中で数字が合わないときは、元データでどちらが正しいかを確かめます。<a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Associate – Foundations Exam Guide（PDF, Version 1.1 / 2026-12-07 発効）">P-EXAM-01 D2</a></p></div></div>
+      <div class="para"><p><span class="seg" data-k="k4">在宅勤務の上限を週2日から3日に増やしたため、残業が減りました。</span><span class="seg" data-k="m3">来月、部門ごとに話を聞くことを提案します。</span></p></div>
+      <div class="margin"><div class="note" data-for="k4"><b>因果の主張</b><p>時期が重なっただけかもしれません。「増やしたから減った」と言える根拠が、元の資料にあるかを確かめます。<a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Associate – Foundations Exam Guide（PDF, Version 1.1 / 2026-12-07 発効）">P-EXAM-01 D2</a></p></div><p class="miss" data-for="m3" hidden>これは提案です。事実の照合ではなく、行うかどうかを人が決めます。</p></div>
+      <div class="para slip"><p class="to">元の資料の見出し</p><ol><li><span class="seg" data-k="t1">回答の状況</span></li><li><span class="seg" data-k="t2">使う頻度</span></li><li><span class="seg" data-k="t3">使わない理由</span></li><li><span class="seg" data-k="t4">残業時間</span></li><li><span class="seg" data-k="k5">在宅勤務ができない職種の声</span></li></ol></div>
+      <div class="margin"><div class="note" data-for="k5"><b>書かれていないこと</b><p>この見出しの内容が、報告にはありません。抜けは、出力を読むだけでは見つかりません。元の資料の見出しと突き合わせて探します。<a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161305/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Associate – Foundations Exam Guide（PDF, Version 1.1 / 2026-12-07 発効）">P-EXAM-01 D2</a></p></div><p class="miss" data-for="t" hidden>この見出しの内容は、報告に書かれています。</p></div>
   </div>
+  <div class="tally js"><p role="status"><b id="cnt">0</b> / 5 見つけた<span id="done"></span></p><button type="button" id="all">残りを見る</button><button type="button" id="again">はじめから</button><a href="textbook.html#d2-b2">教科書で確かめ方を読む</a></div>
+</section>
 
-  <div class="gate">
-    <div class="ic">!</div>
-    <p><b>受験にはパートナー資格が必要です。</b>認定試験を受けられるのは Claude Partner Network の加盟組織に所属する人で、登録には<b>会社のメールアドレス</b>が要ります（個人のメールでは登録できません）。学習を進める前に、自組織がパートナーであるかを確認してください。</p>
+<section class="about" aria-labelledby="a">
+  <div>
+    <h2 id="a">Claude Certified Associate<br>Foundations <small>CCAO-F</small></h2>
+    <p>Claude を業務の生産性ツールとして使う人のための認定資格です。API や開発の経験は不要で、問われるのは「Claude の出力をどう検証するか」「どの機能とモデルを選ぶか」「どこから先は人間が判断すべきか」という実務判断です。公式試験ガイドと Anthropic 公式ドキュメントを基に再構成した教材を、教科書と演習クイズの2本立てで用意しました。</p>
+    <dl class="ways">
+      <div><dt><a href="textbook.html">教科書を読む</a></dt><dd><b>2026年12月改訂の試験ガイド v1.1</b> に合わせた6ドメイン。各記述に出典バッジを付け、<b>旧版からの変更点</b>も明示します。</dd></div>
+      <div><dt><a href="quiz.html">演習クイズを解く</a></dt><dd>ドメイン別のオリジナル想定問題 全80問。本番と同じく<b>いくつ選ぶか</b>が書かれ、複数選ぶ問題も含みます。</dd></div>
+    </dl>
   </div>
-
-  <div class="dwt">
-    <div class="hd">ドメイン別配点</div>
-    <div class="dwrow"><span class="dn">D2</span><span class="dnm"><b>出力評価と品質管理</b> Output Evaluation and Quality Control</span><span class="dpc">20%</span><span class="dwbar"><i style="width:100%"></i></span></div>
-    <div class="dwrow"><span class="dn">D4</span><span class="dnm"><b>ワークフローの設計と統合</b> Workflow Design and Integration</span><span class="dpc">18%</span><span class="dwbar"><i style="width:90%"></i></span></div>
-    <div class="dwrow"><span class="dn">D6</span><span class="dnm"><b>責任ある利用・データ保護・ガバナンス</b> Responsible Use, Data Protection, and Governance</span><span class="dpc">17%</span><span class="dwbar"><i style="width:85%"></i></span></div>
-    <div class="dwrow"><span class="dn">D1</span><span class="dnm"><b>タスク定義とプロンプト</b> Task Definition and Prompting</span><span class="dpc">15%</span><span class="dwbar"><i style="width:75%"></i></span></div>
-    <div class="dwrow"><span class="dn">D3</span><span class="dnm"><b>機能・モデル・コンテキストの選択</b> Capability, Model, and Context Selection</span><span class="dpc">15%</span><span class="dwbar"><i style="width:75%"></i></span></div>
-    <div class="dwrow"><span class="dn">D5</span><span class="dnm"><b>設定とナレッジ管理</b> Configuration and Knowledge Management</span><span class="dpc">15%</span><span class="dwbar"><i style="width:75%"></i></span></div>
+  <div>
+    <dl class="exam">
+      <div><dt>本番</dt><dd>70問 / 120分 / 監督付き（うち10問は採点されない）</dd></div>
+      <div><dt>形式</dt><dd>選択式（いくつ選ぶかは各問に明記）</dd></div>
+      <div><dt>合格</dt><dd>720 / 1000（スケールド）</dd></div>
+      <div><dt>受験料</dt><dd>$99 USD</dd></div>
+      <div><dt>有効期限</dt><dd>12か月</dd></div>
+      <div><dt>言語</dt><dd>日本語・英語で受験できる</dd></div>
+    </dl>
+    <p class="gate"><b>受験にはパートナー資格が必要です。</b>認定試験を受けられるのは Claude Partner Network の加盟組織に所属する人で、登録には<b>会社のメールアドレス</b>が要ります（個人のメールでは登録できません）。学習を進める前に、自組織がパートナーであるかを確認してください。</p>
   </div>
+</section>
 
-  <div class="meta">
-    <span class="chip"><b>本番</b>：70問 / 120分 / 監督付き（うち10問は採点されない）</span>
-    <span class="chip"><b>形式</b>：選択式（いくつ選ぶかは各問に明記）</span>
-    <span class="chip"><b>合格</b>：720 / 1000（スケールド）</span>
-    <span class="chip"><b>受験料</b>：$99 USD</span>
-    <span class="chip"><b>有効期限</b>：12か月</span>
-    <span class="chip"><b>日本語・英語</b>で受験できる</span>
-  </div>
-
-  <div class="foot">
+<section class="weights" aria-labelledby="w">
+  <h2 id="w">100点を、6つのドメインに分けると</h2>
+  <p>1目盛りが1%です。いちばん多いのは、いま試した出力の確かめ方です。</p>
+  <ol>
+      <li style="--n:20"><span class="nm"><b>出力評価と品質管理</b> <span lang="en">Output Evaluation and Quality Control</span></span><i aria-hidden="true"></i><em>20%</em></li>
+      <li style="--n:18"><span class="nm"><b>ワークフローの設計と統合</b> <span lang="en">Workflow Design and Integration</span></span><i aria-hidden="true"></i><em>18%</em></li>
+      <li style="--n:17"><span class="nm"><b>責任ある利用・データ保護・ガバナンス</b> <span lang="en">Responsible Use, Data Protection, and Governance</span></span><i aria-hidden="true"></i><em>17%</em></li>
+      <li style="--n:15"><span class="nm"><b>タスク定義とプロンプト</b> <span lang="en">Task Definition and Prompting</span></span><i aria-hidden="true"></i><em>15%</em></li>
+      <li style="--n:15"><span class="nm"><b>機能・モデル・コンテキストの選択</b> <span lang="en">Capability, Model, and Context Selection</span></span><i aria-hidden="true"></i><em>15%</em></li>
+      <li style="--n:15"><span class="nm"><b>設定とナレッジ管理</b> <span lang="en">Configuration and Knowledge Management</span></span><i aria-hidden="true"></i><em>15%</em></li>
+  </ol>
+</section>
+</main>
+<footer class="foot">
     本サイトは Anthropic 公式試験ガイド（Claude Certified Associate – Foundations Exam Guide, Version 1.1 / 2026年12月7日発効）および Anthropic 公開ドキュメントを基に独自に再構成した教材で、Anthropic による承認・提携を受けたものではありません。<br>
     出典の一覧、および試験ガイドと現行ドキュメントの差分は <code>ccaf/SOURCES.md</code> に記載しています。Textbook 本文の出典バッジと、Textbook の<b>「受験ガイド」タブ内「出典一覧」</b>から、各出典のページへ直接移動できます。<br>主な出典：<a href="https://anthropic-partners.skilljar.com/page/partner-certifications" target="_blank" rel="noopener noreferrer" title="Earn your Claude certification — Anthropic Partner Academy">Anthropic Partner Academy</a>／<a href="https://www.pearsonvue.com/us/en/anthropic.html" target="_blank" rel="noopener noreferrer" title="Claude Certification Program by Anthropic — Pearson VUE">Pearson VUE</a>／<a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener noreferrer" title="What are Projects? — Anthropic Help Center">Projects</a>／<a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them" target="_blank" rel="noopener noreferrer" title="What are artifacts and how do I use them? — Anthropic Help Center">Artifacts</a>／<a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener noreferrer" title="Use Claude's chat search and memory — Anthropic Help Center">メモリ</a>／<a href="https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research" target="_blank" rel="noopener noreferrer" title="When should I use web search, extended thinking, and research? — Anthropic Help Center">機能の使い分け</a>／<a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer" title="Usage Policy — Anthropic">利用ポリシー</a>。最新の製品仕様・受験要項は必ず公式ドキュメントで最終確認してください。<br>
     出典最終確認日：2026-12-30（試験の情報・モデル・構造化出力など。そのほかの製品情報は 2026-12-11）
-  </div>
-</div>
+</footer>
+<script src="js/index.js"></script>
 </body></html>

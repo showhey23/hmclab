@@ -13,52 +13,89 @@
 <link rel="stylesheet" href="../../assets/responsive.css">
 <link rel="stylesheet" href="../../assets/theme.css">
 </head><body>
-<div class="wrap">
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px">
-    <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#aaa398;text-decoration:none;border:1px solid rgba(250,249,245,.26);border-radius:999px;padding:6px 13px">← Claude 認定資格トップ</a>
-    <a href="../associate/index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#aaa398;text-decoration:none;border:1px solid rgba(250,249,245,.26);border-radius:999px;padding:6px 13px">Associate トラックへ →</a>
+<header class="bar"><a href="../index.html">← Claude 認定資格</a><nav aria-label="Architect の教材"><a href="textbook.html">教科書</a><a href="quiz.html">演習クイズ</a><a href="../associate/index.html">Associate へ</a></nav></header>
+<main>
+<section class="loop" aria-labelledby="t">
+  <div class="ring">
+    <p class="whose">Claude Architect（CCAR-F）の学習</p>
+    <h1 id="t">エージェントは、いつ止まるか</h1>
+    <svg viewBox="0 0 440 400" role="img" aria-labelledby="rt"><title id="rt">エージェントのループ。指示を受けて Claude が判断し、stop_reason が tool_use ならツールを実行し、結果を履歴に足して Claude に送り直す。end_turn なら止まる。</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>
+      <path class="e" data-n="in" d="M92 66H140"/><path class="e" data-n="end" d="M300 66H346"/>
+      <path class="e" data-n="tool" d="M276 101C330 130 352 180 354 254"/>
+      <path class="e" data-n="res" d="M286 288H158"/>
+      <path class="e" data-n="back" d="M86 254C88 180 108 134 164 106"/>
+      <g class="n" data-n="in"><rect x="8" y="42" width="84" height="48" rx="24"/><text x="50" y="72">指示</text></g>
+      <g class="n" data-n="think"><rect x="144" y="32" width="152" height="68" rx="8"/><text x="220" y="72" class="big">Claude の判断</text></g>
+      <g class="n" data-n="end"><rect x="350" y="42" width="84" height="48" rx="24"/><text x="392" y="72">停止</text></g>
+      <g class="n" data-n="tool"><rect x="290" y="258" width="130" height="60" rx="8"/><text x="355" y="294">ツールを実行</text></g>
+      <g class="n" data-n="res"><rect x="20" y="258" width="134" height="60" rx="8"/><text x="87" y="294">結果を足す</text></g>
+      <text class="lb" x="220" y="172">stop_reason</text><text class="sig" id="sig" x="220" y="208">tool_use / end_turn</text>
+      <text class="lb jp" x="220" y="352">結果は会話の履歴に足し、全体を送り直す</text>
+    </svg>
   </div>
+  <div class="side">
+    <div class="ctl js">
+      <p id="say" role="status"></p>
+      <div><button type="button" id="go">1手進める</button><button type="button" id="fail" hidden>ここで失敗を起こす</button><button type="button" id="re" hidden>失敗ありでもう一度</button></div>
+    </div>
+    <h2>会話の履歴 <span>架空の例</span></h2>
+    <ol id="log">
+      <li data-e="u" class=""><b>利用者</b><p>水曜の14時から、6人で使う会議室を取って。</p></li>
+      <li data-e="c1" class=""><b>Claude</b><p>空いている部屋を調べます。</p><code>stop_reason: "tool_use"<br>search_rooms（水曜14時、6人）</code></li>
+      <li data-e="f" class="bad f" hidden><b>ツールの結果</b><p>予約システムの応答が時間内に返りませんでした。</p><code>isError: true<br>errorCategory: "transient"<br>isRetryable: true</code></li>
+      <li data-e="c1b" class="f" hidden><b>Claude</b><p>一時的な失敗なので、もう一度調べます。</p><code>stop_reason: "tool_use"<br>search_rooms（水曜14時、6人）</code></li>
+      <li data-e="r1" class=""><b>ツールの結果</b><p>会議室 B（8人用）が空いています。</p></li>
+      <li data-e="c2" class=""><b>Claude</b><p>会議室 B を予約します。</p><code>stop_reason: "tool_use"<br>book_room（会議室 B、水曜14時）</code></li>
+      <li data-e="r2" class=""><b>ツールの結果</b><p>予約できました。</p></li>
+      <li data-e="c3" class=""><b>Claude</b><p>会議室 B を、水曜の14時から取りました。</p><code>stop_reason: "end_turn"</code></li>
+    </ol>
+    <p class="srcs">ループの止め方 <a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Architect – Foundations Exam Guide（PDF, Version 1.2 / 2026-12）">P-EXAM-02 TS 1.1</a>　失敗の伝え方 <a class="src pe" href="https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161298/Claude_Certified_Architect_-_Foundations_Exam_Guide_v1.2.pdf" target="_blank" rel="noopener noreferrer" title="Claude Certified Architect – Foundations Exam Guide（PDF, Version 1.2 / 2026-12）">P-EXAM-02 TS 2.2</a>　<a href="textbook.html#d1-b1">教科書で読む</a></p>
+  </div>
+</section>
 
-  <div class="eyebrow">CCAR-F · STUDY SITE</div>
-  <h1>Claude Certified Architect<br>Foundations 学習サイト<span class="en">AGENTIC · TOOLS/MCP · CLAUDE CODE · PROMPTING · RELIABILITY</span></h1>
-  <p class="lead">Anthropic 公式試験ガイドを基に独自再構成した学習教材です。体系的に読む「Textbook」と、力試しの「演習クイズ」の2つを用意しました。下から選んで始めてください。</p>
-  <div class="cards">
-    <a class="c tb" href="textbook.html">
-      <div class="ic">📖</div><div class="sub">Read &amp; understand</div>
-      <h2>Textbook</h2>
-      <p>5ドメイン＋6シナリオ＋利用手順。全体像の図解・試験エッセンス・公式サンプル問題の解説まで、タブで体系的に学べます。</p>
-      <div class="go">Textbook を開く →</div>
-    </a>
-    <a class="c qz" href="quiz.html">
-      <div class="ic">📝</div><div class="sub">Test yourself</div>
-      <h2>Practice Quiz</h2>
-      <p>想定問題35＋シナリオ問題集90。範囲・問題数・モード（学習／試験）を選んで挑戦。即時採点・解説・結果レビュー付き。</p>
-      <div class="go">クイズを始める →</div>
-    </a>
+<section class="about" aria-labelledby="a">
+  <h2 id="a">Claude Certified Architect – Foundations <small>CCAR-F</small></h2>
+  <p>Anthropic 公式試験ガイドを基に独自再構成した学習教材です。体系的に読む教科書と、力試しの演習クイズの2つを用意しました。</p>
+  <div class="ways">
+    <a href="textbook.html"><b>教科書を読む</b><span>5ドメイン＋6シナリオ＋利用手順。全体像の図解・試験エッセンス・公式サンプル問題の解説まで、タブで体系的に学べます。</span></a>
+    <a href="quiz.html"><b>演習クイズを解く</b><span>想定問題35＋シナリオ問題集90。範囲・問題数・モード（学習／試験）を選んで挑戦。即時採点・解説・結果レビュー付き。問題・選択肢は日英併記です。</span></a>
   </div>
-  <div class="meta">
-    <span class="chip"><b>試験コード</b>：CCAR-F</span>
-    <span class="chip"><b>本番</b>：60問 / 120分 / 監督付き</span>
-    <span class="chip"><b>形式</b>：業務の場面を示す選択式</span>
-    <span class="chip"><b>出題構造</b>：6シナリオ中<b>4本</b>をランダム提示</span>
-    <span class="chip"><b>合格</b>：720 / 1000（スケールド）</span>
-    <span class="chip"><b>配点</b>：D1 27 / D3 20 / D4 20 / D2 18 / D5 15（%）</span>
-    <span class="chip"><b>受験料</b>：$125 USD</span>
-    <span class="chip"><b>有効期限</b>：12か月</span>
-    <span class="chip"><b>結果通知</b>：合否＋スコア＋ドメイン別正答率</span>
-    <span class="chip">問題・選択肢は<b>日英併記</b></span>
-  </div>
+</section>
 
-  <div style="display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ng);border-radius:12px;padding:16px 18px;margin-top:26px">
-    <div style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--ng-d);border:1px solid rgba(240,134,143,.4);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ng)">!</div>
-    <p style="margin:0;font-size:13.5px;color:var(--ink2)"><b style="color:var(--ink)">受験にはパートナー資格が必要です。</b>Anthropic Partner Academy の FAQ によれば、認定試験は「Claude Partner Network 加盟組織に所属する人」に提供され、登録には<b style="color:var(--ink)">認識された企業ドメインのパートナーメールアドレス</b>が要ります（個人メールでは登録できません）。18歳以上、政府発行 ID による本人確認あり。<b style="color:var(--ink)">日本語・英語</b>で受験できます（予約時に選びます）。</p>
-  </div>
+<section class="weights" aria-labelledby="w">
+  <h2 id="w">5つのドメインの配点</h2>
+  <ol>
+    <li style="--w:27"><em>27<small>%</small></em><a href="textbook.html#d1-goal">エージェント型アーキテクチャとオーケストレーション</a></li>
+    <li style="--w:18"><em>18<small>%</small></em><a href="textbook.html#d2-goal">ツール設計と MCP 統合</a></li>
+    <li style="--w:20"><em>20<small>%</small></em><a href="textbook.html#d3-goal">Claude Code の構成とワークフロー</a></li>
+    <li style="--w:20"><em>20<small>%</small></em><a href="textbook.html#d4-goal">プロンプトエンジニアリングと構造化出力</a></li>
+    <li style="--w:15"><em>15<small>%</small></em><a href="textbook.html#d5-goal">コンテキスト管理と信頼性</a></li>
+  </ol>
+</section>
 
-  <div style="display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--clay);border-radius:12px;padding:16px 18px;margin-top:14px">
-    <div style="flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--clay-d);border:1px solid rgba(224,138,104,.4);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--clay)">i</div>
-    <p style="margin:0;font-size:13.5px;color:var(--ink2)"><b style="color:var(--ink)">試験ガイド Version 1.2（2026年12月）に対応しました。</b>ドメイン・配点・6シナリオの構成は変わっていません。増えたのは、<b style="color:var(--ink)">指示・permission rules・hooks の選び分け</b>（3.1）、<b style="color:var(--ink)">CI の回数・費用の上限と REVIEW.md</b>（3.6）、<b style="color:var(--ink)">スライディングウィンドウとツール定義の消費量</b>（5.1）です。差分の詳細は <code style="font-family:var(--mono);font-size:12px">ccaf/SOURCES.md</code> の §4 にあります。</p>
+<section class="facts">
+  <div>
+    <h2>本番は、6つのシナリオから4本</h2>
+    <p>どの4本が出るかは選べません（ランダム提示）。</p>
+    <ul class="scen"><li>カスタマーサポート解決エージェント</li><li>Claude Code によるコード生成</li><li>マルチエージェントのリサーチシステム</li><li>Claude による開発者の生産性向上</li><li>継続的インテグレーションのための Claude Code</li><li>構造化データの抽出</li></ul>
   </div>
+  <dl class="exam">
+    <div><dt>試験コード</dt><dd>CCAR-F</dd></div>
+    <div><dt>本番</dt><dd>60問 / 120分 / 監督付き</dd></div>
+    <div><dt>形式</dt><dd>業務の場面を示す選択式</dd></div>
+    <div><dt>合格</dt><dd>720 / 1000（スケールド）</dd></div>
+    <div><dt>受験料</dt><dd>$125 USD</dd></div>
+    <div><dt>有効期限</dt><dd>12か月</dd></div>
+    <div><dt>結果通知</dt><dd>合否＋スコア＋ドメイン別正答率</dd></div>
+  </dl>
+</section>
 
-  <div class="foot">本サイトは Anthropic 公式試験ガイド（Claude Certified Architect – Foundations Exam Guide, Version 1.2 / 2026年12月）と公開技術ドキュメントを基に独自に再構成した教材で、Anthropic による承認・提携を受けたものではありません。出典の一覧、および試験ガイドと現行ドキュメントの差分は <code style="font-family:var(--mono);font-size:12px">ccaf/SOURCES.md</code> に記載しています。Textbook の<b>「利用手順」タブ内「CCAR-F 試験の概要」</b>に、出典への直接リンクを置いています。<br>主な出典：<a href="https://www.pearsonvue.com/us/en/anthropic.html" target="_blank" rel="noopener noreferrer" title="Claude Certification Program by Anthropic — Pearson VUE">Pearson VUE</a>／<a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener noreferrer" title="FAQ – Certifications — Anthropic Partner Academy">Partner Academy FAQ</a>／<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer" title="Connect Claude Code to tools via MCP — Claude Code Docs">MCP</a>／<a href="https://code.claude.com/docs/en/agent-sdk/subagents" target="_blank" rel="noopener noreferrer" title="Subagents in the SDK — Claude Code Docs">Agent SDK サブエージェント</a>／<a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer" title="Batch processing — Claude Platform Docs">バッチ処理</a>。<br>最新の API 仕様・フラグ名・数値・受験要項は必ず公式ドキュメントで最終確認してください。出典最終確認日：2026-12-30（試験の情報・モデル・構造化出力など。そのほかの製品情報は 2026-12-11）</div>
-</div>
+<section class="notes">
+  <p class="gate"><b>受験にはパートナー資格が必要です。</b>Anthropic Partner Academy の FAQ によれば、認定試験は「Claude Partner Network 加盟組織に所属する人」に提供され、登録には<b>認識された企業ドメインのパートナーメールアドレス</b>が要ります（個人メールでは登録できません）。18歳以上、政府発行 ID による本人確認あり。<b>日本語・英語</b>で受験できます（予約時に選びます）。</p>
+  <p><b>試験ガイド Version 1.2（2026年12月）に対応しました。</b>ドメイン・配点・6シナリオの構成は変わっていません。増えたのは、<b>指示・permission rules・hooks の選び分け</b>（3.1）、<b>CI の回数・費用の上限と REVIEW.md</b>（3.6）、<b>スライディングウィンドウとツール定義の消費量</b>（5.1）です。差分の詳細は <code style="font-family:var(--mono);font-size:12px">ccaf/SOURCES.md</code> の §4 にあります。</p>
+</section>
+</main>
+<footer class="foot">本サイトは Anthropic 公式試験ガイド（Claude Certified Architect – Foundations Exam Guide, Version 1.2 / 2026年12月）と公開技術ドキュメントを基に独自に再構成した教材で、Anthropic による承認・提携を受けたものではありません。出典の一覧、および試験ガイドと現行ドキュメントの差分は <code style="font-family:var(--mono);font-size:12px">ccaf/SOURCES.md</code> に記載しています。Textbook の<b>「利用手順」タブ内「CCAR-F 試験の概要」</b>に、出典への直接リンクを置いています。<br>主な出典：<a href="https://www.pearsonvue.com/us/en/anthropic.html" target="_blank" rel="noopener noreferrer" title="Claude Certification Program by Anthropic — Pearson VUE">Pearson VUE</a>／<a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener noreferrer" title="FAQ – Certifications — Anthropic Partner Academy">Partner Academy FAQ</a>／<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer" title="Connect Claude Code to tools via MCP — Claude Code Docs">MCP</a>／<a href="https://code.claude.com/docs/en/agent-sdk/subagents" target="_blank" rel="noopener noreferrer" title="Subagents in the SDK — Claude Code Docs">Agent SDK サブエージェント</a>／<a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener noreferrer" title="Batch processing — Claude Platform Docs">バッチ処理</a>。<br>最新の API 仕様・フラグ名・数値・受験要項は必ず公式ドキュメントで最終確認してください。出典最終確認日：2026-12-30（試験の情報・モデル・構造化出力など。そのほかの製品情報は 2026-12-11）</footer>
+<script src="js/index.js"></script>
 </body></html>

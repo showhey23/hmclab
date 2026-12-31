@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MITRE ATT&CK 学習ノート｜Enterprise v20.2</title>
+<meta name="description" content="攻撃者の手口を戦術と技術で整理した MITRE ATT&amp;CK Enterprise v20.2 を、日本語と図で読む教材の入口。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/base.css">
@@ -14,36 +15,134 @@
 <link rel="stylesheet" href="../assets/responsive.css">
 <link rel="stylesheet" href="../assets/theme.css">
 </head><body>
-<div class="wrap">
-  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#aaa398;text-decoration:none;border:1px solid rgba(250,249,245,.26);border-radius:999px;padding:6px 13px;margin-bottom:22px">← トップ</a>
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="MITRE ATT&amp;CK の教材"><a href="viewer.html">統合ビューア</a><a href="map.html">全体マップ</a><a href="topology-3d.html">攻撃ストーリー</a><a href="scenes.html">攻撃モデル図</a></nav></header>
+<main>
+<section class="top" aria-labelledby="t"><h1 id="t">MITRE ATT&amp;CK <small>Enterprise v20.2</small></h1><p>実際に観測された攻撃者の手口を、戦術（目的）と技術（手段）で整理した公開の知識ベース MITRE ATT&amp;CK を、日本語と図で読むための教材です。資格試験の対策用ではありません。15戦術・706技術（テクニック227、サブテクニック479）と44の緩和策を収録しています。</p></section>
 
-  <div class="eyebrow">MITRE ATT&amp;CK Enterprise v20.2</div>
-  <h1>MITRE ATT&amp;CK 学習ノート</h1>
-  <p class="lead">実際に観測された攻撃者の手口を、戦術（目的）と技術（手段）で整理した公開の知識ベース MITRE ATT&amp;CK を、日本語と図で読むための教材です。資格試験の対策用ではありません。15戦術・706技術（テクニック227、サブテクニック479）と44の緩和策を収録しています。</p>
-  <div class="cards">
-    <a class="c tb" href="viewer.html">
-      <h2>統合ビューア</h2>
-      <p>全体マップ、攻撃ストーリー、攻撃モデル図の3つを1画面で切り替えます。はじめての方はここからどうぞ。</p>
-      <div class="go">統合ビューアを開く →</div>
-    </a>
-    <a class="c tb" href="map.html">
-      <h2>全体マップ</h2>
-      <p>戦術ごとの技術の一覧、説明、対応する緩和策と D3FEND を調べられます。検索もできます。</p>
-      <div class="go">全体マップを開く →</div>
-    </a>
-    <a class="c qz" href="topology-3d.html">
-      <h2>攻撃ストーリー</h2>
-      <p>外部から社内のデータに届くまでを、6つの層の上で順に追います。何が起き、どのログに表れるかを戦術ごとに確かめられます。</p>
-      <div class="go">攻撃ストーリーを開く →</div>
-    </a>
-    <a class="c qz" href="scenes.html">
-      <h2>攻撃モデル図</h2>
-      <p>706技術のそれぞれに、攻撃者・経路・標的の関係を示す図を付けています。</p>
-      <div class="go">攻撃モデル図を開く →</div>
-    </a>
+<section class="route" aria-labelledby="r">
+  <h2 id="r">1通のメールから、15の戦術をたどる <span>架空の例</span></h2>
+  <div class="strip" tabindex="0" role="region" aria-label="攻撃の道筋（横に動かせます）">
+    <div class="ground" style="width:2100px">
+      <div class="band" style="--k:0"><b>社外</b></div><div class="band" style="--k:1"><b>社員の端末</b></div><div class="band" style="--k:2"><b>認証の仕組み</b></div><div class="band" style="--k:3"><b>業務のサーバー</b></div>
+      <svg viewBox="0 0 2100 342" width="2100" height="342" aria-hidden="true"><path d="M70 49C140.0 49 140.0 49 210 49" data-i="1"/><path d="M210 49C280.0 49 280.0 133 350 133" data-i="2"/><path d="M350 133C420.0 133 420.0 133 490 133" data-i="3"/><path d="M490 133C560.0 133 560.0 133 630 133" data-i="4"/><path d="M630 133C700.0 133 700.0 133 770 133" data-i="5"/><path d="M770 133C840.0 133 840.0 133 910 133" data-i="6"/><path d="M910 133C980.0 133 980.0 133 1050 133" data-i="7"/><path d="M1050 133C1120.0 133 1120.0 133 1190 133" data-i="8"/><path d="M1190 133C1260.0 133 1260.0 217 1330 217" data-i="9"/><path d="M1330 217C1400.0 217 1400.0 301 1470 301" data-i="10"/><path d="M1470 301C1540.0 301 1540.0 301 1610 301" data-i="11"/><path d="M1610 301C1680.0 301 1680.0 49 1750 49" data-i="12"/><path d="M1750 49C1820.0 49 1820.0 49 1890 49" data-i="13"/><path d="M1890 49C1960.0 49 1960.0 301 2030 301" data-i="14"/></svg>
+      <ol class="nodes"><li style="left:70px;top:49px"><a href="#step1" data-i="0"><i>1</i><span>偵察</span></a></li><li style="left:210px;top:49px"><a href="#step2" data-i="1"><i>2</i><span>リソース開発</span></a></li><li style="left:350px;top:133px"><a href="#step3" data-i="2"><i>3</i><span>初期アクセス</span></a></li><li style="left:490px;top:133px"><a href="#step4" data-i="3"><i>4</i><span>実行</span></a></li><li style="left:630px;top:133px"><a href="#step5" data-i="4"><i>5</i><span>永続化</span></a></li><li style="left:770px;top:133px"><a href="#step6" data-i="5"><i>6</i><span>権限昇格</span></a></li><li style="left:910px;top:133px"><a href="#step7" data-i="6"><i>7</i><span>ステルス</span></a></li><li style="left:1050px;top:133px"><a href="#step8" data-i="7"><i>8</i><span>防御機能の妨害</span></a></li><li style="left:1190px;top:133px"><a href="#step9" data-i="8"><i>9</i><span>資格情報アクセス</span></a></li><li style="left:1330px;top:217px"><a href="#step10" data-i="9"><i>10</i><span>探索</span></a></li><li style="left:1470px;top:301px"><a href="#step11" data-i="10"><i>11</i><span>横展開</span></a></li><li style="left:1610px;top:301px"><a href="#step12" data-i="11"><i>12</i><span>収集</span></a></li><li style="left:1750px;top:49px"><a href="#step13" data-i="12"><i>13</i><span>コマンド＆コントロール</span></a></li><li style="left:1890px;top:49px"><a href="#step14" data-i="13"><i>14</i><span>持ち出し</span></a></li><li style="left:2030px;top:301px"><a href="#step15" data-i="14"><i>15</i><span>影響</span></a></li></ol>
+    </div>
   </div>
+  <div class="ctl js"><button type="button" id="next">次へ進む</button><button type="button" id="prev">前へ戻る</button><span id="pos"></span></div>
+  <ol class="steps">
+    <li id="step1">
+      <h3><span>1</span>偵察</h3>
+      <p class="story">経理の担当者のメールアドレスを集める。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1589.002">T1589.002 被害者の身元情報の収集：メールアドレス</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>社外の動きなので、自社の記録にはほとんど残らない。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1056 侵害前の対策</dd></div></dl>
+    </li>
+    <li id="step2">
+      <h3><span>2</span>リソース開発</h3>
+      <p class="story">取引先によく似た名前のドメインを取る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1583.001">T1583.001 インフラストラクチャの取得：ドメイン</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>自社や取引先に似たドメインの、新しい登録。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1056 侵害前の対策</dd></div></dl>
+    </li>
+    <li id="step3">
+      <h3><span>3</span>初期アクセス</h3>
+      <p class="story">請求書に見せたファイルを、メールで送る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1566.001">T1566.001 フィッシング：スピアフィッシング添付ファイル</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>メールの添付ファイルの検査結果。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1049 ウイルス対策/マルウェア対策、M1017 ユーザートレーニング</dd></div></dl>
+    </li>
+    <li id="step4">
+      <h3><span>4</span>実行</h3>
+      <p class="story">担当者がファイルを開き、不正なプログラムが動く。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1204.002">T1204.002 ユーザーによる実行：悪意のあるファイル</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>文書を開いた直後に動き出す、見慣れないプログラム。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1038 実行防止、M1040 エンドポイントでの振る舞い防止</dd></div></dl>
+    </li>
+    <li id="step5">
+      <h3><span>5</span>永続化</h3>
+      <p class="story">再起動しても動き続けるように、定期の実行を登録する。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1053.005">T1053.005 スケジュールされたタスク/ジョブ：スケジュールされたタスク</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>スケジュールされたタスクの作成と変更。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1026 特権アカウントの管理、M1047 監査</dd></div></dl>
+    </li>
+    <li id="step6">
+      <h3><span>6</span>権限昇格</h3>
+      <p class="story">古いソフトウェアの弱点を突き、管理者の権限を得る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1068">T1068 権限昇格のための脆弱性の悪用</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>ふつうの利用者の操作から、急に高い権限で動く処理。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1051 ソフトウェアの更新、M1050 エクスプロイト保護</dd></div></dl>
+    </li>
+    <li id="step7">
+      <h3><span>7</span>ステルス</h3>
+      <p class="story">正規のファイルに似た名前を付け、目立たなくする。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1036">T1036 マスカレード</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>名前と置き場所が合わないファイル。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1045 コード署名、M1038 実行防止</dd></div></dl>
+    </li>
+    <li id="step8">
+      <h3><span>8</span>防御機能の妨害</h3>
+      <p class="story">端末の監視ツールを止める。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1685">T1685 ツールの無効化または変更</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>急に記録が届かなくなった端末。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1018 ユーザーアカウント管理、M1047 監査</dd></div></dl>
+    </li>
+    <li id="step9">
+      <h3><span>9</span>資格情報アクセス</h3>
+      <p class="story">端末のメモリから、管理者の資格情報を盗む。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1003.001">T1003.001 OS 資格情報のダンプ：LSASS メモリ</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>LSASS のメモリを読もうとする動き。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1043 資格情報アクセス保護、M1026 特権アカウントの管理</dd></div></dl>
+    </li>
+    <li id="step10">
+      <h3><span>10</span>探索</h3>
+      <p class="story">社内のアカウントを調べ、次に使う相手を選ぶ。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1087.002">T1087.002 アカウントの探索：ドメインアカウント</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>短い時間に続く、大量のアカウントの照会。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1028 オペレーティングシステムの構成</dd></div></dl>
+    </li>
+    <li id="step11">
+      <h3><span>11</span>横展開</h3>
+      <p class="story">盗んだ資格情報で、経理のサーバーに入る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1021.001">T1021.001 リモートサービス：リモートデスクトッププロトコル</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>普段と違う端末からの、遠隔のログオン。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1032 多要素認証、M1030 ネットワークのセグメント化</dd></div></dl>
+    </li>
+    <li id="step12">
+      <h3><span>12</span>収集</h3>
+      <p class="story">帳簿のデータを集め、圧縮する。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1560.001">T1560.001 収集したデータのアーカイブ：ユーティリティによるアーカイブ</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>大量のファイルの読み取りと、圧縮ファイルの作成。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1047 監査</dd></div></dl>
+    </li>
+    <li id="step13">
+      <h3><span>13</span>コマンド＆コントロール</h3>
+      <p class="story">普通の Web の通信に見せかけ、外から指示を送る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1071.001">T1071.001 アプリケーション層プロトコル：Web プロトコル</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>決まった間隔で続く、外向きの通信。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1031 ネットワーク侵入防止、M1037 ネットワークトラフィックのフィルタリング</dd></div></dl>
+    </li>
+    <li id="step14">
+      <h3><span>14</span>持ち出し</h3>
+      <p class="story">指示に使った同じ通信で、データを外へ送る。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1041">T1041 C2 チャネルを介した持ち出し</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>外へ出るデータの量の急な増加。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1057 データ損失防止（DLP）、M1031 ネットワーク侵入防止</dd></div></dl>
+    </li>
+    <li id="step15">
+      <h3><span>15</span>影響</h3>
+      <p class="story">サーバーのファイルを暗号化し、業務を止める。</p>
+      <dl><div><dt>技術</dt><dd><a href="map.html#T1486">T1486 影響を与えるためのデータ暗号化</a></dd></div>
+      <div><dt>気づく手がかり</dt><dd>短い時間に起きる、大量のファイルの書き換え。</dd></div>
+      <div><dt>防ぐ対策</dt><dd>M1053 データのバックアップ、M1040 エンドポイントでの振る舞い防止</dd></div></dl>
+    </li>
+  </ol>
+  <p class="end" id="end">どこか1か所で気づけば、その先の道筋を断つ手が打てます。<a href="topology-3d.html">別の攻撃を6つの層で追う</a>、<a href="viewer.html">統合ビューアで全体を見る</a></p>
+  <p class="cap">ATT&amp;CK の並び順に沿って組み立てた一例です。実際の攻撃は、戦術を飛ばしたり、行き来したりします。技術と対策の名前は、この教材の v20.2 のデータと同じです。</p>
+</section>
 
-  <section class="news" id="v20">
+<section class="ways" aria-label="4つの見方"><h2>4つの見方</h2><ul><li><a href="viewer.html">統合ビューア</a><p>全体マップ、攻撃ストーリー、攻撃モデル図の3つを1画面で切り替えます。はじめての方はここからどうぞ。</p></li><li><a href="map.html">全体マップ</a><p>戦術ごとの技術の一覧、説明、対応する緩和策と D3FEND を調べられます。検索もできます。</p></li><li><a href="topology-3d.html">攻撃ストーリー</a><p>外部から社内のデータに届くまでを、6つの層の上で順に追います。何が起き、どのログに表れるかを戦術ごとに確かめられます。</p></li><li><a href="scenes.html">攻撃モデル図</a><p>706技術のそれぞれに、攻撃者・経路・標的の関係を示す図を付けています。</p></li></ul></section>
+
+<section class="news" id="v20">
     <h2>v20 で変わったこと</h2>
     <p>v20 は2026年10月13日に公開されました。最近の攻撃者の活動が広く反映され、AI を標的にする技術や、AI を使う技術が加わりました。この教材は、2026年12月23日付の v20.2 のデータに合わせています。</p>
     <h3>追加された9つの技術</h3>
@@ -53,7 +152,7 @@
       <li><a href="map.html#T1700">T1700 AI を利用した持ち出し</a><span>持ち出し。企業の AI エージェントに、データを外へ送らせる。</span></li>
       <li><a href="map.html#T1685.007">T1685.007 自律型防御の妨害</a><span>防御機能の妨害。LLM を使う分析を中止させたり、見落とさせたりする。</span></li>
       <li><a href="map.html#T1608.007">T1608.007 AI 検索結果のポイズニング</a><span>リソース開発。AI 検索の回答に、攻撃者の情報を引用させる。</span></li>
-      <li><a href="map.html#T1697">T1697 アプリケーション固有パスワードの窃取</a><span>認証情報アクセス。多要素認証を通らないパスワードを盗む。</span></li>
+      <li><a href="map.html#T1697">T1697 アプリケーション固有パスワードの窃取</a><span>資格情報アクセス。多要素認証を通らないパスワードを盗む。</span></li>
       <li><a href="map.html#T1696">T1696 自動化対策の回避</a><span>ステルス。CAPTCHA など、ボットを見分けるチェックを通り抜ける。</span></li>
       <li><a href="map.html#T1696.001">T1696.001 CAPTCHA 完了の自動化</a><span>スクリプトなどで CAPTCHA を解く。</span></li>
       <li><a href="map.html#T1696.002">T1696.002 CAPTCHA の回避</a><span>人の操作に見せかけ、CAPTCHA を出させない。</span></li>
@@ -71,6 +170,7 @@
     </ul>
     <p class="src">出典（2026-12-31 確認）：<a href="https://attack.mitre.org/resources/updates/updates-october-2026/" target="_blank" rel="noopener">ATT&amp;CK Updates October 2026（v20）</a>、<a href="https://attack.mitre.org/resources/updates/updates-december-2026/" target="_blank" rel="noopener">Updates December 2026（v20.2）</a>、<a href="https://github.com/mitre-attack/attack-stix-data" target="_blank" rel="noopener">ATT&amp;CK STIX Data</a>（enterprise-attack の 19.1 と 20.2 を比較し、件数を集計）。</p>
   </section>
-  <div class="foot">この教材は、MITRE ATT&amp;CK® と MITRE D3FEND の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。説明文の多くは機械翻訳を基にしています。正確な内容は公式サイトで確認してください。ATT&amp;CK® は The MITRE Corporation の商標です。</div>
-</div>
+</main>
+<footer class="foot"><p>この教材は、MITRE ATT&amp;CK® と MITRE D3FEND の公開情報を日本語で再構成したもので、MITRE の公式の翻訳ではありません。技術と緩和策の説明は、英語の原文を AI が日本語に訳したものです。原文の内容に注意が要るところには「教材の注」を付けています。正確な内容は公式サイトで確認してください。ATT&amp;CK® は The MITRE Corporation の商標です。</p></footer>
+<script src="js/index.js"></script>
 </body></html>

@@ -11,35 +11,90 @@
 <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
 <link rel="manifest" href="../favicon/site.webmanifest">
-<meta name="theme-color" content="#1f1e1d">
+<meta name="theme-color" content="#faf9f5">
 <link rel="stylesheet" href="../assets/responsive.css">
 <link rel="stylesheet" href="../assets/theme.css">
-</head><body>
-<div class="wrap">
-  <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#aaa398;text-decoration:none;border:1px solid rgba(250,249,245,.26);border-radius:999px;padding:6px 13px;margin-bottom:22px">← トップ</a>
+</head><body class="paper">
+<header class="bar"><a href="../index.html">← 教材の一覧</a><nav aria-label="PMP の教材"><a href="textbook.html">教科書</a><a href="quiz.html">演習クイズ</a></nav></header>
+<main>
+<section class="stage" aria-labelledby="t">
+  <div class="intro">
+    <h1 id="t">PMP <span lang="en">Project Management Professional</span></h1>
+    <p class="lead">2026年7月に始まった新しい試験に対応した学習教材です。PMI の試験内容の概要（ECO、2026年8月改訂版）の3ドメイン・26タスクを、図解と具体例で学べます。</p>
+    <dl class="ways">
+      <div><dt><a href="textbook.html">教科書を読む</a></dt><dd>試験の全体像から、26タスクの要点、予測型とアジャイル型の違い、判断の型、計算例まで。タスクごとにミニ演習つき。</dd></div>
+      <div><dt><a href="quiz.html">演習クイズを解く</a></dt><dd>オリジナル300問。単一選択、複数選択、ケース問題に対応し、すべての誤答に理由を付けています。</dd></div>
+    </dl>
+  </div>
+  <div class="scene">
+    <p class="fic">架空の例です</p>
+    <p class="story">図書館の予約システムを、承認済みの計画どおりに作り替えている。公開まで6週間。館長から「読書会の申し込みも、同じ画面でできるようにしてほしい」と連絡が来た。</p>
+    <fieldset><legend>最初に、何をしますか</legend>
+    <label><input type="radio" name="act" id="pa"><span>館長の希望なので、チームにすぐ作業を頼む</span></label>
+    <label><input type="radio" name="act" id="pb"><span>要望の目的を聞いて記録し、費用や公開日への影響を調べる</span></label>
+    <label><input type="radio" name="act" id="pc"><span>公開が近いので、今回は無理だと断る</span></label>
+    </fieldset>
+  </div>
+  <div class="judge" aria-live="polite">
+    <h2><span class="v v0">選んだ行動が、五つの問いのどこまで通ったかを見ます</span><span class="v va">理解と権限を飛ばして、行動に移っています</span><span class="v vb">これが先です。理解から始めて、権限、行動へ進みます</span><span class="v vc">断る場合も、理解と権限を飛ばしています</span></h2>
+    <ol class="track">
+      <li data-a="done" data-b="done" data-c="done"><i aria-hidden="true">1</i><div><h3>状況</h3><p class="q">予測型か、アジャイル型か。何が起きたか</p><p class="r ra">予測型の計画に、範囲にない要望が届いた。ここまでは読めている。</p><p class="r rb">予測型の計画に、範囲にない要望が届いた。</p><p class="r rc">予測型の計画に、範囲にない要望が届いた。ここまでは読めている。</p></div></li>
+      <li data-a="done" data-b="done" data-c="done"><i aria-hidden="true">2</i><div><h3>緊急性</h3><p class="q">安全・法令の重大な危険なら、まず止める</p><p class="r ra">安全や法令の危険はない。急いで動く理由もない。</p><p class="r rb">安全や法令の危険はない。落ち着いて調べてよい。</p><p class="r rc">安全や法令の危険はない。急いで断る理由もない。</p></div></li>
+      <li data-a="skip" data-b="here" data-c="skip"><i aria-hidden="true">3</i><div><h3>理解</h3><p class="q">原因と影響を確かめたか</p><p class="r ra">飛ばした。目的も、費用や公開日への影響も分かっていない。</p><p class="r rb">ここから始める。目的を聞いて記録し、費用、公開日、品質への影響を調べる。</p><p class="r rc">飛ばした。館長がなぜ必要だと考えたのかを聞いていない。</p></div></li>
+      <li data-a="skip" data-b="next" data-c="skip"><i aria-hidden="true">4</i><div><h3>権限</h3><p class="q">自分やチームで決められるか</p><p class="r ra">飛ばした。範囲を変えてよいと、権限のある人が決めていない。</p><p class="r rb">次に進む。影響と選択肢をそろえて、権限のある人に判断してもらう。</p><p class="r rc">飛ばした。影響も選択肢も示さず、一人で結論を出している。</p></div></li>
+      <li data-a="early" data-b="next" data-c="early"><i aria-hidden="true">5</i><div><h3>行動</h3><p class="q">関係者と実行し、記録と結果を確かめる</p><p class="r ra">早すぎる。統制されないまま範囲が広がる（スコープ・クリープ）。</p><p class="r rb">承認されたら、計画と文書を直し、実行して関係者に伝える。</p><p class="r rc">早すぎる。必要な変更だったとしても、見落としてしまう。</p></div></li>
+    </ol>
+    <p class="src-note">五つの問いは、ECO のタスクを基にした本教材の学習用の整理です。PMI が公表した解法ではありません。<a href="textbook.html#d0-judge">教科書で「判断の型」を読む</a>、<a href="textbook.html#t3-3">変更の扱い方を読む</a></p>
+  </div>
+</section>
 
-  <div class="eyebrow">PMP · STUDY SITE</div>
-  <h1>PMP 学習サイト<span class="en">Project Management Professional</span></h1>
-  <p class="lead">2026年7月に始まった新しい試験に対応した学習教材です。PMI の試験内容の概要（ECO、2026年8月改訂版）の3ドメイン・26タスクを、図解と具体例で学べます。</p>
-  <div class="cards">
-    <a class="c tb" href="textbook.html">
-      <div class="ic">📖</div><div class="sub">Read &amp; understand</div>
-      <h2>Textbook</h2>
-      <p>試験の全体像から、26タスクの要点、予測型とアジャイル型の違い、判断の型、計算例まで。タスクごとにミニ演習つき。</p>
-      <div class="go">Textbook を開く →</div>
-    </a>
-    <a class="c qz" href="quiz.html">
-      <div class="ic">📝</div><div class="sub">Test yourself</div>
-      <h2>Practice Quiz</h2>
-      <p>オリジナル300問。単一選択、複数選択、ケース問題に対応し、すべての誤答に理由を付けています。</p>
-      <div class="go">クイズを始める →</div>
-    </a>
+<section class="sheet" aria-labelledby="s">
+  <h2 id="s">3ドメイン26タスクの計画表</h2>
+  <p class="cap">色の付いた面の広さが、試験の配点です。タスク名を押すと、教科書のその節が開きます。タスクごとの配点を表すものではありません。</p>
+  <div class="plan">
+    <section class="dom d1" style="--w:33" aria-labelledby="d1h">
+      <h3 id="d1h"><b>人</b> <span lang="en">People</span> <em>33%・8タスク</em></h3>
+      <ol>
+        <li><a href="textbook.html#t1-1">共通のビジョンをつくる</a></li>
+        <li><a href="textbook.html#t1-2">対立をマネジメントする</a></li>
+        <li><a href="textbook.html#t1-3">プロジェクト・チームを率いる</a></li>
+        <li><a href="textbook.html#t1-4">ステークホルダーを巻き込む</a></li>
+        <li><a href="textbook.html#t1-5">ステークホルダーの期待をそろえる</a></li>
+        <li><a href="textbook.html#t1-6">ステークホルダーの期待をマネジメントする</a></li>
+        <li><a href="textbook.html#t1-7">知識移転を確かなものにする</a></li>
+        <li><a href="textbook.html#t1-8">コミュニケーションを計画し、マネジメントする</a></li>
+      </ol>
+    </section>
+    <section class="dom d2" style="--w:41" aria-labelledby="d2h">
+      <h3 id="d2h"><b>プロセス</b> <span lang="en">Process</span> <em>41%・10タスク</em></h3>
+      <ol>
+        <li><a href="textbook.html#t2-1">統合計画をつくり、デリバリーを計画する</a></li>
+        <li><a href="textbook.html#t2-2">スコープを定義し、マネジメントする</a></li>
+        <li><a href="textbook.html#t2-3">価値に基づくデリバリーを実現する</a></li>
+        <li><a href="textbook.html#t2-4">資源を計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t2-5">調達を計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t2-6">財務を計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t2-7">成果物の品質を計画し、最適化する</a></li>
+        <li><a href="textbook.html#t2-8">スケジュールを計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t2-9">プロジェクトの状況を評価する</a></li>
+        <li><a href="textbook.html#t2-10">プロジェクトを終結する</a></li>
+      </ol>
+    </section>
+    <section class="dom d3" style="--w:26" aria-labelledby="d3h">
+      <h3 id="d3h"><b>ビジネス環境</b> <span lang="en">Business Environment</span> <em>26%・8タスク</em></h3>
+      <ol>
+        <li><a href="textbook.html#t3-1">ガバナンスを定める</a></li>
+        <li><a href="textbook.html#t3-2">コンプライアンスを計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t3-3">変更をマネジメントし、統制する</a></li>
+        <li><a href="textbook.html#t3-4">障害を取り除き、課題をマネジメントする</a></li>
+        <li><a href="textbook.html#t3-5">リスクを計画し、マネジメントする</a></li>
+        <li><a href="textbook.html#t3-6">継続的に改善する</a></li>
+        <li><a href="textbook.html#t3-7">組織の変革を支援する</a></li>
+        <li><a href="textbook.html#t3-8">外部の事業環境の変化を評価する</a></li>
+      </ol>
+    </section>
   </div>
-  <div class="meta">
-    <span class="chip"><b>People</b> 33%・8タスク</span>
-    <span class="chip"><b>Process</b> 41%・10タスク</span>
-    <span class="chip"><b>Business Environment</b> 26%・8タスク</span>
-  </div>
-  <div class="foot">本サイトは、PMI の公開資料などを基に独自に作成した教材で、PMI の公認教材ではありません。問題はすべてオリジナルで、実際の試験問題ではありません。PMI、PMP、PMBOK は Project Management Institute, Inc. の商標です。最新の受験要項は、PMI の公式情報で最終確認してください。</div>
-</div>
+</section>
+</main>
+<footer class="foot"><p>本サイトは、PMI の公開資料などを基に独自に作成した教材で、PMI の公認教材ではありません。問題はすべてオリジナルで、実際の試験問題ではありません。PMI、PMP、PMBOK は Project Management Institute, Inc. の商標です。最新の受験要項は、PMI の公式情報で最終確認してください。</p></footer>
 </body></html>

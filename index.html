@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>セキュリティとマネジメントの学習ノート</title>
-<meta name="description" content="Claude 認定資格、PMP、MITRE ATT&amp;CK、クラウドセキュリティを、教科書と演習クイズで学ぶサイト。">
+<meta name="description" content="事業別のセキュリティ参照アーキテクチャ、Claude 認定資格、PMP、AAISM、MITRE ATT&amp;CK、NIST SP 800-53、クラウドと Agentic SecOps を、教科書と演習クイズで学ぶサイト。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
 <link rel="manifest" href="favicon/site.webmanifest">
 <meta name="theme-color" content="#1f1e1d">
+<script>document.documentElement.className='js'</script>
 </head><body>
 <header class="top"><a href="index.html">セキュリティとマネジメントの学習ノート</a></header>
 <div class="desk">
@@ -20,37 +21,61 @@
 <li><a href="#associate" aria-current="true"><b>Claude Associate</b><span>Claude を業務で使う人</span></a></li>
 <li><a href="#architect"><b>Claude Architect</b><span>Claude で作る人</span></a></li>
 <li><a href="#pmp"><b>PMP</b><span>プロジェクト管理</span></a></li>
-<li><a href="#aaism"><b>AAISM</b><span class="soon">AI セキュリティ管理（準備中）</span></a></li>
+<li><a href="#aaism"><b>AAISM</b><span>AI セキュリティの管理</span></a></li>
 </ul>
 <h2>分野</h2><ul>
+<li><a href="#architecture"><b>セキュリティ参照<wbr>アーキテクチャ</b><span>事業の特性から組む守り方</span></a></li>
 <li><a href="#mitre"><b>MITRE ATT&amp;CK</b><span>攻撃者の手口</span></a></li>
 <li><a href="#cloud"><b>AWS・Azure 設計図帳</b><span>クラウドの守り方</span></a></li>
+<li><a href="#sp800-53"><b>SP 800-53</b><span>統制のカタログ</span></a></li>
+<li><a href="#agentic-secops"><b>Agentic SecOps</b><span>AI と進める監視と対応</span></a></li>
 </ul>
 </nav>
 <main>
 <section class="open" id="p-associate">
-<h1>Claude Associate</h1><p class="lead">Claude に任せる範囲の決め方、出力の確かめ方、責任ある利用を、出典つきで学びます。2026年12月の試験ガイド改訂に対応しています。</p>
-<div class="btns"><a class="btn main" href="ccaf/associate/textbook.html">教科書を読む</a><a class="btn" href="ccaf/associate/quiz.html">80問に挑戦する</a></div><a class="more" href="ccaf/associate/index.html">試験の概要と受験資格を見る</a><div class="bars"><p>試験の配点</p><div class="bar"><span>タスク定義とプロンプト</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar max"><span>出力評価と品質管理</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>機能・モデルの選択</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar"><span>ワークフローの設計</span><i style="width:43.9%"></i><em>18%</em></div><div class="bar"><span>設定とナレッジ管理</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar"><span>責任ある利用</span><i style="width:41.5%"></i><em>17%</em></div></div>
+<div class="say"><h1>Claude Associate</h1><p class="lead">Claude に任せる範囲の決め方、出力の確かめ方、責任ある利用を、出典つきで学びます。2026年12月の試験ガイド改訂に対応しています。</p>
+<div class="btns"><a class="btn main" href="ccaf/associate/textbook.html">教科書を読む</a><a class="btn" href="ccaf/associate/quiz.html">80問に挑戦する</a></div><a class="more" href="ccaf/associate/index.html">試験の概要と受験資格を見る</a></div>
+<figure class="fg memo"><div class="pg"><p>使う人は<mark>48.6%</mark>です。</p><p>就業規則の<mark>第23条第4項</mark>で認めています。</p><p><mark>上限を増やしたため</mark>、残業が減りました。</p></div><ul><li><b>数字</b>集計の元データで確かめる</li><li><b>条番号</b>規則の原本を開く</li><li><b>因果</b>根拠が資料にあるかを見る</li></ul><figcaption>Claude の下書きから、人が確かめる箇所を見つけます（架空の例）。</figcaption></figure><div class="bars"><p>試験の配点</p><div class="bar"><span>タスク定義とプロンプト</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar max"><span>出力評価と品質管理</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>機能・モデルの選択</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar"><span>ワークフローの設計</span><i style="width:43.9%"></i><em>18%</em></div><div class="bar"><span>設定とナレッジ管理</span><i style="width:36.6%"></i><em>15%</em></div><div class="bar"><span>責任ある利用</span><i style="width:41.5%"></i><em>17%</em></div></div>
 </section>
-<section class="open" id="p-architect" hidden>
-<h1>Claude Architect</h1><p class="lead">エージェントの設計から信頼性まで、5ドメインと6つのシナリオで学びます。2026年12月の試験ガイド改訂に対応しています。</p>
-<div class="btns"><a class="btn main" href="ccaf/architect/textbook.html">教科書を読む</a><a class="btn" href="ccaf/architect/quiz.html">125問に挑戦する</a></div><a class="more" href="ccaf/architect/index.html">試験の概要と受験資格を見る</a><div class="bars"><p>試験の配点</p><div class="bar max"><span>エージェント設計</span><i style="width:65.9%"></i><em>27%</em></div><div class="bar"><span>ツールと MCP</span><i style="width:43.9%"></i><em>18%</em></div><div class="bar"><span>Claude Code</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>プロンプトと構造化出力</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>信頼性</span><i style="width:36.6%"></i><em>15%</em></div></div>
+<section class="open" id="p-architect">
+<div class="say"><h1>Claude Architect</h1><p class="lead">エージェントの設計から信頼性まで、5ドメインと6つのシナリオで学びます。2026年12月の試験ガイド改訂に対応しています。</p>
+<div class="btns"><a class="btn main" href="ccaf/architect/textbook.html">教科書を読む</a><a class="btn" href="ccaf/architect/quiz.html">125問に挑戦する</a></div><a class="more" href="ccaf/architect/index.html">試験の概要と受験資格を見る</a></div>
+<figure class="fg ring"><svg viewBox="0 0 400 330" role="img" aria-label="エージェントのループ。Claude が判断し、tool_use ならツールを実行して結果を履歴に足し、また判断へ戻る。end_turn なら止まる。"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs><g class="ln"><path d="M210 88C262 116 286 160 290 226"/><path d="M220 262H146"/><path d="M76 226C80 160 100 116 146 92"/><path class="out" d="M250 52H314"/></g><rect x="106" y="18" width="142" height="68" rx="8" class="hot"/><rect x="224" y="232" width="138" height="60" rx="8"/><rect x="4" y="232" width="138" height="60" rx="8"/><rect x="320" y="30" width="76" height="44" rx="22" class="fin"/><text x="177" y="58" class="dk">Claude の判断</text><text x="293" y="268">ツールを実行</text><text x="73" y="268">結果を足す</text><text x="358" y="58" class="dk">停止</text><text x="322" y="150" class="mn">tool_use</text><text x="284" y="18" class="mn">end_turn</text></svg><figcaption>ループを続けるか止めるかは、stop_reason で決めます。</figcaption></figure><div class="bars"><p>試験の配点</p><div class="bar max"><span>エージェント設計</span><i style="width:65.9%"></i><em>27%</em></div><div class="bar"><span>ツールと MCP</span><i style="width:43.9%"></i><em>18%</em></div><div class="bar"><span>Claude Code</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>プロンプトと構造化出力</span><i style="width:48.8%"></i><em>20%</em></div><div class="bar"><span>信頼性</span><i style="width:36.6%"></i><em>15%</em></div></div>
 </section>
-<section class="open" id="p-pmp" hidden>
-<h1>PMP</h1><p class="lead">2026年7月に始まった試験に対応しています。3ドメイン26タスクを、図解、計算例、判断の型で学びます。</p>
-<div class="btns"><a class="btn main" href="pmp/textbook.html">教科書を読む</a><a class="btn" href="pmp/quiz.html">300問に挑戦する</a></div><a class="more" href="pmp/index.html">教材の概要を見る</a><div class="bars"><p>試験の配点</p><div class="bar"><span>人</span><i style="width:80.5%"></i><em>33%</em></div><div class="bar max"><span>プロセス</span><i style="width:100.0%"></i><em>41%</em></div><div class="bar"><span>ビジネス環境</span><i style="width:63.4%"></i><em>26%</em></div></div>
+<section class="open paper" id="p-pmp">
+<div class="say"><h1>PMP</h1><p class="lead">2026年7月に始まった試験に対応しています。3ドメイン26タスクを、図解、計算例、判断の型で学びます。</p>
+<div class="btns"><a class="btn main" href="pmp/textbook.html">教科書を読む</a><a class="btn" href="pmp/quiz.html">300問に挑戦する</a></div><a class="more" href="pmp/index.html">教材の概要を見る</a></div>
+<figure class="fg plan" role="group" aria-label="試験の配点"><div class="lanes"><div style="--w:33" class=""><b>人</b><em>33%</em><span>8タスク</span><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div><div style="--w:41" class="max"><b>プロセス</b><em>41%</em><span>10タスク</span><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div><div style="--w:26" class=""><b>ビジネス環境</b><em>26%</em><span>8タスク</span><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div></div><figcaption>面の広さが試験の配点です。刻みは、ドメインに含まれるタスクの数を表します。</figcaption></figure>
 </section>
-<section class="open" id="p-aaism" hidden>
-<h1>AAISM</h1><p class="lead">最新の試験シラバスに合わせて、教科書とクイズを作り直しています。</p>
-
+<section class="open" id="p-aaism">
+<div class="say"><h1>AAISM</h1><p class="lead">AI のセキュリティを管理する人に向けた ISACA の認定です。現行の試験要綱の3ドメイン・13小項目に沿って学びます。要綱は2027年5月18日に変わるため、5月17日までに受ける人向けの内容です。</p>
+<div class="btns"><a class="btn main" href="aaism/textbook.html">教科書を読む</a><a class="btn" href="aaism/quiz.html">309問に挑戦する</a></div><a class="more" href="aaism/index.html">試験の概要と受験資格を見る</a></div>
+<figure class="fg strata" role="group" aria-label="試験の配点"><div style="--w:31" class=""><b>ガバナンス</b><span>誰が決め、何に従うか</span><em>31%</em></div><div style="--w:31" class=""><b>リスク管理</b><span>何が起こり、どこまで許すか</span><em>31%</em></div><div style="--w:38" class="max"><b>技術と統制</b><span>どう作り、どう見張るか</span><em>38%</em></div><figcaption>厚みが試験の配点です。上の層で決めたことを、下の層の仕組みで実行します。</figcaption></figure>
 </section>
-<section class="open" id="p-mitre" hidden>
-<h1>MITRE ATT&amp;CK</h1><p class="lead">攻撃者の戦術と技術をまとめた ATT&amp;CK Enterprise v19 を、2D・3D の図で読み解きます。</p>
-<div class="btns"><a class="btn main" href="mitre/viewer.html">ビューアを開く</a><a class="btn" href="mitre/topology-3d.html">攻撃ストーリーを見る</a></div><ul class="facts"><li>586の技術を、戦術と防御策の両方から引けます。</li><li>攻撃ストーリーでは、侵入から重要資産までの経路を順に追えます。</li></ul>
+<section class="open" id="p-architecture">
+<div class="say"><h1>セキュリティ参照<wbr>アーキテクチャ</h1><p class="lead">宇宙、金融、製造、通信など、14の事業の特性に合わせた構成を、設計の根拠と考察を並べて読む教材です。</p>
+<div class="btns"><a class="btn main" href="architecture/index.html">教材を開く</a><a class="btn" href="architecture/industries.html">事業から選ぶ</a><a class="btn" href="architecture/functions.html">機能から選ぶ</a></div></div>
+<figure class="fg pillars"><div class="cols"><div><b>通信</b><strong>止めない</strong><span>可用性</span></div><div><b>金融</b><strong>つなぐ相手まで信頼できる</strong><span>B2B 接続と信頼性</span></div><div><b>メディア</b><strong>内容を書き換えさせない</strong><span>完全性</span></div><div><b>製造</b><strong>図面を守り、設備を止めない</strong><span>機密性と OT</span></div><div><b>宇宙</b><strong>近づけない機体を守る</strong><span>宇宙特有の条件</span></div></div><div class="base">共通の土台<span>ID、通信、検知、復旧</span></div><figcaption>土台は同じでも、いちばん重く見るものは事業で変わります。図は14事業のうち5つの例です。</figcaption></figure>
 </section>
-<section class="open" id="p-cloud" hidden>
-<h1>AWS・Azure 設計図帳</h1><p class="lead">AWS と Azure の参照アーキテクチャを並べ、守り方の違いを構成図と出典つきで学びます。</p>
-<div class="btns"><a class="btn main" href="cloud-security/index.html">設計図帳を開く</a></div><ul class="facts"><li>全12章と、補足編8テーマ。</li><li>ID、ネットワーク、データ、検知、AI の守りを扱います。確認問題つきです。</li></ul>
+<section class="open" id="p-mitre">
+<div class="say"><h1>MITRE ATT&amp;CK</h1><p class="lead">攻撃者の戦術と技術をまとめた ATT&amp;CK Enterprise v20.2（2026年12月）を、2D・3D の図で読み解きます。</p>
+<div class="btns"><a class="btn main" href="mitre/viewer.html">ビューアを開く</a><a class="btn" href="mitre/topology-3d.html">攻撃ストーリーを見る</a></div></div>
+<ul class="facts"><li>706の技術を、戦術と緩和策の両方から引けます。v20 で加わった、AI を狙う手口も載せています。</li><li>攻撃ストーリーでは、侵入から重要資産までの経路を順に追えます。</li></ul><figure class="fg sky"><ol><li style="--h:0.305"><em>46</em><i aria-hidden="true"></i><span>偵察</span></li><li style="--h:0.338"><em>51</em><i aria-hidden="true"></i><span>リソース開発</span></li><li style="--h:0.146"><em>22</em><i aria-hidden="true"></i><span>初期アクセス</span></li><li style="--h:0.437"><em>66</em><i aria-hidden="true"></i><span>実行</span></li><li style="--h:0.748"><em>113</em><i aria-hidden="true"></i><span>永続化</span></li><li style="--h:0.636"><em>96</em><i aria-hidden="true"></i><span>権限昇格</span></li><li style="--h:1.000" class=max><em>151</em><i aria-hidden="true"></i><span>ステルス</span></li><li style="--h:0.377"><em>57</em><i aria-hidden="true"></i><span>防御機能の妨害</span></li><li style="--h:0.450"><em>68</em><i aria-hidden="true"></i><span>資格情報アクセス</span></li><li style="--h:0.325"><em>49</em><i aria-hidden="true"></i><span>探索</span></li><li style="--h:0.152"><em>23</em><i aria-hidden="true"></i><span>横展開</span></li><li style="--h:0.272"><em>41</em><i aria-hidden="true"></i><span>収集</span></li><li style="--h:0.298"><em>45</em><i aria-hidden="true"></i><span>コマンド＆コントロール</span></li><li style="--h:0.132"><em>20</em><i aria-hidden="true"></i><span>持ち出し</span></li><li style="--h:0.219"><em>33</em><i aria-hidden="true"></i><span>影響</span></li></ol><figcaption>15の戦術と、それぞれに入る技術の数。複数の戦術に入る技術は、それぞれで数えています。</figcaption></figure>
+</section>
+<section class="open" id="p-cloud">
+<div class="say"><h1>AWS・Azure 設計図帳</h1><p class="lead">AWS と Azure の参照アーキテクチャを並べ、守り方の違いを構成図と出典つきで学びます。</p>
+<div class="btns"><a class="btn main" href="cloud-security/index.html">設計図帳を開く</a></div></div>
+<figure class="fg twin"><div class="hd"><b>AWS</b><span>守ること</span><b>Azure</b></div><div><b>IAM Identity Center</b><span>人の ID</span><b>Microsoft Entra ID</b></div><div><b>Network Firewall</b><span>ネットワーク</span><b>Azure Firewall</b></div><div><b>AWS KMS</b><span>データの鍵</span><b>Azure Key Vault</b></div><div><b>GuardDuty</b><span>検知</span><b>Defender for Cloud</b></div><div><b>Bedrock Guardrails</b><span>AI の入出力</span><b>Content Safety</b></div><figcaption>同じ守りを、両方のサービス名で引き比べます。役割の範囲は、まったく同じではありません。</figcaption></figure><ul class="facts"><li>全12章と、補足編8テーマ。</li><li>ID、ネットワーク、データ、検知、AI の守りを扱います。確認問題つきです。</li></ul>
+</section>
+<section class="open paper" id="p-sp800-53">
+<div class="say"><h1>NIST SP 800-53</h1><p class="lead">システムと組織を守る対策（統制）を集めた、米国 NIST のカタログです。最新の Release 5.2.0 に対応し、統制の選び方と点検のしかたを学びます。</p>
+<div class="btns"><a class="btn main" href="sp800-53/textbook.html">教科書を読む</a><a class="btn" href="sp800-53/controls.html">統制を検索する</a></div><a class="more" href="sp800-53/index.html">教材の概要を見る</a></div>
+<figure class="fg drawers"><ul><li style="--f:0.942"><b>AC</b><em>131</em><span>アクセス制御</span></li><li style="--f:0.108"><b>AT</b><em>15</em><span>意識向上と訓練</span></li><li style="--f:0.403"><b>AU</b><em>56</em><span>監査と説明責任</span></li><li style="--f:0.180"><b>CA</b><em>25</em><span>評価・認可・監視</span></li><li style="--f:0.403"><b>CM</b><em>56</em><span>構成管理</span></li><li style="--f:0.353"><b>CP</b><em>49</em><span>緊急時対応計画</span></li><li style="--f:0.424"><b>IA</b><em>59</em><span>識別と認証</span></li><li style="--f:0.288"><b>IR</b><em>40</em><span>インシデント対応</span></li><li style="--f:0.201"><b>MA</b><em>28</em><span>保守</span></li><li style="--f:0.144"><b>MP</b><em>20</em><span>媒体の保護</span></li><li style="--f:0.367"><b>PE</b><em>51</em><span>物理的・環境的保護</span></li><li style="--f:0.079"><b>PL</b><em>11</em><span>計画</span></li><li style="--f:0.266"><b>PM</b><em>37</em><span>プログラム管理</span></li><li style="--f:0.122"><b>PS</b><em>17</em><span>要員のセキュリティ</span></li><li style="--f:0.151"><b>PT</b><em>21</em><span>PII の処理と透明性</span></li><li style="--f:0.158"><b>RA</b><em>22</em><span>リスク評価</span></li><li style="--f:0.777"><b>SA</b><em>108</em><span>システムとサービスの調達</span></li><li style="--f:1.000"><b>SC</b><em>139</em><span>システムと通信の保護</span></li><li style="--f:0.734"><b>SI</b><em>102</em><span>システムと情報の完全性</span></li><li style="--f:0.194"><b>SR</b><em>27</em><span>サプライチェーンリスク管理</span></li></ul><figcaption>20ファミリーの引き出し。塗られた長さが、入っている統制と拡張の数です。</figcaption></figure><ul class="facts"><li>20ファミリー、1,014件の統制と拡張を、番号・日本語・ベースラインで絞り込めます。</li><li>自社の統制の点検や、ISO/IEC 27001・CSF 2.0 との対応づけに使えます。</li></ul>
+</section>
+<section class="open" id="p-agentic-secops">
+<div class="say"><h1>Agentic SecOps</h1><p class="lead">SOC の仕事の一部を AI エージェントに任せる運用を、自社で設計するための教材です。どこまで任せ、どこで人が決めるかを、3部に分けて学びます。</p>
+<div class="btns"><a class="btn main" href="agentic-secops/index.html">全体像から読む</a><a class="btn" href="agentic-secops/index.html#org">組織</a><a class="btn" href="agentic-secops/index.html#arch">アーキテクチャ</a><a class="btn" href="agentic-secops/index.html#process">プロセス</a></div></div>
+<figure class="fg relay"><div class="hd" aria-hidden="true"><span></span><span>エージェント</span><span>人</span></div><ol><li><b>検知</b><span class="ag"><small>エージェント</small>重複をまとめる</span><span class="hu"><small>人</small>ルールを有効にする</span></li><li><b>トリアージ</b><span class="ag"><small>エージェント</small>分類と根拠</span><span class="hu"><small>人</small>迷う件の判定</span></li><li><b>調査</b><span class="ag"><small>エージェント</small>時系列と仮説</span><span class="hu"><small>人</small>範囲と原因の判断</span></li><li><b>封じ込め</b><span class="ag"><small>エージェント</small>隔離の案と影響</span><span class="hu"><small>人</small>承認または却下</span></li><li><b>復旧</b><span class="ag"><small>エージェント</small>戻す順番の案</span><span class="hu"><small>人</small>復旧の宣言</span></li><li><b>改善</b><span class="ag"><small>エージェント</small>ルールの案</span><span class="hu"><small>人</small>採用と段階の見直し</span></li></ol><figcaption>どの段にも、人が決めることが残ります（この教材の案）。</figcaption></figure><ul class="facts"><li>組織：役割と責任、権限の段階、導入の順序。</li><li>アーキテクチャ：全体構成、ID と認可、記録、脅威と対策。</li><li>プロセス：検知から改善までの分担、承認、プレイブック。</li><li>図と確認問題18問つきです。</li></ul>
 </section>
 </main>
 </div>
@@ -61,7 +86,7 @@
   const show=()=>{
     const key=links.some(a=>a.hash===location.hash)?location.hash.slice(1):'associate';
     links.forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-    document.querySelectorAll('.open').forEach(s=>s.hidden=s.id!=='p-'+key);
+    document.querySelectorAll('.open').forEach(s=>s.classList.toggle('on',s.id==='p-'+key));
   };
   addEventListener('hashchange',show);show();
 }

@@ -15,29 +15,58 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/base.css">
 <link rel="stylesheet" href="css/sp800-53.css">
+<link rel="stylesheet" href="css/index.css">
 <link rel="stylesheet" href="../assets/responsive.css">
 <link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
 <header class="bar"><a href="../index.html">← トップ</a><a class="name" href="index.html">NIST SP 800-53</a><nav aria-label="SP 800-53 の教材"><a href="index.html" aria-current="page">概要</a><a href="textbook.html">教科書</a><a href="diagrams.html">図解</a><a href="controls.html">統制の検索</a></nav></header>
 <main class="page">
-<h1>NIST SP 800-53<br>セキュリティとプライバシーの統制</h1>
-<p class="lead">情報システムと組織を守るための対策（統制）を集めた、米国 NIST のカタログです。どの対策が必要かを選び、実装し、効いているかを評価するときの共通の言葉として使えます。</p>
+<div class="intro"><h1>NIST SP 800-53<br>セキュリティとプライバシーの統制</h1>
+<div><p class="lead">情報システムと組織を守るための対策（統制）を集めた、米国 NIST のカタログです。どの対策が必要かを選び、実装し、効いているかを評価するときの共通の言葉として使えます。</p></div></div>
+
+<section class="atlas" id="families"><div class="at"><h2>20のファミリーの地図</h2>
+<p>統制は分野ごとに20のファミリーに分かれています。四角の広さが、有効な統制と拡張の合計です。システムの影響度を選ぶと、ベースラインに入る分だけ塗られます。</p></div>
+<!-- map:start -->
+<fieldset><legend>影響度を選ぶ</legend><label><input type="radio" name="bl" id="bL" checked><span>Low</span></label><label><input type="radio" name="bl" id="bM"><span>Moderate</span></label><label><input type="radio" name="bl" id="bH"><span>High</span></label></fieldset>
+<div class="sum" aria-live="polite"><p class="nL"><b>149</b> 件。全体の15%です。</p><p class="nM"><b>287</b> 件。全体の28%です。</p><p class="nH"><b>370</b> 件。全体の36%です。</p></div>
+<ul class="map">
+<li style="--x:0.000%;--y:0.000%;--w:26.627%;--h:51.481%;--x2:0.000%;--y2:0.000%;--w2:51.481%;--h2:26.627%;--L:0.0719;--M:0.1799;--H:0.2158"><a href="textbook.html#SC" title="システムと通信の保護"><i aria-hidden="true"></i><b>SC</b><span>システムと通信の保護</span><small><em class="nL">10</em><em class="nM">25</em><em class="nH">30</em> / 139</small></a></li>
+<li style="--x:0.000%;--y:51.481%;--w:26.627%;--h:48.519%;--x2:51.481%;--y2:0.000%;--w2:48.519%;--h2:26.627%;--L:0.0840;--M:0.2977;--H:0.3511"><a href="textbook.html#AC" title="アクセス制御"><i aria-hidden="true"></i><b>AC</b><span>アクセス制御</span><small><em class="nL">11</em><em class="nM">39</em><em class="nH">46</em> / 131</small></a></li>
+<li style="--x:26.627%;--y:0.000%;--w:20.710%;--h:51.429%;--x2:0.000%;--y2:26.627%;--w2:51.429%;--h2:20.710%;--L:0.0833;--M:0.1574;--H:0.1944"><a href="textbook.html#SA" title="システムとサービスの調達"><i aria-hidden="true"></i><b>SA</b><span>システムとサービスの調達</span><small><em class="nL">9</em><em class="nM">17</em><em class="nH">21</em> / 108</small></a></li>
+<li style="--x:26.627%;--y:51.429%;--w:20.710%;--h:48.571%;--x2:51.429%;--y2:26.627%;--w2:48.571%;--h2:20.710%;--L:0.0588;--M:0.1765;--H:0.2745"><a href="textbook.html#SI" title="システムと情報の完全性"><i aria-hidden="true"></i><b>SI</b><span>システムと情報の完全性</span><small><em class="nL">6</em><em class="nM">18</em><em class="nH">28</em> / 102</small></a></li>
+<li style="--x:47.337%;--y:0.000%;--w:16.864%;--h:34.503%;--x2:0.000%;--y2:47.337%;--w2:34.503%;--h2:16.864%;--L:0.2712;--M:0.4068;--H:0.4407"><a href="textbook.html#IA" title="識別と認証"><i aria-hidden="true"></i><b>IA</b><span>識別と認証</span><small><em class="nL">16</em><em class="nM">24</em><em class="nH">26</em> / 59</small></a></li>
+<li style="--x:47.337%;--y:34.503%;--w:16.864%;--h:32.749%;--x2:34.503%;--y2:47.337%;--w2:32.749%;--h2:16.864%;--L:0.1786;--M:0.2857;--H:0.4464"><a href="textbook.html#AU" title="監査と説明責任"><i aria-hidden="true"></i><b>AU</b><span>監査と説明責任</span><small><em class="nL">10</em><em class="nM">16</em><em class="nH">25</em> / 56</small></a></li>
+<li style="--x:47.337%;--y:67.251%;--w:16.864%;--h:32.749%;--x2:67.251%;--y2:47.337%;--w2:32.749%;--h2:16.864%;--L:0.1607;--M:0.4286;--H:0.5714"><a href="textbook.html#CM" title="構成管理"><i aria-hidden="true"></i><b>CM</b><span>構成管理</span><small><em class="nL">9</em><em class="nM">24</em><em class="nH">32</em> / 56</small></a></li>
+<li style="--x:64.201%;--y:0.000%;--w:18.257%;--h:27.548%;--x2:0.000%;--y2:64.201%;--w2:38.567%;--h2:13.041%;--L:0.1961;--M:0.3529;--H:0.4902"><a href="textbook.html#PE" title="物理的・環境的保護"><i aria-hidden="true"></i><b>PE</b><span>物理的・環境的保護</span><small><em class="nL">10</em><em class="nM">18</em><em class="nH">25</em> / 51</small></a></li>
+<li style="--x:82.459%;--y:0.000%;--w:17.541%;--h:27.548%;--x2:0.000%;--y2:77.242%;--w2:38.567%;--h2:12.530%;--L:0.1224;--M:0.4694;--H:0.7143"><a href="textbook.html#CP" title="緊急時対応計画"><i aria-hidden="true"></i><b>CP</b><span>緊急時対応計画</span><small><em class="nL">6</em><em class="nM">23</em><em class="nH">35</em> / 49</small></a></li>
+<li style="--x:64.201%;--y:27.548%;--w:13.638%;--h:28.926%;--x2:0.000%;--y2:89.772%;--w2:38.567%;--h2:10.228%;--L:0.1750;--M:0.3250;--H:0.4500"><a href="textbook.html#IR" title="インシデント対応"><i aria-hidden="true"></i><b>IR</b><span>インシデント対応</span><small><em class="nL">7</em><em class="nM">13</em><em class="nH">18</em> / 40</small></a></li>
+<li style="--x:77.839%;--y:27.548%;--w:12.615%;--h:28.926%;--x2:38.567%;--y2:64.201%;--w2:34.969%;--h2:10.435%;--L:0.0000;--M:0.0000;--H:0.0000"><a href="textbook.html#PM" title="プログラム管理"><i aria-hidden="true"></i><b>PM</b><span>プログラム管理</span><small><em class="nL">0</em><em class="nM">0</em><em class="nH">0</em> / 37</small></a></li>
+<li style="--x:90.454%;--y:27.548%;--w:9.546%;--h:28.926%;--x2:73.537%;--y2:64.201%;--w2:26.463%;--h2:10.435%;--L:0.1429;--M:0.3214;--H:0.4286"><a href="textbook.html#MA" title="保守"><i aria-hidden="true"></i><b>MA</b><span>保守</span><small><em class="nL">4</em><em class="nM">9</em><em class="nH">12</em> / 28</small></a></li>
+<li style="--x:64.201%;--y:56.474%;--w:11.782%;--h:22.600%;--x2:38.567%;--y2:74.636%;--w2:31.898%;--h2:8.348%;--L:0.4074;--M:0.4444;--H:0.5185"><a href="textbook.html#SR" title="サプライチェーンリスク管理"><i aria-hidden="true"></i><b>SR</b><span>サプライチェーンリスク管理</span><small><em class="nL">11</em><em class="nM">12</em><em class="nH">14</em> / 27</small></a></li>
+<li style="--x:64.201%;--y:79.074%;--w:11.782%;--h:20.926%;--x2:70.465%;--y2:74.636%;--w2:29.535%;--h2:8.348%;--L:0.3200;--M:0.4000;--H:0.5600"><a href="textbook.html#CA" title="評価・認可・監視"><i aria-hidden="true"></i><b>CA</b><span>評価・認可・監視</span><small><em class="nL">8</em><em class="nM">10</em><em class="nH">14</em> / 25</small></a></li>
+<li style="--x:75.983%;--y:56.474%;--w:9.743%;--h:22.269%;--x2:38.567%;--y2:82.984%;--w2:24.921%;--h2:8.706%;--L:0.3636;--M:0.4545;--H:0.5000"><a href="textbook.html#RA" title="リスク評価"><i aria-hidden="true"></i><b>RA</b><span>リスク評価</span><small><em class="nL">8</em><em class="nM">10</em><em class="nH">11</em> / 22</small></a></li>
+<li style="--x:75.983%;--y:78.743%;--w:9.743%;--h:21.257%;--x2:38.567%;--y2:91.690%;--w2:24.921%;--h2:8.310%;--L:0.0000;--M:0.0000;--H:0.0000"><a href="textbook.html#PT" title="PII の処理と透明性"><i aria-hidden="true"></i><b>PT</b><span>PII の処理と透明性</span><small><em class="nL">0</em><em class="nM">0</em><em class="nH">0</em> / 21</small></a></li>
+<li style="--x:85.726%;--y:56.474%;--w:7.716%;--h:25.563%;--x2:63.488%;--y2:82.984%;--w2:19.736%;--h2:9.994%;--L:0.2000;--M:0.3500;--H:0.5000"><a href="textbook.html#MP" title="媒体の保護"><i aria-hidden="true"></i><b>MP</b><span>媒体の保護</span><small><em class="nL">4</em><em class="nM">7</em><em class="nH">10</em> / 20</small></a></li>
+<li style="--x:93.442%;--y:56.474%;--w:6.558%;--h:25.563%;--x2:83.224%;--y2:82.984%;--w2:16.776%;--h2:9.994%;--L:0.5294;--M:0.5294;--H:0.5882"><a href="textbook.html#PS" title="要員のセキュリティ"><i aria-hidden="true"></i><b>PS</b><span>要員のセキュリティ</span><small><em class="nL">9</em><em class="nM">9</em><em class="nH">10</em> / 17</small></a></li>
+<li style="--x:85.726%;--y:82.037%;--w:8.235%;--h:17.963%;--x2:63.488%;--y2:92.977%;--w2:21.064%;--h2:7.023%;--L:0.3333;--M:0.4000;--H:0.4000"><a href="textbook.html#AT" title="意識向上と訓練"><i aria-hidden="true"></i><b>AT</b><span>意識向上と訓練</span><small><em class="nL">5</em><em class="nM">6</em><em class="nH">6</em> / 15</small></a></li>
+<li style="--x:93.961%;--y:82.037%;--w:6.039%;--h:17.963%;--x2:84.553%;--y2:92.977%;--w2:15.447%;--h2:7.023%;--L:0.5455;--M:0.6364;--H:0.6364"><a href="textbook.html#PL" title="計画"><i aria-hidden="true"></i><b>PL</b><span>計画</span><small><em class="nL">6</em><em class="nM">7</em><em class="nH">7</em> / 11</small></a></li>
+</ul>
+<!-- map:end -->
+<p class="note">塗られていない統制が不要という意味ではありません。必要かどうかを、組織が調整の中で判断します。PM と PT は、Low・Moderate・High のどれにも入っていません。どちらにも、プライバシーベースラインに入る統制があります。<a href="diagrams.html">図解でベースラインを見る</a></p>
+<details><summary>20のファミリーを一覧で見る</summary><ul class="fams"><li><a href="textbook.html#AC"><span class="id">AC</span>アクセス制御<small>131</small></a></li><li><a href="textbook.html#AT"><span class="id">AT</span>意識向上と訓練<small>15</small></a></li><li><a href="textbook.html#AU"><span class="id">AU</span>監査と説明責任<small>56</small></a></li><li><a href="textbook.html#CA"><span class="id">CA</span>評価・認可・監視<small>25</small></a></li><li><a href="textbook.html#CM"><span class="id">CM</span>構成管理<small>56</small></a></li><li><a href="textbook.html#CP"><span class="id">CP</span>緊急時対応計画<small>49</small></a></li><li><a href="textbook.html#IA"><span class="id">IA</span>識別と認証<small>59</small></a></li><li><a href="textbook.html#IR"><span class="id">IR</span>インシデント対応<small>40</small></a></li><li><a href="textbook.html#MA"><span class="id">MA</span>保守<small>28</small></a></li><li><a href="textbook.html#MP"><span class="id">MP</span>媒体の保護<small>20</small></a></li><li><a href="textbook.html#PE"><span class="id">PE</span>物理的・環境的保護<small>51</small></a></li><li><a href="textbook.html#PL"><span class="id">PL</span>計画<small>11</small></a></li><li><a href="textbook.html#PM"><span class="id">PM</span>プログラム管理<small>37</small></a></li><li><a href="textbook.html#PS"><span class="id">PS</span>要員のセキュリティ<small>17</small></a></li><li><a href="textbook.html#PT"><span class="id">PT</span>PII の処理と透明性<small>21</small></a></li><li><a href="textbook.html#RA"><span class="id">RA</span>リスク評価<small>22</small></a></li><li><a href="textbook.html#SA"><span class="id">SA</span>システムとサービスの調達<small>108</small></a></li><li><a href="textbook.html#SC"><span class="id">SC</span>システムと通信の保護<small>139</small></a></li><li><a href="textbook.html#SI"><span class="id">SI</span>システムと情報の完全性<small>102</small></a></li><li><a href="textbook.html#SR"><span class="id">SR</span>サプライチェーンリスク管理<small>27</small></a></li></ul></details></section>
+
+<ul class="go">
+<li><a href="textbook.html"><b>教科書</b>基礎と20ファミリー。押さえる統制と、点検で聞くこと。</a></li>
+<li><a href="diagrams.html"><b>図解</b>統制の読み方、ベースライン、進め方、ほかの文書との関係。</a></li>
+<li><a href="controls.html"><b>統制の検索</b>番号、日本語、ベースラインで1,014件を絞り込む。</a></li>
+</ul>
 <dl class="facts">
 <div><dt>最新版（2025年8月27日）</dt><dd>Release 5.2.0</dd></div>
 <div><dt>ファミリー</dt><dd>20</dd></div>
 <div><dt>統制 300 と拡張 714</dt><dd>1,014</dd></div>
 <div><dt>廃止された番号</dt><dd>182</dd></div>
 </dl>
-<ul class="go">
-<li><a href="textbook.html"><b>教科書</b>基礎と20ファミリー。押さえる統制と、点検で聞くこと。</a></li>
-<li><a href="diagrams.html"><b>図解</b>統制の読み方、ベースライン、進め方、ほかの文書との関係。</a></li>
-<li><a href="controls.html"><b>統制の検索</b>番号、日本語、ベースラインで1,014件を絞り込む。</a></li>
-</ul>
-
-<section class="part" id="families"><h2>20のファミリー</h2>
-<p>統制は分野ごとに20のファミリーに分かれています。数字は、有効な統制と拡張の合計です。</p>
-<ul class="fams"><li><a href="textbook.html#AC"><span class="id">AC</span>アクセス制御<small>131</small></a></li><li><a href="textbook.html#AT"><span class="id">AT</span>意識向上と訓練<small>15</small></a></li><li><a href="textbook.html#AU"><span class="id">AU</span>監査と説明責任<small>56</small></a></li><li><a href="textbook.html#CA"><span class="id">CA</span>評価・認可・監視<small>25</small></a></li><li><a href="textbook.html#CM"><span class="id">CM</span>構成管理<small>56</small></a></li><li><a href="textbook.html#CP"><span class="id">CP</span>緊急時対応計画<small>49</small></a></li><li><a href="textbook.html#IA"><span class="id">IA</span>識別と認証<small>59</small></a></li><li><a href="textbook.html#IR"><span class="id">IR</span>インシデント対応<small>40</small></a></li><li><a href="textbook.html#MA"><span class="id">MA</span>保守<small>28</small></a></li><li><a href="textbook.html#MP"><span class="id">MP</span>媒体の保護<small>20</small></a></li><li><a href="textbook.html#PE"><span class="id">PE</span>物理的・環境的保護<small>51</small></a></li><li><a href="textbook.html#PL"><span class="id">PL</span>計画<small>11</small></a></li><li><a href="textbook.html#PM"><span class="id">PM</span>プログラム管理<small>37</small></a></li><li><a href="textbook.html#PS"><span class="id">PS</span>要員のセキュリティ<small>17</small></a></li><li><a href="textbook.html#PT"><span class="id">PT</span>PII の処理と透明性<small>21</small></a></li><li><a href="textbook.html#RA"><span class="id">RA</span>リスク評価<small>22</small></a></li><li><a href="textbook.html#SA"><span class="id">SA</span>システムとサービスの調達<small>108</small></a></li><li><a href="textbook.html#SC"><span class="id">SC</span>システムと通信の保護<small>139</small></a></li><li><a href="textbook.html#SI"><span class="id">SI</span>システムと情報の完全性<small>102</small></a></li><li><a href="textbook.html#SR"><span class="id">SR</span>サプライチェーンリスク管理<small>27</small></a></li></ul></section>
 
 <section class="part" id="docs"><h2>三つの文書で一組</h2>
 <div class="scroll"><table class="rows"><thead><tr><th scope="col">文書</th><th scope="col">役割</th><th scope="col">最新の状況</th></tr></thead><tbody>

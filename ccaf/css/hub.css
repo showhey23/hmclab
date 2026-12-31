@@ -1,72 +1,91 @@
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.75;min-height:100vh;
-background:radial-gradient(1200px 680px at 80% -10%,rgba(224,138,104,.10),transparent 60%),
-radial-gradient(1000px 640px at -8% 10%,rgba(217,189,132,.07),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 40%);
-background-attachment:fixed;-webkit-font-smoothing:antialiased}
-.wrap{max-width:940px;margin:0 auto;padding:64px 22px 100px}
-.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink3);text-decoration:none;
-border:1px solid var(--line2);border-radius:999px;padding:6px 13px;margin-bottom:22px;transition:color var(--t) var(--ease),border-color var(--t) var(--ease)}
-.back:hover{color:var(--ink);border-color:var(--line2)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--clay);text-transform:uppercase;margin-bottom:16px}
-h1{font-size:clamp(28px,5vw,42px);font-weight:900;line-height:1.2;margin:0}
-h1 .en{display:block;font-family:var(--mono);font-weight:500;font-size:13.5px;letter-spacing:.14em;color:var(--ink3);margin-top:12px}
-.lead{color:var(--ink2);font-size:15.5px;max-width:74ch;margin:18px 0 14px}
+/* Claude 認定資格の入口。cream（使う人）と墨（作る人）の2面が、選んだ側へ広がる構図。 */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+[hidden]{display:none!important}
+.js{display:none}
+.bar{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;padding:18px clamp(18px,4vw,56px);font-size:15px}
+.bar a{color:var(--ink2);text-decoration:none;padding:6px 0}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.bar nav a{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.bar a:hover{color:var(--clay)}
+.src{font:500 12px/1.5 var(--mono);padding:1px 6px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.src.pe{color:var(--ok);background:var(--ok-d)}
+a.src:hover{text-decoration:underline}
+.foot{margin-top:72px;border-top:1px solid var(--line);padding:24px clamp(18px,4vw,56px) 52px;font-size:14px;color:var(--ink3)}
+.foot a{color:var(--clay);text-underline-offset:3px}
+.foot a::after{content:"↗";font-size:10px;margin-left:2px}
+.foot code{font-family:var(--mono);font-size:13px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 48px;align-items:end;padding:10px clamp(18px,4vw,56px) 24px}
+.top h1{font-size:clamp(34px,4.6vw,58px);line-height:1.2}
+.top p{color:var(--ink2);max-width:36em}
+.view fieldset{border:0;margin:0;padding:0 clamp(18px,4vw,56px) 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.view legend{float:left;padding:0;margin-right:auto;font:600 20px/1.5 var(--serif)}
+.view legend span{font:14px var(--sans);color:var(--ink3)}
+.view label{position:relative;cursor:pointer}
+.view input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.view label span{display:flex;align-items:center;min-height:46px;padding:0 22px;border:1.5px solid var(--line2);border-radius:6px;font-weight:500}
+.view label:hover span{border-color:var(--ink)}
+.view input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view input:focus-visible+span{outline:3px solid var(--clay);outline-offset:3px}
 
-/* —— 試験分割の告知 —— */
-.split{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
-border-left:3px solid var(--sand);border-radius:12px;padding:16px 18px;margin:22px 0 38px}
-.split .ic{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--sand-d);
-border:1px solid rgba(217,189,132,.4);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sand)}
-.split p{margin:0;font-size:13.5px;color:var(--ink2)}
-.split b{color:var(--ink)}
+.split{--info:min(348px,32vw);container-type:inline-size;display:grid;grid-template-columns:calc(100% - var(--info)) var(--info);transition:grid-template-columns 520ms var(--ease);border-block:1px solid var(--line2)}
+.view:has(#vm:checked) .split{grid-template-columns:var(--info) calc(100% - var(--info))}
+.side{display:flex;overflow:hidden;min-width:0}
+.use{background:var(--ink);color:var(--bg);--s:color-mix(in srgb,var(--bg) 74%,var(--ink));--r:color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.make{background:var(--card);justify-content:flex-end;--s:var(--ink3);--r:var(--line2)}
+.info{flex:0 0 var(--info);padding:32px clamp(18px,2.8vw,40px) 36px;display:flex;flex-direction:column}
+.job{flex:0 0 calc(100cqw - 2*var(--info));padding:32px clamp(18px,3vw,48px) 36px;transition:visibility 0s 520ms}
+.use .job{border-left:1px solid var(--r)}.make .job{border-right:1px solid var(--r)}
+.view:has(#vu:checked) .make .job,.view:has(#vm:checked) .use .job{visibility:hidden}
+.view:has(#vu:checked) .use .job,.view:has(#vm:checked) .make .job{transition-delay:0s}
+.role{font-size:15px;color:var(--s)}
+.info h2{font-size:clamp(32px,3.6vw,46px);line-height:1.2}
+.full{font-size:14px;line-height:1.6;color:var(--s);margin-top:4px}
+.who{font-size:15px;line-height:1.75;margin-top:14px}
+.info dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:4px 10px;margin:16px 0 20px;font-size:15px}
+.info dt{color:var(--s)}
+.go{margin-top:auto;align-self:start;font:600 18px/1.5 var(--serif);color:inherit;text-underline-offset:6px}
+.use .go:hover{color:color-mix(in srgb,var(--clay) 52%,var(--bg))}.make .go:hover{color:var(--clay)}
+.use :focus-visible{outline-color:color-mix(in srgb,var(--clay) 52%,var(--bg))}
+.job ol{height:100%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}
+.job li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--r);padding:12px 0}
+.job li:first-child{border-top:0}
+.job h3{font:600 24px/1.3 var(--serif)}
+.job p{font-size:17px;line-height:1.75;max-width:32em}
+.use .src.pe{color:color-mix(in srgb,var(--ok) 38%,var(--bg));background:color-mix(in srgb,var(--ok) 25%,var(--ink))}
+.apart{padding:18px clamp(18px,4vw,56px) 0;font-size:15px;color:var(--ink2);max-width:78em}
+.apart b{color:var(--ink)}
 
-/* —— トラックカード —— */
-.tracks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.tk{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);
-border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--sh-1),var(--hl-top);
-transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t) var(--ease)}
-.tk:hover{transform:translateY(-2px);box-shadow:var(--sh-3)}
-.tk.ao:hover{border-color:rgba(217,189,132,.45)}
-.tk.ar:hover{border-color:rgba(224,138,104,.45)}
-.tk .code{font-family:var(--mono);font-size:11px;letter-spacing:.16em;padding:4px 9px;border-radius:6px;
-align-self:flex-start;margin-bottom:14px}
-.tk.ao .code{background:var(--sand-d);border:1px solid rgba(217,189,132,.4);color:var(--sand)}
-.tk.ar .code{background:var(--clay-d);border:1px solid rgba(224,138,104,.4);color:var(--clay)}
-.tk h2{font-size:22px;font-weight:900;margin:0 0 4px;line-height:1.3}
-.tk .full{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.04em;margin-bottom:14px}
-.tk .who{font-size:13px;color:var(--ink2);margin:0 0 16px;flex:1}
-.tk .who b{color:var(--ink)}
-.tk dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 18px;font-size:12.5px}
-.tk dt{color:var(--ink4);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding-top:1px}
-.tk dd{margin:0;color:var(--ink2)}
-.tk dd b{color:var(--ink)}
-.tk .go{font-size:13.5px;font-weight:700}
-.tk.ao .go{color:var(--sand)}
-.tk.ar .go{color:var(--clay)}
-.tk.soon{opacity:.72}
-.tk .wip{font-size:11.5px;font-family:var(--mono);letter-spacing:.08em;color:var(--ink4);
-border:1px dashed var(--line2);border-radius:6px;padding:3px 8px;align-self:flex-start}
+/* —— 表 —— */
+.wrap{max-width:1300px;padding:0 clamp(18px,4vw,56px)}
+.cmp{margin-top:68px}
+.cmp h2{font-size:clamp(22px,2.6vw,32px)}
+.cmp .sub{font-size:15px;color:var(--ink2);margin:6px 0 16px}
+.cmp a{color:var(--clay);text-underline-offset:3px}
+.tbl{overflow-x:auto;border-block:1.5px solid var(--line2)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;font-size:14px;color:var(--ink3);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{min-width:7em}
+td:nth-child(4),td:nth-child(5){white-space:nowrap}
 
-/* —— 比較表 —— */
-.cmp{margin-top:52px}
-.cmp h3{font-size:15px;font-weight:800;margin:0 0 4px}
-.cmp .sub{font-size:12.5px;color:var(--ink3);margin:0 0 16px}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}
-th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
-thead th{background:var(--card2);color:var(--ink3);font-family:var(--mono);font-size:11px;
-letter-spacing:.1em;text-transform:uppercase;font-weight:500}
-tbody tr:last-child td{border-bottom:none}
-td:first-child{color:var(--ink3);white-space:nowrap}
-td b{color:var(--ink)}
-.src{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--clay);
-border:1px solid rgba(224,138,104,.32);border-radius:4px;padding:1px 5px;margin-left:6px;white-space:nowrap}
-
-.foot{margin-top:46px;font-size:12px;color:var(--ink4);border-top:1px solid var(--line);padding-top:20px;line-height:1.75}
-.foot a{color:var(--ink3)}
-@media(max-width:700px){.tracks{grid-template-columns:1fr}.wrap{padding:44px 16px 80px}}
-
-/* —— 出典リンク —— */
-.cmp .sub a,.foot a{color:var(--clay);text-decoration:none;border-bottom:1px solid rgba(224,138,104,.32)}
-.cmp .sub a:hover,.foot a:hover{color:#eaa88d;border-bottom-color:var(--clay)}
-.cmp .sub a::after,.foot a::after{content:"↗";font-size:9px;margin-left:2px;opacity:.6}
+@media(max-width:820px){
+  .top{grid-template-columns:minmax(0,1fr);padding-top:2px}
+  .view legend{float:none;margin-bottom:10px}
+  .view fieldset{display:grid;grid-template-columns:1fr 1fr}
+  .view label span{justify-content:center;padding:0 8px;font-size:15px}
+  .split,.view:has(#vm:checked) .split{display:block}
+  .side{display:block}
+  .job{padding-top:0;border:0!important}
+  .view:has(#vu:checked) .make .job,.view:has(#vm:checked) .use .job{display:none}
+  .make{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .info{padding:26px 18px 24px}
+  .job li{grid-template-columns:4em minmax(0,1fr);align-items:start;border-top:1px solid var(--r)!important}
+  .job h3{font-size:20px}.job p{font-size:16px}
+  .job ol{height:auto;display:block}
+  .cmp{margin-top:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
