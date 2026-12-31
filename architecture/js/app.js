@@ -211,7 +211,7 @@
     const a = Object.values(s.items || {}), d = a.filter(isDoc).length;
     return a.length ? `項目 ${a.length}：一次文書の根拠があるもの ${d}、本教材の設計だけのもの ${a.length - d}` : '';
   }
-  const titleBlock = s => `<dl class="tb"><div><dt>図番</dt><dd>${esc(s.no)}</dd></div><div class="wide"><dt>図の題</dt><dd>${esc(s.short || s.title)}</dd></div><div class="wide"><dt>根拠の内訳</dt><dd>${counts(s)}</dd></div><div><dt>確認日</dt><dd>2026-12-31</dd></div></dl>`;
+  const titleBlock = s => `<dl class="tb"><div><dt>図番</dt><dd>${esc(s.no)}</dd></div><div class="wide"><dt>図の題</dt><dd>${esc(s.short || s.title)}</dd></div><div class="wide"><dt>根拠の内訳</dt><dd>${counts(s)}</dd></div><div><dt>確認日</dt><dd>${esc(s.checked || '2026-12-31')}</dd></div></dl>`;
 
   function numbered(s) {
     const ks = order(s).filter(k => s.items[k].n);

@@ -479,6 +479,8 @@ ARCH.sheet({
     'cis-aws': cisDoc('Amazon Web Services Foundations Benchmark', 'v7.1.0（2026年10月2日）', 'amazon_web_services', 'AWS '),
     'cis-az': cisDoc('Microsoft Azure Foundations Benchmark', 'v7.0.0（2026年10月30日）', 'azure', 'Azure '),
     'cis-k8s': cisDoc('Kubernetes Benchmark', 'v2.1.0（2026年9月30日）', 'kubernetes', '自前で作る Kubernetes '),
+    'cis-gke': { ...cisDoc('Google Kubernetes Engine (GKE) Benchmark', 'v2.1.0（2026年12月1日）', 'kubernetes', 'Google GKE '), checked: '2027-01-01' },
+    'cis-gkeap': { ...cisDoc('Google Kubernetes Engine (GKE) Autopilot Benchmark', 'v2.1.0（2026年12月1日）', 'kubernetes', 'Google GKE Autopilot '), checked: '2027-01-01' },
     'cis-m365': { ...cisDoc('Microsoft 365 Foundations Benchmark', 'v8.0.0（2026年12月18日）', 'microsoft_365', 'Microsoft 365 ', '番号とページは 8.0.0 のものです。7.0.0 とは、番号・ページ・Level が違う項目があります。'), checked: '2027-01-01' },
     'cis-win': cisDoc('Microsoft Windows Server 2022 Benchmark', 'v5.1.1（2026年11月3日）', 'microsoft_windows_server', 'Windows Server 2022 ', '公式の一覧には 5.1.0 と載っています。番号とページは 5.1.1 のものです。')
   });
@@ -2450,7 +2452,7 @@ ARCH.sheet({
   });
 
   ARCH.sheet({
-    id: 'cloud-check', page: 'foundation', chapter: 'common', no: 'A-22',
+    id: 'cloud-check', page: 'foundation', chapter: 'common', no: 'A-22', checked: '2027-01-01',
     title: 'クラウドの点検は、基準の版を書くところから', short: 'クラウドの点検',
     lead: '「基準に準拠しています」という報告は、{{ver|どの版か}}が書かれていなければ比べられません。点検の道具の名前は変わりますが、確かめる順番は変わりません。',
     overview: {
@@ -2477,6 +2479,8 @@ ARCH.sheet({
         basis: [
           D('cis-aws', '「Apply the Correct Version of a Benchmark」の項（PDF 8ページ。PDF は登録して入手）', '合わない基準で測ると、結果が正しくならないとします。最新の版を使うよう勧め、変化の速いクラウドでは特に大切だとします。', 'should', '名前だけでなく、版まで書く理由です。'),
           D('cis-k8s', '製品別のページにある、版の一覧', 'Kubernetes の基準のほかに、EKS・AKS・GKE の形態ごとの基準が並んでいます。', 'info', '提供元が管理の側を動かす形態では、その形態の基準を選びます。'),
+          D('cis-gke', '「Target Technology Details」の項（PDF 9ページ。PDF は登録して入手）', 'この基準は、GKE の利用者が変えられる統制だけを含むとします。利用者が監査も変更もできない項目は、提供元の文書を見るよう案内しています。', 'info', '提供元が持つ部分は、この基準の点数に出ません。提供元の説明で、別に確かめます。'),
+          D('cis-gkeap', '「Recommendations」の項の冒頭（PDF 15ページ。PDF は登録して入手）', 'Autopilot では、利用者がノード・コンテナ・Pod を守る責任を持ち、この基準はそこを扱うとします。コントロールプレーンとワーカーノードの節は、この版の時点で、初めからの設定のほかに足す推奨はないと判断しています。', 'info', '同じ提供元でも、形態が違えば確かめる項目が変わります。'),
           { open: '公式の配布のページと、本文を読んだ版が1つ食い違います。Windows Server 2022 は、配布のページが 5.1.0、読んだ本文が 5.1.1 です。食い違いの理由は確かめられていません。使う日に、一覧で確かめてください。', url: 'https://www.cisecurity.org/cis-benchmarks', urlName: 'CIS Benchmarks の一覧' }
         ],
         alts: [{ opt: '点検の道具の、提供元の基準を使う', why: '設定が要らず、すぐ始められます。最初の3か月はこれで十分です。クラウドをまたいで比べるときに、共通の基準へ移ります。' }], risk: '版を上げた月は、点数が下がります。上げる前の版でも測り、差を説明します。' },
@@ -2502,7 +2506,7 @@ ARCH.sheet({
     body: [
       { h: '2027年1月1日に確かめた、基準の版' },
       { table: { caption: 'CIS Benchmarks の版（公式の一覧と、本文を読んだ版）', cols: ['対象', '一覧の最新', '本文を読んだ版'], rows: [
-        ['AWS Foundations', '7.1.0', '7.1.0（2026年10月2日）'], ['Microsoft Azure Foundations', '7.0.0', '7.0.0（2026年10月30日）'], ['Google Cloud Platform Foundation', '5.0.1', '読んでいない'], ['Kubernetes（自前で構築）', '2.1.0', '2.1.0（2026年9月30日）'], ['Amazon EKS ／ EKS Auto Mode', '2.1.0 ／ 1.1.0', '読んでいない'], ['Azure AKS ／ AKS Automatic', '2.1.0 ／ 1.0.0', '読んでいない'], ['Google GKE ／ GKE Autopilot', '2.1.0 ／ 2.1.0', '読んでいない'],
+        ['AWS Foundations', '7.1.0', '7.1.0（2026年10月2日）'], ['Microsoft Azure Foundations', '7.0.0', '7.0.0（2026年10月30日）'], ['Google Cloud Platform Foundation', '5.0.1', '5.0.1（2026年10月28日）'], ['Kubernetes（自前で構築）', '2.1.0', '2.1.0（2026年9月30日）'], ['Amazon EKS ／ EKS Auto Mode', '2.1.0 ／ 1.1.0', '2.1.0（2026年10月31日） ／ 1.1.0（2026年10月31日）'], ['Azure AKS ／ AKS Automatic', '2.1.0 ／ 1.0.0', '2.1.0（2026年9月30日） ／ 1.0.0（2026年9月30日）'], ['Google GKE ／ GKE Autopilot', '2.1.0 ／ 2.1.0', '2.1.0（2026年12月1日） ／ 2.1.0（2026年12月1日）'],
         ['Microsoft 365 Foundations', '8.0.0', '8.0.0（2026年12月18日）'], ['Microsoft Windows Server 2022', '5.1.0', '5.1.1（2026年11月3日）']
       ] } },
       { h: '構成の良し悪しを、資料で見分ける' },

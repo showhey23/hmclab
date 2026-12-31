@@ -5,7 +5,7 @@
 - 表は `node architecture/scripts/sources.js` で、データから作り直す。印の間は手で直さない。ほかの文は手で書く。
 
 <!-- 自動:数 -->
-図面 145 枚と、事業の概要 14 件。根拠の行は 2473 件で、一次文書が 2142 件、本教材の設計が 312 件、未確認が 19 件。引いた文書は 304 件。
+図面 145 枚と、事業の概要 14 件。根拠の行は 2475 件で、一次文書が 2144 件、本教材の設計が 312 件、未確認が 19 件。引いた文書は 306 件。
 <!-- /自動 -->
 
 ## 1. 根拠にした文書
@@ -53,7 +53,7 @@
 | AWS CloudTrail「Logging data events」 (`aws-ct-data`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 | 1 |  | 2026-12-31 | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html |
 | EPSS（悪用される確率の推定） (`epss`) | FIRST、毎日更新（2026年12月31日に確認） | 更新が続く | だれでも使える公開のデータです。 |  | 1 | 1 |  | 2026-12-31 | https://www.first.org/epss/ |
 
-### 共通の構成だけで使う文書（49件）
+### 共通の構成だけで使う文書（51件）
 
 | 文書 | 版 | 状態 | 向き先と強さ | 全体図 | 共通 | 機能 | 事業 | 確認日 | URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -95,6 +95,8 @@
 | Azure「Private endpoint」 (`az-pe`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Azure と Microsoft Entra を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview |
 | Azure「What is Azure Policy?」 (`az-pol`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Azure と Microsoft Entra を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/governance/policy/overview |
 | Azure Monitor「Resource logs」 (`az-res`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Azure と Microsoft Entra を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/azure-monitor/logs/resource-logs |
+| CIS Google Kubernetes Engine (GKE) Benchmark (`cis-gke`) | v2.1.0（2026年12月1日）。リンク先は製品別の案内のページです。登録して PDF を入手し、書いてあるページを開きます。Level 1 は使い勝手への影響を抑えた基本、Level 2 は安全をより重く見る環境に向けた上乗せです。 | 確定 | Google GKE を使う組織に向けた、任意の設定の基準です。守る義務はありません。 |  | 1 |  |  | 2027-01-01 | https://www.cisecurity.org/benchmark/kubernetes |
+| CIS Google Kubernetes Engine (GKE) Autopilot Benchmark (`cis-gkeap`) | v2.1.0（2026年12月1日）。リンク先は製品別の案内のページです。登録して PDF を入手し、書いてあるページを開きます。Level 1 は使い勝手への影響を抑えた基本、Level 2 は安全をより重く見る環境に向けた上乗せです。 | 確定 | Google GKE Autopilot を使う組織に向けた、任意の設定の基準です。守る義務はありません。 |  | 1 |  |  | 2027-01-01 | https://www.cisecurity.org/benchmark/kubernetes |
 | Google Cloud「Organization Policy」 (`gc-op`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Google Cloud を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.cloud.google.com/organization-policy/overview |
 | Google Cloud「Organization structure」（企業向けの基盤の設計図） (`gc-org`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Google Cloud を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.cloud.google.com/architecture/blueprints/security-foundations/organization-structure |
 | Google Cloud「Security Command Center の段階」 (`gc-scc`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Google Cloud を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.cloud.google.com/security-command-center/docs/service-tiers |
@@ -414,7 +416,7 @@
 | 文書や内容 | 理由 | 画面での扱い |
 |---|---|---|
 | F-22・F-21 の表にない国（中国・米国など）の法令、各国の政令や規則、EU 加盟国の国内法、業種ごとの決まり、マレーシアの漏えいの報告 | 本文を読んでいない。表にある国のうち、タイとベトナムは公式ではない英訳、マレーシアは法律ではなく当局の指針で読んだ。シンガポールとフィリピンは一部の条だけを読んだ | F-22 に移転の条件（8つ）、F-21 に報告の期限（7つ）、F-65 に働く人の見張りを書き、残りを「未確認」とした |
-| CIS Benchmarks のうち、Google Cloud、EKS・AKS・GKE の各版 | AWS 7.1.0・Azure 7.0.0・Kubernetes 2.1.0・Microsoft 365 8.0.0（2027-01-01 に 7.0.0 から読み直し、引いた10項目の番号・ページ・Level を直した）・Windows Server 2022 5.1.1 は本文を読んだ。ほかは読んでいない。Windows Server 2022 は、公式の一覧に 5.1.0 と載っていて、食い違いの理由は確かめられなかった | 読んだ版だけを、番号・PDF のページ・短い要旨で引いた。題名の一覧・手順・設定値の表は載せない。PDF は再配布できないため、製品別の案内のページへリンクした。版の差は A-22 に書いた |
+| CIS Benchmarks のうち、Google Cloud、EKS・AKS・GKE の各版の推奨項目 | AWS 7.1.0・Azure 7.0.0・Kubernetes 2.1.0・Microsoft 365 8.0.0（2027-01-01 に 7.0.0 から読み直し、引いた10項目の番号・ページ・Level を直した）・Windows Server 2022 5.1.1 は本文を読んだ。Google Cloud Platform Foundation 5.0.1・EKS 2.1.0・EKS Auto Mode 1.1.0・AKS 2.1.0・AKS Automatic 1.0.0・GKE 2.1.0・GKE Autopilot 2.1.0 は、2027-01-01 に表紙・概要・適用の範囲の節を読んだ。推奨項目は引いていない。Windows Server 2022 は、公式の一覧に 5.1.0 と載っていて、食い違いの理由は確かめられなかった | 推奨項目は、本文を読んだ版のうち AWS・Azure・Kubernetes・Microsoft 365・Windows Server から、番号・PDF のページ・短い要旨で引いた。GKE と GKE Autopilot は、基準が扱う範囲の記述だけを引いた。題名の一覧・手順・設定値の表は載せない。PDF は再配布できないため、製品別の案内のページへリンクした。版の差は A-22 に書いた |
 | Databricks の目録と AWS の目録の間で、行と列の制限が引き継がれるか | Databricks の公式のページには、Unity Catalog の側で制限をかけられるとあるが、引き継ぎは書かれていない | F-70 で、両方で制限をかけ、つなぐ前に試すよう書いた |
 | 電力制御システム・スマートメーターのガイドライン（JESC Z0004・Z0003） | 本文は有償で、読んでいない。公式の説明のページは読んだ | 承認日と改定の要点だけを書いた |
 | FISC の安全対策基準（第14版） | 有償で、読んでいない | 版と販売のページだけを書いた |
