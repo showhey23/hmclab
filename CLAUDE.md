@@ -15,4 +15,12 @@
 - `ccaf/` の事実には出典 ID を付け、`ccaf/SOURCES.md` に登録する。試験の正解は試験ガイドが決める。二次情報を事実の根拠にしない。
 - 本試験の設問は載せない。
 - リンクはすべて相対パスにする。
-- CISSP と SP 800-53 は載せない。AAISM は最新シラバスで作り直すまで準備中のページだけを置く。
+- CISSP は載せない。
+- AAISM は現行の試験要綱（2027-05-17 まで有効）に対応している。ISACA が新しい要綱を公開したら `aaism/` を見直す。教科書の節の id（`d1-1a`〜`d3-3e`）はクイズの解説から参照しているので、変えるときは `aaism/js/quiz.js` も直す。
+- MITRE は ATT&CK Enterprise v20.2。版を上げる手順は `mitre/ARCHITECTURE.md` と `mitre/scripts/`。
+- SP 800-53 の `controls.json` は `sp800-53/scripts/build-controls.py` で NIST の公式データから作る。手で編集しない。
+- Agentic SecOps は「組織・アーキテクチャ・プロセス」の3部構成。公的な文書の内容と、教材独自の案を印で区別する。
+- `cloud-security/index.html` は PC 幅（901px 以上）で全体を `zoom:.8` にしている。
+- `architecture/` は、図・決めたこと・考察・原文の要旨と解釈・ほかの選択肢・残るリスクを必ず並べて見せる。書き方の規則は `architecture/README.md`、出典は `architecture/SOURCES.md`。データを変えたら `scripts/icons.py`、`scripts/sources.js`、`scripts/check.py` の順に動かす（`check.py` は1ページずつ。同時に動かすと時間切れになる）。
+- 特定の企業名は書かない。事業は一般名（金融、宇宙など）で書く。
+- 保存した一次資料は `private/input/sources/` に置く（公開しない）。

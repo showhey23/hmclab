@@ -1,0 +1,485 @@
+/* arch.css — 図面台。左に図面、右に根拠の欄。色は ../../assets/base.css のトークンだけを使う */
+:root{--barh:50px;--pw:372px}
+html{scroll-padding-top:calc(var(--barh) + 12px)}
+body{margin:0;color:var(--ink);font:15.5px/1.8 var(--sans);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+i{font-style:normal}
+a,button,select,[tabindex]{outline-offset:2px}
+:focus-visible{outline:2px solid var(--clay)}
+h1:focus,h2:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--clay);color:var(--bg);padding:8px 14px}
+.skip:focus{left:0}
+.nojs{padding:20px;color:var(--ng)}
+
+/* —— 上の帯 —— */
+.bar{position:sticky;top:0;z-index:20;height:var(--barh);display:flex;align-items:stretch;gap:18px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line2)}
+.bar a{display:flex;align-items:center;color:var(--ink2);text-decoration:none;font-size:14px;white-space:nowrap}
+.bar a:hover{color:var(--ink)}
+.bar .name{color:var(--ink);font-weight:700}
+.bar nav{display:flex;margin-left:auto}
+.bar nav a{padding:0 14px;border-bottom:2px solid transparent;border-top:2px solid transparent}
+.bar nav a[aria-current]{color:var(--ink);border-bottom-color:var(--clay)}
+
+/* —— 図面の束（章と図面の切り替え） —— */
+#strip{border-bottom:1px solid var(--line);background:var(--bg2);padding:0 20px}
+#strip ul{display:flex;overflow-x:auto;scrollbar-width:thin}
+#strip a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink3);font-size:13.5px;line-height:1.5;padding:9px 14px}
+#strip a:hover{color:var(--ink)}
+#strip .chs li:first-child a,#strip .shs li:first-child a{padding-left:0}
+#strip .chs a[aria-current]{color:var(--ink);font-weight:700}
+#strip .shs{border-top:1px solid var(--line)}
+#strip .shs a{font-size:13px;padding-block:7px}
+#strip .shs b{font-weight:400;font-variant-numeric:tabular-nums;color:var(--ink3)}
+#strip .shs a[aria-current],#strip .shs a[aria-current] b{color:var(--clay)}
+.pick1{display:none}
+
+/* —— 台 —— */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);align-items:start}
+#main{padding:20px 18px 60px 20px;min-width:0;max-width:1240px;width:100%;margin:0 auto}
+.sh h1{font-size:27px;line-height:1.4;text-wrap:balance}
+.home .sh h1{font-size:28px}
+.home .sh p{margin:2px 0 10px}
+.sh p{color:var(--ink2);margin:6px 0 16px;max-width:52em}
+
+/* —— 図面 —— */
+.draw{min-width:0}
+.canvas{overflow:auto;scrollbar-width:thin;background:var(--bg2)}
+.fig{display:block;height:auto;margin:0 auto;font-family:"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;user-select:text}
+.fig .frame rect{fill:none;stroke:var(--line2)}
+.fig .frame path{stroke:var(--line2);fill:none}
+.fig .frame text{font-size:9.5px;fill:var(--ink3);text-anchor:middle}
+.zone .zr{fill:var(--stone-d);stroke:var(--line)}
+.zone.central .zr{fill:var(--clay-d)}
+.zone.inner .zr{fill:var(--bg2);stroke:var(--line2)}
+.zone.dash .zr{fill:none;stroke:var(--stone);stroke-dasharray:5 4}
+.zone .zt{font-size:13px;font-weight:700;fill:var(--ink2)}
+.zone.central .zt{fill:var(--clay)}
+.node .nr{fill:var(--card);stroke:var(--ink4);stroke-width:1}
+.node.central .nr{stroke:var(--clay)}
+.node.add .nr{stroke:var(--clay);stroke-width:2.4;fill:var(--card2)}
+.node.change .nr{stroke:var(--sand);stroke-width:2;stroke-dasharray:7 4}
+.node.keep .nr{stroke:var(--ok);stroke-width:2}
+.node.dash .nr{stroke:var(--stone);stroke-dasharray:5 4;fill:none}
+.node.base .nr{stroke:var(--line2);fill:var(--bg2)}
+.node.base .nt{fill:var(--ink3);font-weight:400}.node.base .ns,.node.base .tt{fill:var(--ink3)}
+.node .nt{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.node .ns{font-size:12.3px;fill:var(--ink2)}
+.node .tr{fill:var(--raise)}
+.node .tt{font-size:11.8px;fill:var(--ink)}
+.node .fr{fill:var(--sand)}.node.keep .fr{fill:var(--ok)}.node.add .fr{fill:var(--ok)}
+.node .ft{font-size:11.5px;font-weight:700;fill:var(--bg)}
+.edge .ln{fill:none;stroke:var(--stone);stroke-width:1.3}
+.edge.data .ln{stroke:var(--ink);stroke-width:2}
+.edge.mgmt .ln{stroke-dasharray:6 4}
+.edge.radio .ln{stroke:var(--clay);stroke-width:2;stroke-dasharray:2 4}
+.edge.oneway .ln{stroke:var(--sand);stroke-width:2}
+.edge .hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke}
+.mk path{stroke:var(--stone);stroke-width:1.8}.mk.data path{stroke:var(--ink)}.mk.radio path{stroke:var(--clay)}.mk.oneway path{stroke:var(--sand)}
+.lab{pointer-events:none}
+.lab .lb{fill:var(--bg2)}
+.lab .lt{font-size:11.8px;fill:var(--ink2)}
+/* 渡すものの種類。色と形の両方で分ける */
+.dt-biz{--dt:var(--ink)}.dt-id{--dt:var(--clay)}.dt-ctl{--dt:var(--ok)}.dt-log{--dt:var(--stone)}.dt-info{--dt:var(--sand)}
+.gp,.gl path{fill:var(--dt)}
+.gl{flex:none}
+.lab[class*=dt-] .lt,.mlab .mlt{fill:var(--dt)}
+.ic{fill:var(--ink2);flex:none}.node.central .ic,.zone.central .ic{fill:var(--clay)}.node.base .ic{fill:var(--ink3)}
+img.cic{flex:none;display:block}
+.fig .free{font-size:12.3px;fill:var(--ink2)}
+.bal circle,.bal rect{fill:var(--bg);stroke:var(--ok);stroke-width:1.6}
+.bal.own rect{stroke:var(--sand)}
+.bal text{font-size:12px;font-weight:700;fill:var(--ink)}
+.fig .pick{cursor:pointer;outline:none}
+.pick:hover>.nr,.pick:hover>.zr{stroke:var(--ink)}
+.pick:hover>.ln{stroke:var(--clay)}
+.pick:focus-visible>.nr,.pick:focus-visible>.zr{stroke:var(--ink);stroke-width:3}
+.pick:focus-visible>.ln{stroke-width:4}
+/* 選んだ項目。色だけに頼らず、太さと番号の塗りでも示す */
+.node.on .nr,.node.lit .nr{fill:var(--raise);stroke:var(--clay);stroke-width:3;stroke-dasharray:none}
+.zone.on>.zr,.zone.lit>.zr{stroke:var(--clay);stroke-width:2.5}
+.edge.on .ln{stroke:var(--clay);stroke-width:3.2}
+.on>.bal circle,.on>.bal rect{fill:var(--clay);stroke:var(--clay)}
+.on>.bal text{fill:var(--bg)}
+/* 入口：関わらない部品を下げる */
+.fig.filter .node:not(.keepon) .nr{stroke:var(--line2);fill:var(--bg2)}
+.fig.filter .node:not(.keepon) .nt,.fig.filter .node:not(.keepon) .ns{fill:var(--ink3);font-weight:400}
+.fig.filter .node:not(.keepon) .tr{fill:var(--card)}
+.fig.filter .node:not(.keepon) .tt{fill:var(--ink3)}
+.fig.filter .node.keepon .nr{fill:var(--raise);stroke:var(--clay);stroke-width:3}
+.fig.filter .bal{opacity:0}
+.fig.filter .edge .ln{stroke:var(--ink4);stroke-width:1}
+
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;padding:9px 14px;font-size:12.5px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line2);border-top:0}
+.legend li{display:flex;align-items:center;gap:7px}
+.lgl{width:36px;height:10px;flex:none}
+.lgb{width:22px;height:14px;border:2px solid var(--clay);flex:none}.lgb.change{border:2px dashed var(--sand)}.lgb.keep{border-color:var(--ok)}
+.lgn{display:inline-grid;place-items:center;flex:none;width:21px;height:21px;border:1.6px solid var(--ok);border-radius:50%;font:700 12px/1 var(--sans);color:var(--ink);background:var(--bg)}
+.lgn.own{border-color:var(--sand);border-radius:4px}
+.on>.lgn,.on>b>.lgn{background:var(--clay);border-color:var(--clay);color:var(--bg)}
+.fnote{font-size:13px;color:var(--ink3);line-height:1.7;margin:8px 0 0;max-width:62em}
+
+/* 表題欄 */
+.tb{display:flex;flex-wrap:wrap;border:1px solid var(--line2);margin:10px 0 0;font-size:13px;line-height:1.5}
+.tb div{padding:6px 12px;border-right:1px solid var(--line2);flex:none}
+.tb .wide{flex:1 1 auto}
+.tb div:last-child{border-right:0}
+.tb dt{font-size:12px;color:var(--ink3)}
+.tb dd{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 見せ方の切り替え（狭い画面だけ） */
+.stackbox,.defbox{display:none}
+.tools{display:none}
+.tools.has{display:flex;margin-bottom:8px}
+.tools.has [data-v=stack],.tools .n,.tools.has .zoom{display:none}
+.draw[data-view=defs]>.canvas,.draw[data-view=defs]>.legend{display:none}
+.draw[data-view=defs]>.defbox{display:block}
+/* 手順の図を1つずつ追う */
+.stepper{display:flex;align-items:center;gap:8px;position:sticky;bottom:0;z-index:5;padding:8px 10px;background:var(--bg);border:1px solid var(--line2);border-top:0}
+.stepper p{flex:1;margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.stepper p b{color:var(--ink);margin-right:10px;font-variant-numeric:tabular-nums}
+.stepper p i{font-style:normal;color:var(--sand);margin-right:8px}
+.stepper button{flex:none;min-height:40px;padding:0 14px;background:var(--card);color:var(--ink);border:1px solid var(--line2);cursor:pointer}
+.stepper button:hover:not(:disabled){border-color:var(--ink)}
+.stepper button:disabled{color:var(--ink3);cursor:default}
+.stepper button[hidden]{display:none}
+.draw[data-view=defs]>.stepper{display:none}
+.fig .node,.stack>li{scroll-margin:70px 0 76px}
+.fig.stepping .node.todo .nr{fill:var(--bg2);stroke:var(--line2);stroke-width:1.2}
+.fig.stepping .node.todo .nt,.fig.stepping .node.todo .ns{fill:var(--ink3);font-weight:400}
+.fig.stepping .edge.todo .ln{stroke:var(--ink4);stroke-width:1;stroke-dasharray:3 5}
+.fig.stepping .node.now .nr{fill:var(--raise);stroke:var(--clay);stroke-width:3.4}
+.stack.stepping>.todo .sn{background:var(--bg2);border-style:dashed}
+.stack.stepping>.todo .sn,.stack.stepping>.todo .sn b,.stack.stepping>.todo .sn span{color:var(--ink3);font-weight:400}
+.stack.stepping>.now .sn{outline:2px solid var(--clay);outline-offset:1px}
+@media(max-width:760px){.stepper{flex-wrap:wrap}.stepper p{flex:1 0 100%;order:-1}.stepper button{flex:1 1 auto}.stack>li{scroll-margin-bottom:112px}}
+.views{display:flex;flex-wrap:wrap;margin-bottom:10px}
+.views button{min-height:40px;padding:0 16px;background:var(--card);border:1px solid var(--line2);cursor:pointer}
+.seg button+button{border-left:0}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.one[hidden]{display:none}
+.tools button{min-height:38px;padding:0 14px;background:var(--card);border:1px solid var(--line2);cursor:pointer}
+.tools .seg,.tools .zoom{display:flex;align-items:center}
+.tools .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.tools output{min-width:52px;text-align:center;font-size:13px}
+
+/* —— 番号の一覧 —— */
+.list h2,.diffs h2,.prose h3{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:0;line-height:1.5}
+.list{margin-top:30px}
+.list ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 22px;margin-top:8px}
+.list button,.diffs button{display:flex;gap:11px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 4px;cursor:pointer;line-height:1.55;height:100%}
+.list button:hover b,.diffs button:hover b{color:var(--clay)}
+.list b,.diffs b,#basis h2{word-break:auto-phrase}
+.list b,.diffs b{display:block;font-size:14.5px}
+.list small,.diffs small{display:block;font-size:13px;color:var(--ink3)}
+.list button.on,.diffs button.on{background:var(--clay-d)}
+
+/* —— 本文 —— */
+.prose{margin-top:34px;max-width:46em}
+.prose h3{margin:26px 0 6px}
+.prose p,.prose ul,.prose ol{margin:0 0 13px}
+.prose ul:not(.gos) li,.prose ol li{margin:4px 0 4px 1.3em;list-style:disc}
+.prose ol li{list-style:decimal}
+.prose .note{border-left:0;background:var(--sand-d);padding:10px 14px;font-size:14px}
+.ref{display:inline;background:none;border:0;border-bottom:1px solid var(--clay);padding:0;cursor:pointer;line-height:inherit;text-align:left}
+.ref:hover,.ref.on{background:var(--clay-d)}
+.nw{white-space:nowrap}.nw .ref{white-space:normal;max-width:calc(100% - 1.1em)}
+.ref sup{color:var(--clay);font-size:11.5px;margin-left:2px;line-height:0}
+.prose .tw{margin-bottom:18px}
+.gos li{border-top:1px solid var(--line);padding:8px 0;line-height:1.6;list-style:none;margin:0}
+.gos a{color:var(--clay)}.gos span{display:block;font-size:13.5px;color:var(--ink3)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;border-top:1px solid var(--line2)}
+.pager a{padding:12px 0;color:var(--ink);text-decoration:none;line-height:1.5}.pager a:last-child{text-align:right}
+.pager a:hover{color:var(--clay)}.pager small{display:block;color:var(--ink3);font-size:12.5px}
+
+/* —— 表 —— */
+.tw{overflow-x:auto;scrollbar-width:thin}
+.mx{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+.mx caption{text-align:left;font-weight:700;padding-bottom:6px}
+.mx th,.mx td{border:1px solid var(--line2);padding:9px 11px;text-align:left;vertical-align:top;font-weight:400}
+.mx thead th{background:var(--card2);font-weight:700;font-size:13px;color:var(--ink2)}
+.mx tbody th{font-weight:700;background:var(--bg2);min-width:9em}
+.nb{white-space:nowrap}
+.mx th button{display:flex;gap:9px;background:none;border:0;border-bottom:1px solid var(--clay);padding:0;text-align:left;cursor:pointer;font-weight:700;line-height:1.5}
+.mx th button:hover{color:var(--clay)}
+.mx th>.ic{vertical-align:-3px;margin-right:7px}
+.mx small{display:block;color:var(--ink3);font-size:12.5px}
+.ift{font-size:13.5px}.ift th a{color:var(--ink);text-decoration-color:var(--clay)}.ift tbody th{min-width:13em}.ift thead th:nth-child(2){min-width:6.4em}
+.ty{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dt);font-weight:700}
+.mx tr:has(button.on) th,.mx tr:has(button.on) td{background:var(--clay-d)}
+
+/* —— 根拠の欄 —— */
+#basis{position:sticky;top:var(--barh);height:calc(100vh - var(--barh));border-left:1px solid var(--line2);background:var(--card);display:flex;flex-direction:column}
+#basis-body{overflow-y:auto;flex:1;padding:18px 20px 30px;scrollbar-width:thin;overscroll-behavior:contain;font-size:14.5px;line-height:1.8}
+#basis[data-kind=doc]{border-top:4px solid var(--ok)}
+#basis[data-kind=own]{border-top:4px solid var(--sand)}
+#basis[data-kind=nav]{border-top:4px solid var(--clay)}
+#basis-close,#scrim{display:none}
+#basis h2{font-family:var(--sans);font-size:19px;line-height:1.5;font-weight:700;letter-spacing:0}
+#basis .where{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3);margin-bottom:3px}
+.kind{display:inline-block;font-size:12.5px;line-height:1.5;padding:1px 9px;margin:6px 6px 0 0;border:1px solid}
+.kind.doc{color:var(--ok);border-radius:20px}.kind.own{color:var(--sand);border-radius:3px}.kind.open{color:var(--ng);border-style:dashed}
+#basis section,.pi section{margin-top:17px}
+#basis h3{font-size:13px;color:var(--ink3);font-weight:700;line-height:1.6}
+#basis section p+p{margin-top:8px}
+#basis section:first-of-type p{font-size:15px;color:var(--ink)}
+.src>li{padding:9px 12px;margin-top:7px;background:var(--ok-d)}
+.src>li.own{background:var(--sand-d)}.src>li.open{background:var(--ng-d)}
+.src b{display:block;line-height:1.55}.src .doc>b,.src li.doc>b{color:var(--ok)}.src li.own>b{color:var(--sand)}.src li.open>b{color:var(--ng)}
+.src small{display:block;font-size:12.5px;color:var(--ink2)}
+.src .at{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.src .q{font-family:var(--serif);font-size:14px;margin-top:5px;color:var(--ink)}
+.alts dt{font-weight:700;margin-top:7px}.alts dd{color:var(--ink2)}
+.src h4{font-size:12.5px;color:var(--ok);font-weight:700;margin:8px 0 0;line-height:1.6}
+.src h4.r{color:var(--sand)}
+.src .at a{color:var(--ink);text-decoration-color:var(--ok)}
+.src .go1 a,.src>li>p:not(.at) a{color:var(--ink)}
+.src .u{display:none}
+.cond{margin-top:9px;border-top:1px solid var(--line2);font-size:12.5px;line-height:1.6}
+.cond div{display:grid;grid-template-columns:6.4em 1fr;padding:3px 0}
+.cond dt{color:var(--ink2)}.cond dd{color:var(--ink2)}
+#basis .cond small{display:block;font-size:12px;color:var(--ink2)}
+.ifd{display:grid;grid-template-columns:6.8em 1fr;gap:0 10px;font-size:14px;line-height:1.65}
+.ifd dt,.ifd dd{border-top:1px solid var(--line);padding:7px 0}
+.ifd dt{color:var(--ink3);font-size:13px}.ifd small{display:block;color:var(--ink3)}
+.protos{margin-top:8px;font-size:13.5px}.protos li{margin-top:7px;line-height:1.55}.protos a{color:var(--clay)}.protos small{display:block;color:var(--ink3);font-size:12.5px}
+.iol a,.iol button{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 2px;cursor:pointer;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.5}
+.iol a:hover,.iol button:hover{background:var(--raise)}
+.iol small{display:block;color:var(--ink3);font-size:12.5px}
+#basis .gos li{border-top:1px solid var(--line);padding:7px 0;line-height:1.55}
+.pl li{display:grid;grid-template-columns:minmax(8.5em,.8fr) 1.2fr;gap:12px;border-top:1px solid var(--line);padding:6px 0;line-height:1.5;font-size:13.5px}
+.pl a{color:var(--ink);text-decoration-color:var(--clay);font-weight:700}.pl span{color:var(--ink2)}
+.om li{border-top:1px solid var(--line);padding:7px 0;font-size:13.5px;line-height:1.6}.om b{display:block;font-size:13.5px}
+.fof{margin-top:24px;padding-top:14px;border-top:3px double var(--line2)}
+#basis h2 .ic{vertical-align:-3px;margin-right:8px;fill:var(--clay)}
+.ps{margin-top:6px}.ps small{display:block;color:var(--ink3);font-size:12.5px}
+.pn{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line2)}
+.pn button,#basis-close{background:none;border:1px solid var(--line2);padding:5px 12px;font-size:13.5px;cursor:pointer;min-height:36px}
+.pn button:hover{border-color:var(--clay);color:var(--clay)}
+.none{color:var(--ink3)}
+
+/* —— 全体の論理構成図 —— */
+.mapbox{position:relative}
+.mtools{display:flex;gap:12px;align-items:stretch;margin-bottom:8px}
+.mtools button{min-height:38px;padding:0 12px;background:var(--card);border:1px solid var(--line2);cursor:pointer;font-size:13.5px;white-space:nowrap}
+.mtools button:hover{background:var(--raise)}
+.mtools .seg,.mz{display:flex;align-items:center}
+.mtools .seg button[aria-pressed=true],.mz .mw[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.mz output{min-width:48px;text-align:center;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mz [data-z="0"]{margin-left:8px}.mz .mw{border-left:0}
+.mq{position:relative;flex:1;min-width:0}
+.mq input{width:100%;height:38px;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:13.5px;padding:0 12px;border-radius:0}
+.mq input::placeholder{color:var(--ink3);opacity:1}
+#mapr{position:absolute;z-index:6;left:0;right:0;top:40px;max-height:340px;overflow:auto;background:var(--raise);border:1px solid var(--ink4);padding:6px 0}
+#mapr[hidden]{display:none}
+#mapr p{padding:4px 12px;font-size:12.5px;color:var(--ink2)}
+#mapr a{display:block;padding:7px 12px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.45}
+#mapr a:hover,#mapr a:focus{background:var(--clay-d);outline-offset:-2px}
+#mapr small{display:block;color:var(--ink2);font-size:12.5px}
+.mview{position:relative;border:1px solid var(--line2);background:var(--bg2)}
+.map{display:block;width:100%;height:min(calc((100vw - var(--pw) - 40px)*.64),max(440px,calc(100vh - 118px)),800px);font-family:"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;touch-action:none;cursor:grab;user-select:none}
+.map.drag{cursor:grabbing}
+.map:focus-visible{outline-offset:-2px}
+.map.far .no,.map.near .fo{display:none}
+#mapmk path{stroke:var(--ink3);stroke-width:1.6}
+.mcol{fill:var(--bg);stroke:none}
+.mch{font-size:32px;font-weight:700;fill:var(--ink2)}
+.mct{font-size:18px;font-weight:700;fill:var(--ink)}.mcq{font-size:14px;fill:var(--ink3)}
+.mr{fill:var(--card);stroke:var(--ink4);stroke-width:1.5}
+.far .mr{stroke-width:2.6}
+.mfar{font-size:38px;font-weight:700;fill:var(--ink)}
+.mft{font-size:16.5px;font-weight:700;fill:var(--ink)}
+.mpt{font-size:14.5px;fill:var(--ink2)}
+.mp rect{fill:transparent}
+.mf{cursor:pointer}.mf:hover .mr{stroke:var(--clay)}
+.mp:hover rect{fill:var(--raise)}.mp:hover .mpt{fill:var(--ink)}
+.mf.on .mr{fill:var(--raise);stroke:var(--clay);stroke-width:4}
+.far .mf.on .mr{stroke-width:7}
+.mp.on rect{fill:var(--clay)}.mp.on .mpt{fill:var(--bg);font-weight:700}
+.mf.fc .mr{stroke:var(--ink);stroke-width:6}
+.mf.found .mr{stroke:var(--clay);stroke-width:4}.far .mf.found .mr{stroke-width:7}
+.mp.found:not(.on) rect{fill:var(--clay-d);stroke:var(--clay)}.mp.found .mpt{fill:var(--ink)}
+.mf.dim .mr{fill:none;stroke:var(--line2)}.mf.dim .mfar,.mf.dim .mft,.mf.dim .mpt{fill:var(--ink4)}.mf.dim .ic{fill:var(--ink4)}
+.ml .ln{fill:none;stroke:var(--ink3);stroke-width:1.6}.far .ml .ln{stroke-width:3.4}
+.ml .hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke}
+.ml,.mlab{cursor:pointer}
+.ml:hover .ln{stroke:var(--clay)}
+.ml.on .ln{stroke:var(--clay);stroke-width:3.4}.far .ml.on .ln{stroke-width:7}
+.ml.dim .ln{stroke:var(--line2)}.mlab.dim{opacity:.16}
+.mlab rect{fill:var(--bg2);stroke:none}.mlab:hover rect{stroke:var(--dt)}
+.mlab.on rect{stroke:var(--clay);stroke-width:1.5}
+.mlt{font-size:13.5px;font-weight:700}
+.mini{position:absolute;right:10px;bottom:10px;width:168px;background:var(--bg);border:1px solid var(--ink4);pointer-events:none}
+.mini svg{display:block;width:100%}.mini rect{fill:var(--ink4)}.mini .vr{fill:none;stroke:var(--clay);stroke-width:16}
+.mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0 0;font-size:12.5px;color:var(--ink3)}
+.mt button{display:flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;background:none;border:1px solid var(--line2);color:var(--dt);cursor:pointer;font-size:13px}
+.mt button[aria-pressed=true]{background:var(--raise);border-color:var(--dt)}
+.mt button:nth-of-type(1),.mt .x{--dt:var(--ink)}
+.mapbox .mlist,.mapbox .mdefs{display:none}
+.mapbox[data-view=list] .mlist,.mapbox[data-view=defs] .mdefs{display:block}
+.mapbox:not([data-view=plan]) .mview,.mapbox:not([data-view=plan]) .mz,.mapbox[data-view=list] .mt{display:none}
+.mdefs h2,.lcol h2{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:0;line-height:1.5;margin:20px 0 8px}
+.lcol h2 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px}
+.lcol details{border:1px solid var(--line2);background:var(--card);margin-top:7px}
+.lcol details[hidden],.lcol[hidden]{display:none}
+.lcol summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 13px;cursor:pointer;list-style:none}
+.lcol summary::-webkit-details-marker{display:none}
+.lcol summary::after{content:"＋";color:var(--ink3)}.lcol details[open] summary::after{content:"－"}
+.lcol summary b{font-size:15px}.lcol summary small{margin-left:auto;color:var(--ink3);font-size:12.5px}
+.lcol details>.ld{padding:0 13px 8px;font-size:14px;color:var(--ink2);line-height:1.7}.ld a{color:var(--clay)}
+.lcol details>ul{padding:0 13px 8px}
+.lcol .pl a.found{background:var(--clay);color:var(--bg)}
+.nx{text-align:center;color:var(--ink3);line-height:1.4;margin-top:8px}
+.lnav{display:flex;flex-wrap:wrap;gap:6px}.lnav button{background:none;border:1px solid var(--line2);min-height:36px;padding:0 10px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.lcol{scroll-margin-top:calc(var(--barh) + 8px)}
+/* 広げる：題と入口をしまい、図を画面いっぱいに使う */
+.mapwide .home>.sh,.mapwide #entry,.mapwide #tb,.mapwide .foot,.mapwide .mapbox .fnote{display:none}
+.mapwide #main{max-width:none;padding:10px 12px}
+.mapwide .map{height:calc(100vh - var(--barh) - 114px)}
+
+/* —— 入口 —— */
+#entry{margin:26px 0 0;border-top:1px solid var(--line)}
+#entry>div{display:grid;grid-template-columns:9.6em 1fr;border-bottom:1px solid var(--line);align-items:center}
+#entry h2{white-space:nowrap;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:0}
+#entry ul{display:flex;flex-wrap:wrap}
+#entry a{display:block;padding:5px 5px;font-size:13.5px;color:var(--ink2);text-decoration:none;line-height:1.6}
+#entry a:hover{color:var(--ink);background:var(--card)}
+#entry a[aria-current]{background:var(--clay);color:var(--bg);font-weight:700}
+
+/* —— 事業の特性 —— */
+.axes{display:none}
+.cmpw{border:1px solid var(--line2)}
+.cmp{border-collapse:collapse;width:100%;min-width:800px;font-size:13px;table-layout:fixed}
+.cmp th:first-child{width:12.5em;text-align:left;position:sticky;left:0;background:var(--bg2);z-index:1}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:0;line-height:1.4}
+.cmp thead th{background:var(--bg2);border-bottom-color:var(--line2);vertical-align:bottom}
+.cmp th a{display:block;padding:10px 6px;color:var(--ink2);text-decoration:none;text-align:center;word-break:auto-phrase}
+.cmp th:first-child a,.cmp thead th:first-child{padding:9px 12px;text-align:left;font-size:14px;color:var(--ink)}
+.cmp th a:hover{color:var(--clay)}
+.cmp button{display:block;width:100%;min-height:42px;padding:5px;background:none;border:0;cursor:pointer}
+.cmp .sel{background:var(--clay-d)}.cmp thead .sel a{color:var(--clay);font-weight:700}
+.lv{display:inline-block;font-size:12.5px;line-height:1.5;padding:2px 7px;white-space:nowrap}
+.lv.l3{background:var(--clay);color:var(--bg);font-weight:700}
+.lv.l2{border:1px solid var(--clay);color:var(--ink)}
+.lv.l1,.lv.l0{color:var(--ink3)}
+.cmp button:hover{background:var(--raise)}
+.cmp button.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.cmpl{display:none}
+.prof{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--line2);margin-bottom:14px}
+.prof button{background:none;border:0;border-right:1px solid var(--line);padding:7px 2px 8px;font-size:12.5px;line-height:1.35;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:5px;word-break:auto-phrase;color:var(--ink2)}
+.prof button:last-child{border-right:0}.prof button:hover{background:var(--card)}
+.prof button.on{background:var(--raise);color:var(--ink)}
+.diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.diffs h2{padding-bottom:6px;border-bottom:3px solid var(--clay)}
+.diffs .change h2{border-bottom:3px dashed var(--sand)}.diffs .keep h2{border-bottom-color:var(--ok)}
+.diffs li:first-child button{border-top:0}
+.diffs button{height:auto}
+
+.foot{border-top:1px solid var(--line);padding:18px 20px 34px;color:var(--ink3);font-size:13px;position:relative;background:var(--bg)}
+#print{display:none}
+
+@media(min-width:1500px){:root{--pw:440px}#basis-body{padding-inline:26px}}
+
+/* —— 中間の幅：根拠の欄は下から出す —— */
+@media screen and (max-width:1080px){
+.map{height:min(calc((100vw - 40px)*.64),calc(100vh - 130px))}
+.desk{grid-template-columns:minmax(0,1fr)}
+#basis{position:fixed;inset:auto 0 0;top:auto;height:min(74vh,640px);z-index:40;border-left:0;transform:translateY(102%);visibility:hidden;transition:transform var(--t-slow) var(--ease),visibility 0s var(--t-slow)}
+#basis.open{transform:none;visibility:visible;transition:transform var(--t-slow) var(--ease)}
+#basis-close{display:block;position:absolute;right:14px;top:10px;min-height:44px;padding:0 16px;background:var(--card);z-index:1}
+#basis header{padding-right:84px}
+#scrim{display:block;position:fixed;inset:0;background:var(--bg);opacity:0;pointer-events:none;z-index:30;transition:opacity var(--t-slow)}
+.sheet-open #scrim{opacity:.55;pointer-events:auto}
+.pn button{min-height:44px}
+}
+@media screen and (max-width:760px){
+.bar{height:auto;flex-wrap:wrap;gap:0 14px;padding:0 16px}
+.bar>.top,.bar .name{min-height:44px;font-size:13.5px}
+.bar nav{flex:0 0 calc(100% + 32px);margin:0 -16px;border-top:1px solid var(--line)}
+.bar nav a{flex:1;justify-content:center;padding:0 2px;min-height:42px;font-size:13.5px}
+:root{--barh:88px}
+#strip{padding:12px 16px}#strip ul{display:none}
+.pick1{display:block;font-size:13px;color:var(--ink3)}
+.pick1 select{display:block;width:100%;min-height:46px;margin-top:3px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line2);padding:0 10px;border-radius:0}
+#main{padding:18px 16px 44px}
+.sh h1,.home .sh h1{font-size:23px}
+.tools,.tools.has{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px}
+.tools .n,.tools.has [data-v=stack]{display:inline}.tools .w{display:none}.tools.has .zoom{display:flex}
+.draw[data-view=defs] .zoom{display:none!important}
+.mtools{flex-wrap:wrap;gap:8px}.mtools button{min-height:42px}.mq{order:-1;flex:1 0 100%}.mq input{height:44px;font-size:15px}#mapr{top:46px}
+.mz{flex:1;justify-content:flex-end}.mz .mw{display:none}
+.mapbox[data-view=plan] .mtools .seg button{padding:0 9px}.mz button{padding:0 11px}.mz output{min-width:40px}.mz [data-z="0"]{margin-left:4px}
+.map{height:min(64vh,520px)}
+.mt button{min-height:40px}.lnav button{min-height:42px}
+.iol a,.iol button{min-height:44px;align-items:center}
+.pl a{padding:4px 0}
+.tools .seg{flex-wrap:nowrap}.tools .seg button{white-space:nowrap;padding:0 10px}.tools .zoom button{width:40px;padding:0}.tools output{min-width:42px}
+.draw[data-view=stack] .canvas,.draw[data-view=stack] .zoom{display:none!important}
+.draw[data-view=plan] .canvas{max-height:72vh}
+.draw[data-view=stack] .stackbox{display:block}
+.draw[data-view=stack] .legend li:has(.lgl){display:none}
+.draw[data-view=stack] .legend{border:0;padding-inline:0;background:none}
+.sz{border:1px solid var(--line2);background:var(--stone-d);padding:10px;margin-bottom:12px}
+.sz.central{background:var(--clay-d)}
+.szt{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;background:none;border:0;padding:4px 0;min-height:32px;text-align:left}
+.sz.central .szt{color:var(--clay)}
+.stack .sn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--ink4);padding:10px 12px;line-height:1.55;margin-top:8px;font-size:14px}
+.sn b{display:flex;align-items:center;gap:8px;font-size:15px}
+.sn b em{margin-left:auto;font-style:normal;font-size:12px;background:var(--sand);color:var(--bg);padding:1px 7px;white-space:nowrap}
+.sn.add{border:2px solid var(--clay)}.sn.change{border:2px dashed var(--sand)}.sn.keep{border:2px solid var(--ok)}
+.sn.keep b em,.sn.add b em{background:var(--ok)}
+.sn>span{display:block;color:var(--ink2)}
+.stags{display:flex!important;flex-wrap:wrap;gap:5px;margin-top:5px}.stags u{text-decoration:none;background:var(--raise);padding:0 7px;font-size:12.5px}
+.sn.on{background:var(--raise);outline:2px solid var(--clay)}
+.so{padding:3px 0 2px 14px;font-size:13px;color:var(--ink2);line-height:1.6}
+.so small{margin-left:6px;color:var(--ink3);font-size:12.5px}
+.list ol{grid-template-columns:1fr}
+.list button{min-height:48px}
+.tb .wide{flex-basis:100%;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-right:0}
+.tb .wide+.wide{border-top:0}
+#entry>div{grid-template-columns:1fr;padding:8px 0 10px}
+#entry ul{gap:7px;margin-top:6px}
+#entry a{border:1px solid var(--line2);min-height:40px;padding:7px 11px}
+/* 表は行ごとのまとまりに直す */
+.mx,.mx caption,.mx tbody,.mx tr,.mx td,.mx tbody th{display:block}.mx thead{display:none}
+.mx tr{border:1px solid var(--line2);margin-bottom:12px}
+.mx tbody th,.mx td{border:0;border-bottom:1px solid var(--line)}
+.mx tbody th button{width:100%;min-height:34px;align-items:center}
+.mx td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--ink3)}
+.axes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.axes a{border:1px solid var(--line2);padding:7px 11px;font-size:14px;color:var(--ink2);text-decoration:none;min-height:40px;line-height:1.7}
+.axes a[aria-current]{background:var(--clay);color:var(--bg);font-weight:700}
+.axes .clr{color:var(--clay)}
+.cmpw{display:none}.cmpl{display:block}
+.cmpl li{border-top:1px solid var(--line2);padding:12px 0}
+.cmpl li>a{font-weight:700;font-size:16px;color:var(--ink)}
+.cmpl p{font-size:14px;color:var(--ink2);line-height:1.7}
+.cmpl button{background:none;border:1px solid var(--line);padding:6px 10px;margin:7px 6px 0 0;min-height:40px;font-size:13.5px;cursor:pointer}
+.prof{grid-template-columns:1fr 1fr}
+.prof button{flex-direction:row;padding:9px 11px;border-bottom:1px solid var(--line);font-size:13.5px;min-height:44px}
+.diffs{grid-template-columns:1fr}
+.diffs button{min-height:48px}
+.pager{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* —— 印刷：白い紙に、図と根拠を全部出す —— */
+@media print{
+:root{--bg:#fff;--bg2:#fff;--card:#fff;--card2:#f3f1ec;--raise:#ecebe6;--ink:#1f1e1d;--ink2:#3a3733;--ink3:#57534e;--ink4:#57534e;--line:#d6d3ce;--line2:#a8a29a;--clay:#a84f31;--ok:#2f6a42;--sand:#79591a;--ng:#a3303b;--stone:#57534e;--clay-d:#fbf3ef;--ok-d:#f1f7f2;--sand-d:#faf5ea;--ng-d:#fbeeef;--stone-d:#f7f6f3}
+body{font-size:10pt;line-height:1.65}
+body>*:not(#print){display:none!important}
+#print{display:block}
+#print article{break-before:page}#print article:first-child{break-before:auto}
+#print h2{font-size:15pt;line-height:1.4}#print h3{font-size:11pt;margin-top:9pt;break-after:avoid}
+#print .fig{width:100%}
+#print .draw{break-inside:avoid;margin:8pt 0}
+#print .pi{border-top:1px solid var(--line2);margin-top:10pt}
+#print .pi section{margin-top:5pt}#print .pi section h3{font-size:9.5pt;color:var(--ink3);margin-top:4pt}
+#print .src>li{break-inside:avoid}
+#print .map{width:100%;height:auto}#print .src .u,#print .links .u{display:block;font-size:8.5pt;word-break:break-all}
+#print .mx{font-size:8.5pt}#print .mx tr{break-inside:avoid}
+#print button{background:none;border:0;padding:0}
+@page{margin:14mm}
+}
