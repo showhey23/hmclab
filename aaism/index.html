@@ -1,19 +1,63 @@
-<!DOCTYPE html>
-<html lang="ja"><head>
+<!DOCTYPE html><html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AAISM（準備中）｜セキュリティとマネジメントの学習ノート</title>
-<meta name="description" content="AAISM の教材は、最新の試験シラバスに合わせて準備中です。">
+<title>AAISM 学習サイト｜教科書＆演習クイズ（現行の試験要綱に対応）</title>
+<meta name="description" content="ISACA の AAISM 試験に向けた教科書と演習クイズ。2027年5月17日までに受験する人向けの、現行の試験要綱に対応。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="css/index.css">
+<!-- favicon / brand icon (merged) -->
 <link rel="icon" href="../favicon/favicon.ico" sizes="any">
 <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
 <link rel="manifest" href="../favicon/site.webmanifest">
 <meta name="theme-color" content="#1f1e1d">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
 </head><body>
-<header class="top"><a href="../index.html">セキュリティとマネジメントの学習ノート</a></header>
-<main class="open"><h1>AAISM は準備中です</h1><p class="lead">最新の試験シラバスに合わせて、教科書とクイズを作り直しています。</p><div class="btns"><a class="btn main" href="../index.html">ほかの教材を見る</a></div></main>
-<footer class="foot"><p>公開資料をもとにした独自の教材です。各試験の実施団体や製品の提供元による承認・提携を受けたものではありません。最新の受験要項は、公式情報で確認してください。</p></footer>
+<div class="wrap">
+  <a class="back" href="../index.html">← トップ</a>
+
+  <div class="eyebrow">ISACA の認定試験</div>
+  <h1>AAISM 学習サイト<span class="en" lang="en">Advanced in AI Security Management</span></h1>
+  <p class="lead">AIのセキュリティを管理する人に向けた、ISACA の認定試験の学習教材です。現行の試験要綱の3ドメイン・13小項目に沿って、統治、リスク、技術と統制を学べます。</p>
+  <div class="cards">
+    <a class="c tb" href="textbook.html">
+      <div class="sub">読んで理解する</div>
+      <h2>教科書</h2>
+      <p>試験の全体像と要綱との対応表から、13の小項目の解説、場面問題、確認問題まで。参考として NIST AI RMF の章があります。</p>
+      <div class="go">教科書を開く →</div>
+    </a>
+    <a class="c qz" href="quiz.html">
+      <div class="sub">解いて確かめる</div>
+      <h2>演習クイズ</h2>
+      <p>独自の問題309問。小項目別に選んで、解説を読みながら解けます。本試験と同じ配分の90問で、時間を計って試すこともできます。</p>
+      <div class="go">クイズを始める →</div>
+    </a>
+  </div>
+  <div class="meta">
+    <span class="chip"><b>ドメイン1</b> ガバナンス 31%</span>
+    <span class="chip"><b>ドメイン2</b> リスク管理 31%</span>
+    <span class="chip"><b>ドメイン3</b> 技術と統制 38%</span>
+  </div>
+
+  <section class="info">
+    <h2>試験の概要</h2>
+    <dl>
+      <div><dt>問題と時間</dt><dd>90問、2時間30分（多肢選択式）</dd></div>
+      <div><dt>合格点</dt><dd>200〜800の換算点で450以上</dd></div>
+      <div><dt>受験と認定の条件</dt><dd>有効な CISM または CISSP を持つこと。合格から5年以内に認定を申請する</dd></div>
+      <div><dt>受験料</dt><dd>ISACA 会員459米ドル、非会員599米ドル</dd></div>
+    </dl>
+    <p><a href="textbook.html#d0-exam">試験の概要を詳しく見る</a>　<a href="textbook.html#d0-map">要綱との対応表を見る</a></p>
+  </section>
+
+  <section class="info notice">
+    <h2>2027年5月18日に試験要綱が変わります</h2>
+    <p>この教材は、2027年5月17日までに受験する人に向けた内容です。ISACA は、5月18日から新しい要綱で出題し、対応する公式教材を4月20日に発売すると予告しています。新しい要綱の中身は、まだ公開されていません。</p>
+  </section>
+
+  <p class="srcline">出典：ISACA <a href="https://www.isaca.org/credentialing/aaism">AAISM 認定ページ</a>、<a href="https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline">試験要綱</a>、<a href="https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/aaism/aaism-exam-candidate-guide.pdf">受験者ガイド Version 1.26</a>（確認日 2026-12-31）</p>
+  <div class="foot">本サイトは、公開資料を基に独自に作成した教材で、ISACA の公認教材ではありません。実際の試験問題は載せていません。AAISM、CISM は ISACA の、CISSP は ISC2 の商標です。最新の受験要項は、ISACA の公式情報で確認してください。</div>
+</div>
 </body></html>

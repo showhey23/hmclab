@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAISM 演習クイズ｜現行の試験要綱に対応</title>
+<meta name="description" content="ISACA AAISM の現行の試験要綱（2027年5月17日までの受験者向け）に沿った、独自の演習問題。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="css/quiz.css">
+<!-- favicon / brand icon (merged) -->
+<link rel="icon" href="../favicon/favicon.ico" sizes="any">
+<link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<meta name="theme-color" content="#1f1e1d">
+<link rel="stylesheet" href="../assets/responsive.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<div id="bar"></div>
+<header class="appbar">
+  <nav class="links" aria-label="ページの移動"><a href="../index.html">← トップ</a><a href="index.html">AAISM の入口</a><a href="textbook.html">教科書</a></nav>
+  <div class="right"><button type="button" class="ghostbtn" id="toSetup" hidden>設定に戻る</button></div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 設定 ===== -->
+  <section class="screen active" id="setup">
+    <h1 class="h1">AAISM 演習クイズ</h1>
+    <p class="lead">現行の試験要綱に沿った、独自の問題<span id="totalN"></span>問です。実際の試験問題は載せていません。1問ずつ解説を読む学習モードと、最後に採点する試験モードがあります。</p>
+
+    <div class="notice">
+      <h2>2027年5月17日までに受験する人向けです</h2>
+      <p>ISACA は、2027年5月18日から新しい試験要綱で出題すると予告しています。対応する公式教材の発売は、4月20日の予定です。新しい要綱の中身は、2026年12月31日の時点で公開されていません。</p>
+    </div>
+
+    <div class="notice resume" id="resumeBox" hidden>
+      <p id="resumeTxt"></p>
+      <button type="button" class="navbtn" id="resumeBtn">続きから再開</button>
+    </div>
+
+    <div class="setbox">
+      <h2 class="fieldlbl">出題の組み方</h2>
+      <div class="opts-row" id="planSeg"></div>
+
+      <div id="examBox" hidden>
+        <p class="modehint">ドメイン1から28問、ドメイン2から28問、ドメイン3から34問を選びます。公式の割合（31%・31%・38%）を90問に当てはめた数です。</p>
+      </div>
+
+      <div id="customBox">
+        <h2 class="fieldlbl">ドメイン（複数選択可）</h2>
+        <div class="opts-row" id="domOpts"></div>
+        <h2 class="fieldlbl"><label for="secSel">小項目</label></h2>
+        <select id="secSel" class="secsel"></select>
+        <h2 class="fieldlbl">難易度</h2>
+        <div class="opts-row" id="diffOpts"></div>
+        <h2 class="fieldlbl">出題数</h2>
+        <div class="opts-row" id="countSeg"></div>
+      </div>
+
+      <h2 class="fieldlbl">モード</h2>
+      <div class="opts-row" id="modeSeg"></div>
+      <p class="modehint" id="modeHint"></p>
+      <label class="check" id="timerBox" hidden><input type="checkbox" id="timerChk"> 本試験と同じ2時間30分で時間を計る（途中で設定に戻ると、時計も止まります）</label>
+
+      <div class="startbar">
+        <button type="button" class="startbtn" id="startBtn">演習を始める</button>
+        <div class="startmeta" id="startMeta" aria-live="polite"></div>
+      </div>
+      <p class="modehint">進み具合は、この端末のブラウザに自動で保存します。</p>
+    </div>
+
+    <details class="about">
+      <summary>試験の形式と、この問題集の作り方</summary>
+      <div class="body">
+        <ul>
+          <li>本試験は90問の四肢択一で、時間は2時間30分です。最も適切な答えを1つ選びます。</li>
+          <li>割合は、ドメイン1が31%、ドメイン2が31%、ドメイン3が38%です。</li>
+          <li>200〜800点の換算点で、450点以上が合格です。誤答による減点はありません。採点されない試行問題も含まれます。</li>
+          <li>受験と認定には、有効な CISM または CISSP が必要です。</li>
+        </ul>
+        <p>出典：ISACA <a href="https://www.isaca.org/credentialing/aaism" target="_blank" rel="noopener">AAISM 認定ページ</a>、<a href="https://www.isaca.org/credentialing/aaism/aaism-exam-content-outline" target="_blank" rel="noopener">試験要綱</a>、<a href="https://www.isaca.org/-/media/files/isacadp/project/isaca/certification/aaism/aaism-exam-candidate-guide.pdf" target="_blank" rel="noopener">受験者ガイド Version 1.26</a> の1.2、3.1、4.1、4.4と付録（確認日 2026-12-31）</p>
+        <p>1A〜3E の記号と Task 1〜22 の番号は、受験者ガイドの付録にある公式の番号です。日本語の名前は、この教材の訳です。各問題をどの小項目と Task に結び付けるか、難易度をどう付けるかは、この教材の判断です。</p>
+        <p>解説の根拠にした文書は次のとおりです。確認日は、すべて 2026-12-31 です。数字は、根拠として示した問題の数です。</p>
+        <ul class="srcs" id="srcList"></ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== 出題 ===== -->
+  <section class="screen" id="quiz" aria-label="出題">
+    <div class="qhead">
+      <div class="qcount"><b id="qNum">1</b> <span id="qTotal"></span></div>
+      <div class="qtrack"><i id="qProg"></i></div>
+      <div class="qcount" id="qClock"></div>
+      <div class="qcount" id="qScore"></div>
+    </div>
+    <div class="qcard">
+      <div class="qmeta" id="qMeta"></div>
+      <h1 class="stem" id="qStem" tabindex="-1"></h1>
+      <div class="choices" id="qChoices"></div>
+      <div class="reveal" id="qReveal" tabindex="-1" aria-live="polite"></div>
+    </div>
+    <p class="examnote" id="examNote"></p>
+    <div class="navbar">
+      <button type="button" class="navbtn" id="prevBtn">前へ</button>
+      <button type="button" class="navbtn primary" id="nextBtn">次へ</button>
+      <button type="button" class="navbtn submit" id="submitBtn">採点する</button>
+    </div>
+    <div class="confirm" id="confirmBox" role="alert" hidden>
+      <p id="confirmTxt"></p>
+      <div class="resbtns">
+        <button type="button" class="navbtn submit" id="confirmYes">採点する</button>
+        <button type="button" class="navbtn" id="confirmBlank">未解答の問題へ</button>
+        <button type="button" class="navbtn" id="confirmNo">解答を続ける</button>
+      </div>
+    </div>
+    <div class="examtools" id="examTools" hidden>
+      <button type="button" class="ghostbtn" id="flagBtn" aria-pressed="false"></button>
+      <details class="about"><summary>問題の一覧から移動する</summary>
+        <div class="body"><p class="fine">塗りは解答済み、点線の枠は見直しの印です。</p><div class="qgrid" id="qGrid"></div></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section class="screen" id="result">
+    <h1 class="h1">演習の結果</h1>
+    <div class="scorewrap">
+      <div class="pct" id="ringPct">0%</div>
+      <div class="scoremeta">
+        <p class="frac" id="resFrac"></p>
+        <p id="resMode"></p>
+        <p id="resTip"></p>
+      </div>
+    </div>
+    <p class="fine">この正答率は、本試験の換算点とは別のものです。合否の予測には使えません。</p>
+
+    <h2 class="subhead">ドメイン別の正答率</h2>
+    <div class="dombreak" id="domBreak"></div>
+    <h2 class="subhead">小項目別の正答率</h2>
+    <div class="dombreak" id="secBreak"></div>
+
+    <div class="resbtns">
+      <button type="button" class="navbtn submit" id="wrongBtn"></button>
+      <button type="button" class="navbtn" id="retryBtn">同じ問題をもう一度</button>
+      <button type="button" class="navbtn" id="backBtn">設定に戻る</button>
+    </div>
+
+    <h2 class="subhead">解答の見直し</h2>
+    <label class="check"><input type="checkbox" id="onlyWrong"> 間違えた問題と未解答だけを表示</label>
+    <div class="review" id="reviewList"></div>
+  </section>
+
+</main>
+<footer>独自に作成した学習用の問題集で、ISACA の公認教材ではありません。AAISM、CISM は ISACA の、CISSP は ISC2 の商標です。受験の前に、ISACA の公式情報を確かめてください。</footer>
+<script src="js/quiz.js" defer></script>
+</body></html>
