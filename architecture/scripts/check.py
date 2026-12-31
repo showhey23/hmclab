@@ -67,7 +67,7 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 data = ''.join(open(os.path.join(root, 'js/data', f), encoding='utf-8').read() for f in sorted(os.listdir(os.path.join(root, 'js/data'))))
 for pg, sid, _, key in sorted(set(re.findall(r"[('](foundation|functions|industries)\.html#([\w-]+)(/([\w-]+))?[)']", data))):
     if not (re.match(r'(axis-|fn-|ch-|compare)', sid) or re.search(r"\bid: ?'" + sid + "'", data)): print(f'別ページのリンク先がない {pg}.html#{sid}'); bad += 1
-    if key and not re.search(r"(^|[\s{,])'?" + key + r"'?: ?\{|key: ?'" + key + "'", data): print(f'別ページの項目がない {pg}.html#{sid}/{key}'); bad += 1
+    if key and not re.search(r"(^|[\s{,])'?" + key + r"'?: ?(\{|I\()|key: ?'" + key + "'", data): print(f'別ページの項目がない {pg}.html#{sid}/{key}'); bad += 1
 for d, _, fs in os.walk(root):
     for f in fs:
         if f.endswith(('.js', '.html', '.css')):

@@ -206,6 +206,7 @@ approve: {
 | `force` | 原文 | 画面に出る言葉 |
 |---|---|---|
 | `must` | shall、must、requires。管理策の本文 | しなければならない |
+| `need` | 任意の手引きの「必要がある」「必要となる」「しなければならない」 | 必要とする（義務ではない） |
 | `should` | should、recommended | すべき |
 | `may` | may、can、could | してよい |
 | `info` | 定義・説明・例・計画の見本 | 要求ではない |
