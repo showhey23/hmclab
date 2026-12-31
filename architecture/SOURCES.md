@@ -5,7 +5,7 @@
 - 表は `node architecture/scripts/sources.js` で、データから作り直す。印の間は手で直さない。ほかの文は手で書く。
 
 <!-- 自動:数 -->
-図面 145 枚と、事業の概要 14 件。根拠の行は 2398 件で、一次文書が 2064 件、本教材の設計が 312 件、未確認が 22 件。引いた文書は 278 件。
+図面 145 枚と、事業の概要 14 件。根拠の行は 2473 件で、一次文書が 2142 件、本教材の設計が 312 件、未確認が 19 件。引いた文書は 304 件。
 <!-- /自動 -->
 
 ## 1. 根拠にした文書
@@ -18,7 +18,7 @@
 - 更新が続くページは、使う日にもう一度開く。目安は3か月ごと。
 
 <!-- 自動:文書 -->
-### 複数の場所で使う文書（28件）
+### 複数の場所で使う文書（30件）
 
 | 文書 | 版 | 状態 | 向き先と強さ | 全体図 | 共通 | 機能 | 事業 | 確認日 | URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,12 +36,14 @@
 | NIST SP 800-63B-4 Authentication and Authenticator Management (`sp800-63b`) | 2025年7月 | 確定 | 米国の連邦機関が運用する、オンラインの認証に向けた要求です。ほかの組織は任意で使えます。 | 1 |  | 6 | 4 | 2026-12-31 | https://pages.nist.gov/800-63-4/sp800-63b.html |
 | NIST SP 800-92 Guide to Computer Security Log Management (`sp800-92`) | 2006年9月（現行版）。次の版（Rev. 1）は2023年10月の草案のままです。本教材は確定版を使います。 | 確定 | 米国の連邦機関に向けた文書です。ほかの組織は任意で使えます。 | 1 | 5 | 3 | 2 | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/92/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf |
 | CAEP 1.0 (`caep`) | OpenID Foundation、2025年8月（最終の仕様） | 確定 | この方式で変化を知らせ合う製品とサービスに向けた技術仕様です。 |  | 3 | 6 |  | 2026-12-31 | https://openid.net/specs/openid-caep-1_0-final.html |
+| 個人情報の保護に関する法律 (`l-privacy`) | 2026年11月2日施行の版 | 確定 | 日本で個人情報を扱う事業者などに義務を課す法律です。 |  |  | 2 | 7 | 2026-12-31 | https://laws.e-gov.go.jp/law/415AC0000000057 |
 | 悪用が確かめられた脆弱性の一覧（KEV） (`kev`) | 米国 CISA、随時更新（2026年12月31日に確認） | 更新が続く | だれでも使える公開の一覧です。 |  | 3 | 3 |  | 2026-12-31 | https://www.cisa.gov/known-exploited-vulnerabilities-catalog |
 | NIST SP 800-215 Guide to a Secure Enterprise Network Landscape (`sp800-215`) | 2022年11月 | 確定 | 米国の連邦機関に向けた文書です。ほかの組織は任意で使えます。 | 1 | 3 | 2 |  | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/215/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-215.pdf |
 | AWS S3 Object Lock (`aws-lock`) | 更新が続く製品の文書 | 更新が続く | AWS を使う人に向けた製品の説明です。守る義務のある基準ではありません。 |  | 1 |  | 4 | 2026-12-31 | https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html |
 | OpenID Connect Core 1.0 (`oidc`) | OpenID Foundation（正誤表2を反映した版） | 確定 | この方式で認証をつなぐ製品とサービスに向けた技術仕様です。 |  | 2 | 3 |  | 2026-12-31 | https://openid.net/specs/openid-connect-core-1_0.html |
 | NIST SP 800-37 Rev. 2 Risk Management Framework (`sp800-37`) | 2018年12月（現行版） | 確定 | 米国の連邦機関に向けた文書です。ほかの組織は任意で使えます。 |  | 3 | 2 |  | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/37/r2/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf |
 | CIS Microsoft Azure Foundations Benchmark (`cis-az`) | v7.0.0（2026年10月30日）。リンク先は製品別の案内のページです。登録して PDF を入手し、書いてあるページを開きます。Level 1 は使い勝手への影響を抑えた基本、Level 2 は安全をより重く見る環境に向けた上乗せです。 | 確定 | Azure を使う組織に向けた、任意の設定の基準です。守る義務はありません。 |  | 3 | 1 |  | 2026-12-31 | https://www.cisecurity.org/benchmark/azure |
+| EU 指令 2022/2555（NIS2） (`nis2`) | 2022年12月 | 確定 | EU の加盟国が国内法にして適用します。日本の国内だけの事業には、直接は適用されません。 |  |  | 2 | 2 | 2026-12-31 | https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng |
 | RFC 7643 SCIM Core Schema (`scim-core`) | IETF、2015年9月 | 確定 | この方式で ID を配る製品とサービスに向けた技術仕様です。 |  | 2 | 2 |  | 2026-12-31 | https://www.rfc-editor.org/rfc/rfc7643.html |
 | NIST SP 800-150 Guide to Cyber Threat Information Sharing (`sp800-150`) | 2016年10月 | 確定 | 米国の連邦機関に向けた文書です。ほかの組織は任意で使えます。 | 2 |  | 2 |  | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/150/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf |
 | NIST SP 800-207A A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Location Environments (`sp800-207a`) | 2023年9月 | 確定 | 米国の連邦機関に向けた文書です。ほかの組織は任意で使えます。 |  | 1 | 3 |  | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/207/a/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207A.pdf |
@@ -51,7 +53,7 @@
 | AWS CloudTrail「Logging data events」 (`aws-ct-data`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 | 1 |  | 2026-12-31 | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html |
 | EPSS（悪用される確率の推定） (`epss`) | FIRST、毎日更新（2026年12月31日に確認） | 更新が続く | だれでも使える公開のデータです。 |  | 1 | 1 |  | 2026-12-31 | https://www.first.org/epss/ |
 
-### 共通の構成だけで使う文書（47件）
+### 共通の構成だけで使う文書（49件）
 
 | 文書 | 版 | 状態 | 向き先と強さ | 全体図 | 共通 | 機能 | 事業 | 確認日 | URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -66,6 +68,7 @@
 | AWS CloudTrail「Creating a trail for an organization」 (`aws-ct-org`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html |
 | Microsoft Defender for Cloud の概要 (`az-def`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Azure と Microsoft Entra を使う組織に向けた、提供元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction |
 | Google Cloud「Cloud Audit Logs」 (`gc-audit`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Google Cloud を使う組織に向けた、提供元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://docs.cloud.google.com/logging/docs/audit |
+| Google Cloud「Cloud Logging の上限」 (`gc-logret`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Google Cloud を使う組織に向けた、提供元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://docs.cloud.google.com/logging/quotas |
 | Kubernetes「Controlling Access to the API」 (`k-ctrl`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Kubernetes を動かす組織に向けた、開発元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://kubernetes.io/docs/concepts/security/controlling-access/ |
 | Kubernetes「Good practices for Secrets」 (`k-secret`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Kubernetes を動かす組織に向けた、開発元の説明と勧めです。 |  | 3 |  |  | 2026-12-31 | https://kubernetes.io/docs/concepts/security/secrets-good-practices/ |
 | RFC 7644 SCIM Protocol (`scim`) | IETF、2015年9月（RFC 9865・9967 が更新） | 確定 | この方式で ID を配る製品とサービスに向けた技術仕様です。 |  | 3 |  |  | 2026-12-31 | https://www.rfc-editor.org/rfc/rfc7644.html |
@@ -84,6 +87,7 @@
 | Amazon EKS「Control plane logs」 (`aws-ekslog`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html |
 | AWS「Benefits of using multiple AWS accounts」 (`aws-ou-why`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html |
 | AWS Organizations「Resource control policies」 (`aws-rcp`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html |
+| AWS Security Hub CSPM「CIS AWS Foundations Benchmark」 (`aws-shcis`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html |
 | AWS「Security Hub CSPM」 (`aws-shcspm`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html |
 | AWS「Security Hub」 (`aws-shub`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | AWS を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html |
 | AKS「Monitor AKS」 (`az-akslog`) | 更新が続くページ（2026年12月31日に確認） | 更新が続く | Azure と Microsoft Entra を使う組織に向けた、提供元の説明と勧めです。 |  | 1 |  |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/aks/monitor-aks |
@@ -103,14 +107,21 @@
 | SAML v2.0 (`saml`) | OASIS 標準、2005年3月 | 確定 | この方式で認証の結果を渡す製品とサービスに向けた技術仕様です。 |  | 1 |  |  | 2026-12-31 | https://www.oasis-open.org/standard/saml/ ／ 本文 https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf |
 | SPARTA（宇宙機への攻撃と対策の一覧） (`sparta-list`) | v4.0.1（2026年8月24日公開） | 更新が続く | 宇宙機と、その開発・地上の環境に向けた公開の知識集です。規制ではなく、使うかどうかは任意です。 |  | 1 |  |  | 2026-12-31 | https://sparta.aerospace.org/countermeasures/SPARTA |
 
-### 機能だけで使う文書（19件）
+### 機能だけで使う文書（27件）
 
 | 文書 | 版 | 状態 | 向き先と強さ | 全体図 | 共通 | 機能 | 事業 | 確認日 | URL |
 |---|---|---|---|---|---|---|---|---|---|
 | CIS Microsoft 365 Foundations Benchmark (`cis-m365`) | v7.0.0（2026年5月20日）。リンク先は製品別の案内のページです。登録して PDF を入手し、書いてあるページを開きます。Level 1 は使い勝手への影響を抑えた基本、Level 2 は安全をより重く見る環境に向けた上乗せです。公式の一覧の最新は 8.0.0 で、その本文は確かめていません。番号とページは 7.0.0 のものです。 | 確定 | Microsoft 365 を使う組織に向けた、任意の設定の基準です。守る義務はありません。 |  |  | 10 |  | 2026-12-31 | https://www.cisecurity.org/benchmark/microsoft_365 |
+| ベトナム 個人データ保護法（法律 91/2025/QH15） (`vn-pdpl`) | 2026年1月1日施行。公式ではない英訳で確認。民間の LuatVietnam の英訳で読みました。公式の訳ではなく、ベトナム語の原文は確かめていません。細かい決まりを定める政令も読んでいません。 | 確定 | ベトナムの組織と個人、ベトナムにある外国の組織と個人などに適用されます（第1条）。 |  |  | 7 |  | 2026-12-31 | https://english.luatvietnam.vn/dan-su/law-on-personal-data-protection-law-no-91-2025-qh15-405135-d1.html |
+| EU 規則 2016/679（GDPR） (`gdpr`) | 2016年4月 | 確定 | EU の個人データ保護の規則です。加盟国の法で変わる部分があります（働く人のデータは第88条）。 |  |  | 6 |  | 2026-12-31 | https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng |
+| マレーシア 個人データの越境移転の指針（CBPDT） (`my-cbpdt`) | 第1.0版、2025年4月29日。法709の本文は読んでいません。指針が引く第129条の内容で確かめました。 | 確定 | 2010年個人データ保護法（法709）の第129条の満たし方を、当局が説明した指針です。マレーシアの外へ個人データを移す管理者に向けています。 |  |  | 6 |  | 2026-12-31 | https://www.pdp.gov.my/en/akta/personal-data-protection-guidelines-on-cross-border-transfer-of-personal-data-cbpdt/ ／ 本文 https://www.pdp.gov.my/wp-content/uploads/2025/08/BUKU-GARIS-PANDUAN-PEMINDAHAN-DATA-PERIBADI-RENTAS-SEMPADAN-CBPDT-BI.pdf |
+| インドネシア 個人データ保護法（法律 2022年第27号） (`id-pdp`) | 2022年10月17日公布。インドネシア語の原文を読みました。細かい決まりを定める政令は読んでいません。 | 確定 | インドネシアの中の人と組織に適用されます。国の外でも、国の中か自国民に法的な影響がある行いは対象です（第2条）。 |  |  | 5 |  | 2026-12-31 | https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022 ／ 本文 https://peraturan.bpk.go.id/Download/224884/UU%20Nomor%2027%20Tahun%202022.pdf |
 | CISA BOD 26-04 (`bod2604`) | 2026年（BOD 19-02 と BOD 22-01 を廃止） | 確定 | 米国の連邦の行政機関だけに義務があります。ほかの組織には、考え方の参考です。 |  |  | 4 |  | 2026-12-31 | https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk |
+| シンガポール Personal Data Protection Act 2012 (`sg-pdpa`) | 2026年12月31日時点の現行の条文。リンク先は法律の先頭です。条の番号で探してください。 | 確定 | シンガポールの個人データ保護の法律です。本教材で読んだのは第26条と第26D条だけです。 |  |  | 4 |  | 2026-12-31 | https://sso.agc.gov.sg/Act/PDPA2012 |
 | OWASP Top 10 for Agentic Applications 2026 (`owasp-agent`) | 2026年版 | 確定 | AI エージェントの開発者に向けた、注意の一覧です。守る義務はありません。 |  |  | 3 |  | 2026-12-31 | https://genai.owasp.org/top-10-for-agentic-applications-2026/ |
+| フィリピン データプライバシー法の施行規則（IRR） (`ph-irr`) | 当局の掲載ページ（2026年12月31日に確認）。リンク先はページの先頭です。Section の番号で探してください。 | 確定 | フィリピンのデータプライバシー法を実施するための規則です。本教材で読んだのは第38条・第40条・第41条・第50条だけです。 |  |  | 3 |  | 2026-12-31 | https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/ |
 | NIST SP 800-63C-4 Federation and Assertions (`sp800-63c`) | 2025年7月 | 確定 | 米国の連邦機関が運用する、認証の連携に向けた要求です。ほかの組織は任意で使えます。 |  |  | 3 |  | 2026-12-31 | https://pages.nist.gov/800-63-4/sp800-63c.html |
+| タイ 個人データ保護法（B.E. 2562） (`th-pdpa`) | 2019年5月27日官報。公式ではない英訳で確認。大学が載せている、公式ではない英訳で読みました。タイ語の原文と、委員会が定める細かい決まりは確かめていません。 | 確定 | タイの中の管理者と処理者に適用されます。国の外でも、タイにいる人へ物やサービスを売る場合や、その行動を見張る場合は対象です（第5条）。 |  |  | 3 |  | 2026-12-31 | https://muit.mahidol.ac.th/downloads/act-policy/2_Personal-Data-Protection-Act-2019-en.pdf ／ 本文 https://muit.mahidol.ac.th/downloads/act-policy/2_Personal-Data-Protection-Act-2019-en.pdf |
 | CIS Microsoft Windows Server 2022 Benchmark (`cis-win`) | v5.1.1（2026年11月3日）。リンク先は製品別の案内のページです。登録して PDF を入手し、書いてあるページを開きます。Level 1 は使い勝手への影響を抑えた基本、Level 2 は安全をより重く見る環境に向けた上乗せです。公式の一覧には 5.1.0 と載っています。番号とページは 5.1.1 のものです。 | 確定 | Windows Server 2022 を使う組織に向けた、任意の設定の基準です。守る義務はありません。 |  |  | 2 |  | 2026-12-31 | https://www.cisecurity.org/benchmark/microsoft_windows_server |
 | RFC 9989 DMARC (`dmarc`) | IETF、2026年5月（RFC 7489 と RFC 9091 を廃止） | 確定 | メールの送信元の持ち主と、受け取る側に向けた技術の仕様です。 |  |  | 2 |  | 2026-12-31 | https://www.rfc-editor.org/rfc/rfc9989.html |
 | OWASP Top 10 for LLM Applications 2026 (`owasp-llm`) | 2026年版 | 確定 | 生成 AI を使うアプリの開発者に向けた、注意の一覧です。守る義務はありません。 |  |  | 2 |  | 2026-12-31 | https://genai.owasp.org/top-10-for-llm-applications-2026/ |
@@ -123,11 +134,12 @@
 | AWS Lake Formation：行・列・セルの制限 (`aws-lf-filter`) | 更新が続く文書（2026-12-31 に確認） | 更新が続く | AWS を使う人に向けた、製品の説明です。 |  |  | 1 |  | 2026-12-31 | https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html |
 | AWS Lake Formation：外の道具からの表全体のアクセス (`aws-lf-full`) | 更新が続く文書（2026-12-31 に確認） | 更新が続く | AWS を使う人に向けた、製品の説明です。 |  |  | 1 |  | 2026-12-31 | https://docs.aws.amazon.com/lake-formation/latest/dg/full-table-credential-vending.html |
 | AWS Lake Formation：保管場所の登録と権限 (`aws-lf-reg`) | 更新が続く文書（2026-12-31 に確認） | 更新が続く | AWS を使う人に向けた、製品の説明です。 |  |  | 1 |  | 2026-12-31 | https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html |
+| Databricks「Hive metastore の連携」 (`dbx-hms`) | 更新が続く文書（2026-12-31 に確認） | 更新が続く | Databricks を AWS で使う人に向けた、製品の説明です。 |  |  | 1 |  | 2026-12-31 | https://docs.databricks.com/aws/en/query-federation/hms-federation-concepts |
 | Microsoft Learn「Prevent dangling DNS entries and avoid subdomain takeover」 (`ms-dangling`) | 2026年12月17日更新 | 更新が続く | Azure を使う組織に向けた、提供元の説明です。 |  |  | 1 |  | 2026-12-31 | https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover |
 | NIST SP 1800-25 Data Integrity: Identifying and Protecting Assets Against Ransomware (`sp1800-25`) | 2020年12月 | 確定 | 製品を組み合わせた実装の例です。守る義務はありません。 |  |  | 1 |  | 2026-12-31 | https://csrc.nist.gov/pubs/sp/1800/25/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-25.pdf |
 | STIX 2.1 (`stix`) | OASIS 標準、2021年6月 | 確定 | 脅威情報を機械で受け渡す製品とサービスに向けた技術の仕様です。 |  |  | 1 |  | 2026-12-31 | https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html |
 
-### 事業特性別だけで使う文書（184件）
+### 事業特性別だけで使う文書（198件）
 
 | 文書 | 版 | 状態 | 向き先と強さ | 全体図 | 共通 | 機能 | 事業 | 確認日 | URL |
 |---|---|---|---|---|---|---|---|---|---|
@@ -138,11 +150,11 @@
 | 金融庁 金融分野におけるサイバーセキュリティに関するガイドライン (`fsacyber`) | 2024年10月（公式の掲載場所にある版） | 確定 | 日本の銀行・保険・証券などの金融機関に向けた指針です。一律の対応ではなく、リスクに見合った対応を求めます。 |  |  |  | 20 | 2026-12-31 | https://www.fsa.go.jp/policy/cybersecurity/index.html ／ 本文 https://www.fsa.go.jp/common/law/cybersecurity_guideline.pdf |
 | クレジットカード・セキュリティガイドライン (`card-gl`) | 6.1版（2026年3月） | 確定 | 日本で、国際ブランドの付いたカードを扱う加盟店・カード会社・決済代行などに向けた指針です。「指針対策」と書かれた措置は、割賦販売法が求める措置の実務上の指針にあたります。同等以上の別の措置も認められます。 |  |  |  | 19 | 2026-12-31 | https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.1_published.pdf ／ 本文 https://www.j-credit.or.jp/security/pdf/Creditcardsecurityguidelines_6.1_published.pdf |
 | 地方公共団体における情報セキュリティポリシーに関するガイドライン（総務省の説明資料） (`gov-guide`) | 令和8年度版の説明資料 | 確定 | 日本の地方公共団体の、新任の担当者に向けた説明資料です。ガイドラインの本体ではありません。 |  |  |  | 18 | 2026-12-31 | https://www.soumu.go.jp/main_content/001069408.pdf ／ 本文 https://www.soumu.go.jp/main_content/001069408.pdf |
-| IMDRF/CYBER WG/N60FINAL:2020 Principles and Practices for Medical Device Cybersecurity (`imdrf-n60`) | 2020年3月18日 | 確定 | 医療機器を作る会社、医療機関、規制の当局などに向けた、国際的な推奨です。法令の義務ではありません。患者への害に範囲を絞り、個人情報の漏えいだけの場合は範囲の外です。 |  |  |  | 18 | 2026-12-31 | https://www.imdrf.org/documents/principles-and-practices-medical-device-cybersecurity ／ 本文 https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-200318-pp-mdc-n60.pdf |
+| IMDRF/CYBER WG/N60FINAL:2020 Principles and Practices for Medical Device Cybersecurity (`imdrf-n60`) | 2020年3月18日。公式のページの掲載は、2020年4月20日に公開されたこの版だけです（2026年12月31日に確認）。 | 確定 | 医療機器を作る会社、医療機関、規制の当局などに向けた、国際的な推奨です。法令の義務ではありません。患者への害に範囲を絞り、個人情報の漏えいだけの場合は範囲の外です。 |  |  |  | 18 | 2026-12-31 | https://www.imdrf.org/documents/principles-and-practices-medical-device-cybersecurity ／ 本文 https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-200318-pp-mdc-n60.pdf |
 | 医療情報システムの安全管理に関するガイドライン 第7.0版 システム運用編 (`med-sys`) | 第7.0版（2026年6月） | 確定 | 日本の医療機関などに向けたガイドラインです。遵守事項は、法令への対応として行うことを示しています。 |  |  |  | 18 | 2026-12-31 | https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html ／ 本文 https://www.mhlw.go.jp/content/10808000/001716295.pdf |
-| EBU R 143 Cybersecurity Recommendation for Media Vendors’ Systems, Software & Services (`ebu-r143`) | 第3版（2025年3月） | 確定 | 放送などのメディアの会社に、機器やサービスを買うときの条件を示す、欧州放送連合の勧めです。項目ごとの MUST などは、買う側が業者に求める優先の度合いで、法令の義務ではありません。 |  |  |  | 16 | 2026-12-31 | https://tech.ebu.ch/publications/r143 ／ 本文 https://tech.ebu.ch/docs/r/r143.pdf |
+| EBU R 143 Cybersecurity Recommendation for Media Vendors’ Systems, Software & Services (`ebu-r143`) | 第3版（2025年3月） | 確定 | 放送などのメディアの会社に、機器やサービスを買うときの条件を示す、欧州放送連合の勧めです。項目ごとの MUST などは、買う側が業者に求める優先の度合いで、法令の義務ではありません。 |  |  |  | 17 | 2026-12-31 | https://tech.ebu.ch/publications/r143 ／ 本文 https://tech.ebu.ch/docs/r/r143.pdf |
 | 地方公共団体における情報セキュリティポリシーに関するガイドライン（本体） (`gov-body`) | 令和8年3月版（2026年3月27日改定） | 確定 | 日本の地方公共団体が、方針を作って見直すときの参考です。独自の構成や表現も認めています。例文は「しなければならない」と結びますが、守る義務のある法令ではないので、強さは「必要とする」と書きました。 |  |  |  | 16 | 2026-12-31 | https://www.soumu.go.jp/main_content/001068239.pdf ／ 本文 https://www.soumu.go.jp/main_content/001068239.pdf |
-| EU GMP Annex 11 Computerised Systems (`annex11`) | 2011年1月（現行版）。2025年7月に改訂案の意見募集がありました。公式の一覧では2011年版が現行のままなので、本教材は現行版を使います。 | 確定 | EU の医薬品の製造・品質の管理（GMP）に使うコンピュータの仕組みに適用されます。 |  |  |  | 15 | 2026-12-31 | https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en ／ 本文 https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf |
+| EU GMP Annex 11 Computerised Systems (`annex11`) | 2011年1月（現行版）。2025年7月に改訂案の意見募集がありました。2026年12月31日の公式の一覧では、2011年版が現行のままなので、本教材は現行版を使います。 | 確定 | EU の医薬品の製造・品質の管理（GMP）に使うコンピュータの仕組みに適用されます。 |  |  |  | 15 | 2026-12-31 | https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en ／ 本文 https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf |
 | 英国 NCSC ほか Secure Connectivity Principles for Operational Technology (`ncscot`) | 2026年1月14日公開 | 確定 | OT を持つ組織に向けた、複数の国の機関による共同の手引きです。目標を示すもので、義務ではありません。 |  |  |  | 13 | 2026-12-31 | https://www.cisa.gov/resources-tools/resources/secure-connectivity-principles-operational-technology-ot ／ 本文 https://www.ncsc.gov.uk/files/ncsc-secure-connectivity-for-operational-technology.pdf |
 | 政府機関等のサイバーセキュリティ対策のための統一基準 (`gov-kijun`) | 令和7年度版（2026年9月14日 一部改定）。2026年10月1日から施行されています。 | 確定 | 国の行政機関・独立行政法人・指定法人が守る基準です。市区町村には直接かからないので、ここでは参考として引きました。 |  |  |  | 12 | 2026-12-31 | https://www.cyber.go.jp/policy/group/general/kijun.html ／ 本文 https://www.cyber.go.jp/pdf/policy/general/kijyunr7.pdf |
 | 政府機関等の対策基準策定のためのガイドライン (`gov-taisaku`) | 令和7年度版（2026年10月1日 一部改定）。2つの PDF に分かれています。第1〜2部と、第3部以降です。 | 確定 | 統一基準を満たす対策の例と、その解説です。国の行政機関・独立行政法人・指定法人は、例のとおりか、同等以上の対策をとります。市区町村には直接かからないので、ここでは参考として引きました。 |  |  |  | 12 | 2026-12-31 | https://www.cyber.go.jp/policy/group/general/kijun.html ／ 本文 https://www.cyber.go.jp/pdf/policy/general/guider8_6_02.pdf |
@@ -150,6 +162,7 @@
 | CPMI Reducing the risk of wholesale payments fraud related to endpoint security (`cpmifraud`) | 2018年5月 | 確定 | 大口の決済の仕組みの運営者と参加者に向けた戦略です。細かい要件は、仕組みごとの運営者が決めます。 |  |  |  | 11 | 2026-12-31 | https://www.bis.org/cpmi/publ/d178.htm ／ 本文 https://www.bis.org/publications/reducing-risk-wholesale-payments-fraud-related-endpoint-security.pdf |
 | NIST IR 8270 Introduction to Cybersecurity for Commercial Satellite Operations (`ir8270`) | 2023年7月（CSF 1.1 の番号を使う） | 確定 | 商用の衛星の運用に向けた入門の文書です。任意で使えます。 |  |  |  | 11 | 2026-12-31 | https://csrc.nist.gov/pubs/ir/8270/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8270.pdf |
 | 米国 21 CFR Part 11（電子記録・電子署名） (`part11`) | eCFR の現行の条文 | 確定 | 米国 FDA の規則が求める記録を、電子で作り保管する場合に適用されます。 |  |  |  | 11 | 2026-12-31 | https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11 |
+| PCI DSS（カード情報を守るデータセキュリティの基準） (`pci-dss`) | v4.0.1（2024年6月）。2025年3月31日まで「良い進め方」の扱いだった要件も、いまは評価の対象です。本文の PDF には直接つなげないため、公式の一覧へつないでいます。一覧の「PCI DSS」の行から開けます。 | 確定 | カードの情報を保存・処理・伝送する組織と、その安全に影響する組織が対象です。法令ではありません。準拠や証明が要るかは、カードのブランドや、加盟店と契約するカード会社などが決めます。 |  |  |  | 11 | 2026-12-31 | https://www.pcisecuritystandards.org/document_library/?category=pcidss |
 | IACS UR E26 Cyber resilience of ships (`ur-e26`) | Rev.1（2023年11月） | 確定 | 国際船級協会連合の統一の要求です。2024年7月1日以後に建造の契約をした、国際航海の旅客船や総トン数500トン以上の貨物船などに、船級協会が当てます。ほかの船には、義務のない手引きとして使えます。 |  |  |  | 11 | 2026-12-31 | https://iacs.s3.af-south-1.amazonaws.com/wp-content/uploads/2022/02/04140503/UR-E26-Rev.1-Nov-2023-CR.pdf ／ 本文 https://iacs.s3.af-south-1.amazonaws.com/wp-content/uploads/2022/02/04140503/UR-E26-Rev.1-Nov-2023-CR.pdf |
 | 重要インフラのサイバーセキュリティ対策のための統一基準 (`ciistd`) | 2026年7月31日 サイバーセキュリティ戦略本部決定 | 確定 | 政府機関に向けた基準です。事業者には、所管の省庁や業界が作る安全基準を通して届きます。 |  |  |  | 10 | 2026-12-31 | https://www.cyber.go.jp/council/cs/index.html ／ 本文 https://www.cyber.go.jp/pdf/policy/kihon-s/260731decision2.pdf |
 | CISA など Enhanced Visibility and Hardening Guidance for Communications Infrastructure (`cisa-comm`) | 2024年12月 | 確定 | 通信の設備を守る人に向けた、各国の当局の勧めです。守る義務はありません。 |  |  |  | 10 | 2026-12-31 | https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure |
@@ -163,13 +176,12 @@
 | CCSDS 355.0-B-2 Space Data Link Security Protocol (`sdls`) | 2022年7月 | 確定 | この方式で回線を守る宇宙機と地上の設備に向けた推奨標準です。採用は任意です。採用すると、shall の文に従います。 |  |  |  | 8 | 2026-12-31 | https://ccsds.org/publications/bluebooks/entry/3258/ ／ 本文 https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2025/01//355x0b2.pdf |
 | 医薬品の臨床試験の実施の基準に関する省令（GCP 省令） (`gcpjp`) | 2026年5月1日施行の条文 | 確定 | 日本で医薬品の治験を依頼する事業者と、行う医療機関などに適用されます。 |  |  |  | 7 | 2026-12-31 | https://laws.e-gov.go.jp/law/409M50000100028 |
 | 医薬品及び医薬部外品の製造管理及び品質管理の基準に関する省令（GMP 省令） (`gmpjp`) | 2026年5月1日施行の条文 | 確定 | 日本で医薬品などを製造する事業者に適用されます。化学品だけの工場には適用されません。 |  |  |  | 7 | 2026-12-31 | https://laws.e-gov.go.jp/law/416M60000100179 |
-| 個人情報の保護に関する法律 (`l-privacy`) | 2026年11月2日施行の版 | 確定 | 日本で個人情報を扱う事業者などに義務を課す法律です。 |  |  |  | 7 | 2026-12-31 | https://laws.e-gov.go.jp/law/415AC0000000057 |
 | 3GPP TS 33.501（5G のセキュリティの仕様） (`ts33501`) | V19.7.0（ETSI が2026年8月に発行） | 確定 | 5G の機器を作る会社と、網を運用する会社に向けた技術仕様です。 |  |  |  | 7 | 2026-12-31 | https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/19.07.00_60/ ／ 本文 https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/19.07.00_60/ts_133501v190700p.pdf |
 | 高等教育機関の情報セキュリティ対策のためのサンプル規程集 (`univ-rules`) | 2025年度版 | 確定 | 日本の大学などが、自分の規程を作るための見本です。守る義務はありません。 |  |  |  | 7 | 2026-12-31 | https://www.nii.ac.jp/service/upload/sp-sample-2025.pdf ／ 本文 https://www.nii.ac.jp/service/upload/sp-sample-2025.pdf |
 | SPARTA CM0044 Cyber-safe Mode (`cm0044`) | v4.0.1（2026年8月） | 更新が続く | 宇宙機と、その開発・地上の環境に向けた公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 6 | 2026-12-31 | https://sparta.aerospace.org/countermeasures/CM0044 |
 | 放送法施行規則 (`l-broadcast-r`) | 2026年9月28日施行の版 | 確定 | 日本の放送事業者に向けた省令です。放送の種類ごとに、当たる条文が違います。 |  |  |  | 6 | 2026-12-31 | https://laws.e-gov.go.jp/law/325M50080000010 |
 | 医療機関におけるサイバーセキュリティ対策チェックリスト (`med-chk`) | 令和8年度版 | 確定 | 日本の医療機関と、医療情報システムを提供する事業者に向けた点検表です。立入検査で確かめます。 |  |  |  | 6 | 2026-12-31 | https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html ／ 本文 https://www.mhlw.go.jp/content/10808000/001716185.pdf |
-| 港湾分野における情報セキュリティ確保に係る安全ガイドライン 導入編 (`port-ref`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。読んだのは、背景説明資料と導入編です。対策の中身を書いた、経営者層編・セキュリティ責任者編・システム構築・運用者編・港湾管理者等編は読んでいません。 |  |  |  | 6 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879956.pdf |
+| 港湾分野における情報セキュリティ確保に係る安全ガイドライン 導入編 (`port-ref`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。ただし、対策の編の具体例には、港湾運送事業法で必須だと示された所があります。 |  |  |  | 6 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879956.pdf |
 | CCSDS 355.1-B-1 SDLS Extended Procedures (`sdlsep`) | 2020年2月 | 確定 | この方式で回線を守る宇宙機と地上の設備に向けた推奨標準です。採用は任意です。採用すると、shall の文に従います。 |  |  |  | 6 | 2026-12-31 | https://ccsds.org/publications/bluebooks/entry/3259/ ／ 本文 https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2025/01//355x1b1.pdf |
 | SPARTA（宇宙機への攻撃と対策の一覧） (`sparta`) | v4.0.1（2026年8月24日公開） | 更新が続く | 宇宙機と、その開発・地上の環境に向けた公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 6 | 2026-12-31 | https://sparta.aerospace.org/ |
 | 内閣官房・内閣府 サイバー対処能力強化法等の施行について (`acdlaw`) | 2026年9月 | 確定 | 指定された基幹インフラ事業者（15分野258事業者）に、届出と報告の義務があります。資料は法律の説明で、条文ではありません。 |  |  |  | 5 | 2026-12-31 | https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf ／ 本文 https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf |
@@ -191,10 +203,12 @@
 | EU 規則 2024/2847（サイバーレジリエンス法） (`cra`) | 2027年12月11日から適用（報告の義務は2026年9月11日から） | 確定 | EU の市場に、デジタルの要素を持つ製品を出す製造者などに適用されます。工場の中の守りの規則ではありません。 |  |  |  | 4 | 2026-12-31 | https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng |
 | NIST IR 8323 Rev. 1 Foundational PNT Profile (`ir8323`) | 2023年1月（CSF 1.1 の番号を使う） | 確定 | 位置・航法・時刻（PNT）の情報を使う組織に向けた、任意のプロファイルです。 |  |  |  | 4 | 2026-12-31 | https://csrc.nist.gov/pubs/ir/8323/r1/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8323r1.pdf |
 | 割賦販売法 (`l-card`) | 2025年6月1日施行の版 | 確定 | 日本で、クレジットカード番号などを扱う事業者（加盟店を含む）に義務を課す法律です。 |  |  |  | 4 | 2026-12-31 | https://laws.e-gov.go.jp/law/336AC0000000159 |
+| 経済産業省 工場システムにおけるサイバー・フィジカル・セキュリティ対策ガイドライン Appendix【スマート化を進める上でのポイント】 (`meti-factory-app`) | Ver 1.1（2025年4月11日） | 確定 | 工場を外の網やクラウドにつないでいく会社に向けた、任意の手引きです。本編と合わせて使います。守る義務はありません。 |  |  |  | 4 | 2026-12-31 | https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline.html ／ 本文 https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline_appendix01_ver1.1.pdf |
 | EU 実施規則 2023/203（Part-IS） (`partis`) | 2026年2月22日から適用 | 確定 | EU の規則の下で認可を受けた運航・整備・訓練などの組織に適用されます。日本の国内だけの事業には、直接は適用されません。 |  |  |  | 4 | 2026-12-31 | https://eur-lex.europa.eu/eli/reg_impl/2023/203/oj/eng |
-| 港湾分野における情報セキュリティ確保に係る安全ガイドライン 付属資料1（背景説明資料） (`port`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。読んだのは、背景説明資料と導入編です。対策の中身を書いた、経営者層編・セキュリティ責任者編・システム構築・運用者編・港湾管理者等編は読んでいません。 |  |  |  | 4 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879951.pdf |
+| 港湾分野における情報セキュリティ確保に係る安全ガイドライン 付属資料1（背景説明資料） (`port`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。ただし、対策の編の具体例には、港湾運送事業法で必須だと示された所があります。 |  |  |  | 4 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879951.pdf |
 | NIST SP 800-171 Rev. 3 Protecting Controlled Unclassified Information (`sp800-171`) | 2024年5月 | 確定 | 米国の連邦政府の管理対象の情報（CUI）を扱う、政府の外の組織に向けた要求です。ほかの組織は、参考として使えます。 |  |  |  | 4 | 2026-12-31 | https://csrc.nist.gov/pubs/sp/800/171/r3/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r3.pdf |
 | MITRE ATT&CK T1213 Data from Information Repositories (`t1213`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 4 | 2026-12-31 | https://attack.mitre.org/techniques/T1213/ |
+| EU GMP Annex 11 Computerised Systems 改訂の案 (`annex11-draft`) | 2025年7月の意見募集の案（募集は10月7日に終了） | 草案 | 意見を集めるための案です。まだ効力はなく、確定までに変わることがあります。 |  |  |  | 3 | 2026-12-31 | https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en ／ 本文 https://health.ec.europa.eu/document/download/40231f18-e564-4043-94de-c031f813d38b_en?filename=mp_vol4_chap4_annex11_consultation_guideline_en.pdf |
 | AWS SaaS の設計の基礎（顧客の分離） (`aws-iso`) | 更新が続く製品の文書 | 更新が続く | AWS を使う人に向けた製品の説明です。守る義務のある基準ではありません。 |  |  |  | 3 | 2026-12-31 | https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/tenant-isolation.html |
 | AWS CloudTrail の組織の証跡 (`aws-trail`) | 更新が続く製品の文書 | 更新が続く | AWS を使う人に向けた製品の説明です。守る義務のある基準ではありません。 |  |  |  | 3 | 2026-12-31 | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html |
 | AWS Backup Vault Lock (`aws-vault`) | 更新が続く製品の文書 | 更新が続く | AWS を使う人に向けた製品の説明です。守る義務のある基準ではありません。 |  |  |  | 3 | 2026-12-31 | https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html |
@@ -218,7 +232,6 @@
 | MITRE ATT&CK M0953 Data Backup (`m0953`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 3 | 2026-12-31 | https://attack.mitre.org/mitigations/M0953/ |
 | 医療情報システムの安全管理に関するガイドライン 第7.0版 経営管理編 (`med-kei`) | 第7.0版 | 確定 | 日本の医療機関などに向けたガイドラインです。遵守事項は、法令への対応として行うことを示しています。 |  |  |  | 3 | 2026-12-31 | https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html ／ 本文 https://www.mhlw.go.jp/content/10808000/001716291.pdf |
 | 医療情報システムの安全管理に関するガイドライン 第7.0版 企画管理編 (`med-kik`) | 第7.0版（2026年5月） | 確定 | 日本の医療機関などに向けたガイドラインです。遵守事項は、法令への対応として行うことを示しています。 |  |  |  | 3 | 2026-12-31 | https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html ／ 本文 https://www.mhlw.go.jp/content/10808000/001716292.pdf |
-| PCI SSC 決済ページの安全と、カード情報の盗み取りを防ぐ手引きの案内 (`pci-skim`) | 2025年3月 | 確定 | カード情報を扱う加盟店とサービス事業者に向けた、PCI DSS の要求の補足の案内です。 |  |  |  | 3 | 2026-12-31 | https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming |
 | 衛星リモートセンシング記録の適正な取扱いの確保に関する法律 (`rsact`) | 2025年6月1日施行の条文 | 確定 | 国内の無線設備で、細かく見える観測の装置を使う人と、その記録を持つ人に適用されます。対象の装置は、内閣府令の基準で決まります。 |  |  |  | 3 | 2026-12-31 | https://laws.e-gov.go.jp/law/428AC0000000077 |
 | SLSA Build Track（作る工程の信頼の段階） (`slsa`) | v1.2 | 確定 | ソフトを作る組織に向けた、業界の仕様です。採用は任意です。 |  |  |  | 3 | 2026-12-31 | https://slsa.dev/spec/v1.2/build-track-basics |
 | NIST SP 1800-24 Securing PACS (`sp1800-24`) | 2020年12月 | 確定 | 医用画像の保管の仕組みを守る、実装の見本です。任意で使えます。 |  |  |  | 3 | 2026-12-31 | https://csrc.nist.gov/pubs/sp/1800/24/final ／ 本文 https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-24.pdf |
@@ -258,8 +271,12 @@
 | MITRE ATT&CK M0930 Network Segmentation (`m0930`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 2 | 2026-12-31 | https://attack.mitre.org/mitigations/M0930/ |
 | MITRE ATT&CK M0937 Filter Network Traffic (`m0937`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 2 | 2026-12-31 | https://attack.mitre.org/mitigations/M0937/ |
 | PCI SSC FAQ 1588（SAQ A の条件とスクリプト） (`pci-faq`) | 公開中の版 | 更新が続く | 自己問診票 SAQ A を使う、ネットショップの加盟店に向けた答えです。 |  |  |  | 2 | 2026-12-31 | https://www.pcisecuritystandards.org/faqs/1588/ |
+| PCI SSC 決済ページの安全と、カード情報の盗み取りを防ぐ手引きの案内 (`pci-skim`) | 2025年3月 | 確定 | カード情報を扱う加盟店とサービス事業者に向けた、PCI DSS の要求の補足の案内です。 |  |  |  | 2 | 2026-12-31 | https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming |
+| 港湾分野における情報セキュリティ確保に係る安全ガイドライン セキュリティ責任者編 (`port-ciso`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。ただし、対策の編の具体例には、港湾運送事業法で必須だと示された所があります。 |  |  |  | 2 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879958.pdf |
+| 港湾分野における情報セキュリティ確保に係る安全ガイドライン システム構築・運用者編 (`port-sys`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。ただし、対策の編の具体例には、港湾運送事業法で必須だと示された所があります。 |  |  |  | 2 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879959.pdf |
 | RFC 7593 The eduroam Architecture for Network Roaming (`rfc7593`) | 2015年9月、情報提供の文書 | 確定 | 大学などの無線 LAN を相互に使う仕組みの説明です。標準の仕様ではありません。 |  |  |  | 2 | 2026-12-31 | https://www.rfc-editor.org/rfc/rfc7593.html |
 | 衛星リモートセンシング記録の適正な取扱いの確保に関する法律施行規則 (`rsrule`) | 2025年5月30日施行の条文 | 確定 | 同じ名前の法律の許可を受ける人と、その記録を持つ人に適用されます。 |  |  |  | 2 | 2026-12-31 | https://laws.e-gov.go.jp/law/429M60000002041 |
+| Swift 顧客セキュリティプログラムの公開の説明（Understand Controls） (`swift-csp`) | 更新が続く公開のページ。文書の一覧では、2026年末までの証明は v2026、2027年後半の証明は v2027 を使うと案内しています。 | 更新が続く | Swift の網を使う会社に向けた説明です。管理策の本文（CSCF）ではありません。 |  |  |  | 2 | 2026-12-31 | https://www.swift.com/myswift/customer-security-programme/understand-controls |
 | MITRE ATT&CK T0831 Manipulation of Control (`t0831`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 2 | 2026-12-31 | https://attack.mitre.org/techniques/T0831/ |
 | MITRE ATT&CK T0880 Loss of Safety (`t0880`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 2 | 2026-12-31 | https://attack.mitre.org/techniques/T0880/ |
 | MITRE ATT&CK T0883 Internet Accessible Device (`t0883`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 2 | 2026-12-31 | https://attack.mitre.org/techniques/T0883/ |
@@ -290,6 +307,8 @@
 | Microsoft Learn Azure Virtual Desktop (`az-vd`) | 2025年1月に更新された版 | 更新が続く | Azure などを使う人に向けた製品の説明です。守る義務のある基準ではありません。 |  |  |  | 1 | 2026-12-31 | https://learn.microsoft.com/en-us/azure/virtual-desktop/overview |
 | Azure ExpressRoute の高可用の設計 (`azer`) | 公式ドキュメント（2026年12月31日に確認） | 更新が続く | サービスの提供者による製品の説明です。規格や法令の要求ではありません。 |  |  |  | 1 | 2026-12-31 | https://learn.microsoft.com/en-us/azure/expressroute/designing-for-high-availability-with-expressroute |
 | Azure Key Vault Managed HSM (`azhsm`) | 公式ドキュメント（2026年12月31日に確認） | 更新が続く | サービスの提供者による製品の説明です。規格や法令の要求ではありません。 |  |  |  | 1 | 2026-12-31 | https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview |
+| クレジットカード・セキュリティガイドライン 附属文書14（EMV 3-D セキュアの導入の手引き） (`card-3ds`) | 2.1版（2026年3月） | 確定 | 日本で、ネットの店としてカードを受ける加盟店などに向けた、ガイドラインの附属の文書です。 |  |  |  | 1 | 2026-12-31 | https://www.j-credit.or.jp/security/pdf/secure_installation_guide.pdf ／ 本文 https://www.j-credit.or.jp/security/pdf/secure_installation_guide.pdf |
+| クレジットカード・セキュリティガイドライン 附属文書15（店頭での本人確認の方法） (`card-cvm`) | 1.3版（2026年3月） | 確定 | 日本で、店頭でカードを受ける加盟店とカード会社などに向けた、ガイドラインの附属の文書です。 |  |  |  | 1 | 2026-12-31 | https://www.j-credit.or.jp/security/pdf/guidelines_for_identity_verification_methods.pdf ／ 本文 https://www.j-credit.or.jp/security/pdf/guidelines_for_identity_verification_methods.pdf |
 | 33 CFR Part 101 Subpart F（米国の海事のサイバー対策の規則） (`cfr101`) | 2026年12月31日時点の条文 | 更新が続く | 米国籍の船と、米国の港の施設などの事業者に義務を課す規則です。外国籍の船には当たりません。 |  |  |  | 1 | 2026-12-31 | https://www.ecfr.gov/current/title-33/chapter-I/subchapter-H/part-101/subpart-F |
 | SPARTA CM0055 Secure Command Mode(s) (`cm0055`) | v4.0.1（2026年8月） | 更新が続く | 宇宙機と、その開発・地上の環境に向けた公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://sparta.aerospace.org/countermeasures/CM0055 |
 | DICOM PS3.15 Security and System Management Profiles (`dicom15`) | 現行版（更新が続く） | 更新が続く | 医用画像をやり取りする機器とソフトに向けた規格です。どの方式に対応するかは、製品ごとに宣言します。 |  |  |  | 1 | 2026-12-31 | https://dicom.nema.org/medical/dicom/current/output/html/part15.html |
@@ -299,13 +318,19 @@
 | 政府機関等のサイバーセキュリティ対策のための統一規範 (`gov-kihan`) | 2026年9月14日改定。2026年10月1日から施行されています。 | 確定 | 国の行政機関・独立行政法人・指定法人に向けた規範です。地方公共団体は、対象に挙がっていません。 |  |  |  | 1 | 2026-12-31 | https://www.cyber.go.jp/policy/group/general/kijun.html ／ 本文 https://www.cyber.go.jp/pdf/policy/general/kihanr7.pdf |
 | 総務省 今年度のガイドラインの改定方針について (`gov-next`) | 2026年9月9日の会議資料。決まった要求ではなく、検討の途中の案です。 | 草案 | 日本の地方公共団体のガイドラインを直す方針を話し合う資料です。 |  |  |  | 1 | 2026-12-31 | https://www.soumu.go.jp/main_content/001094220.pdf ／ 本文 https://www.soumu.go.jp/main_content/001094220.pdf |
 | IMO 決議 MSC.428(98) (`imo428`) | 2017年6月16日採択 | 確定 | 各国の海事の当局に向けた決議です。船の安全管理の仕組みに、サイバーの危険を入れるよう促します。 |  |  |  | 1 | 2026-12-31 | https://wwwcdn.imo.org/localresources/en/OurWork/Security/Documents/Resolution%20MSC.428(98).pdf ／ 本文 https://wwwcdn.imo.org/localresources/en/OurWork/Security/Documents/Resolution%20MSC.428(98).pdf |
+| ISMAP 制度の見直しについて (`ismap-review`) | 2026年3月 | 確定 | 国の機関がクラウドを買うときの評価の制度について、見直しの進み具合をまとめた説明の資料です。基準の本文ではありません。 |  |  |  | 1 | 2026-12-31 | https://www.ismap.go.jp/csm?id=kb_article_view&sysparm_article=KB0010005 |
 | IPA セキュリティ要件適合評価及びラベリング制度（JC-STAR） (`jcstar`) | 公式ページ（2026年12月31日に確認） | 更新が続く | IoT 製品の会社が申請し、合うと認められた製品にラベルが付く制度です。公式ページに、市場へ出す条件だという説明は見つかりませんでした。 |  |  |  | 1 | 2026-12-31 | https://www.ipa.go.jp/security/jc-star/index.html |
+| 日本電気技術規格委員会 JESC Z0003（スマートメーターシステムセキュリティガイドライン）の説明のページ (`jesc-z0003`) | 2025年版（2025年2月18日承認、第2回改定） | 確定 | 規格の承認の日と、改定の要点を示すページです。規格の本文ではありません。 |  |  |  | 1 | 2026-12-31 | https://www.jesc.gr.jp/jesc-assent/private/jesc_Z0003_25.html |
+| 日本電気技術規格委員会 JESC Z0004（電力制御システムセキュリティガイドライン）の説明のページ (`jesc-z0004`) | 2025年版（2025年2月18日承認、第2回改定） | 確定 | 規格の承認の日と、改定の要点を示すページです。規格の本文ではありません。 |  |  |  | 1 | 2026-12-31 | https://www.jesc.gr.jp/jesc-assent/private/jesc_Z0004_25.html |
 | 地方自治法 (`l-local`) | 2026年12月3日施行の版 | 確定 | 日本の地方公共団体に向けた法律です。 |  |  |  | 1 | 2026-12-31 | https://laws.e-gov.go.jp/law/322AC0000000067 |
 | MITRE ATT&CK M0807 Network Allowlists (`m0807`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/mitigations/M0807/ |
 | MITRE ATT&CK M0934 Limit Hardware Installation (`m0934`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/mitigations/M0934/ |
 | MITRE ATT&CK M0947 Audit (`m0947`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/mitigations/M0947/ |
 | EU 機械規則 2023/1230 (`machreg`) | 2027年1月から適用（一部は先に適用ずみ） | 確定 | EU の市場に出す機械と、その製造者に適用されます。自社の工場で使うだけの日本の設備には、直接は適用されません。 |  |  |  | 1 | 2026-12-31 | https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng |
-| EU 指令 2022/2555（NIS2） (`nis2`) | 2022年12月 | 確定 | EU の加盟国が国内法にして適用します。日本の国内だけの事業には、直接は適用されません。 |  |  |  | 1 | 2026-12-31 | https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng |
+| 経済産業省 民間宇宙システムにおけるサイバーセキュリティ対策ガイドライン 添付資料2（NIST CSF 2.0 と、宇宙システムに特有の対策との対応） (`meti-space-csf`) | Ver 2.0（2024年3月） | 確定 | 指針に付いた、参考の表（Excel）です。書かれている細かさが違うため、完全な対応ではないと断っています。 |  |  |  | 1 | 2026-12-31 | https://www.meti.go.jp/shingikai/mono_info_service/sangyo_cyber/wg_seido/wg_uchu_sangyo/downloadfiles/20240327_4.xlsx |
+| 経済産業省 民間宇宙システムにおけるサイバーセキュリティ対策ガイドライン 添付資料1（対策要求事項チェックリスト） (`meti-space-list`) | Ver 2.0（2024年3月） | 確定 | 指針の要求事項を、向けた相手ごとに並べた点検の表（Excel）です。項目は例で、足したり減らしたりしてよいとされています。守る義務はありません。 |  |  |  | 1 | 2026-12-31 | https://www.meti.go.jp/shingikai/mono_info_service/sangyo_cyber/wg_seido/wg_uchu_sangyo/downloadfiles/20240327_3.xlsx |
+| 経済産業省 民間宇宙システムにおけるサイバーセキュリティ対策ガイドライン 添付資料3（情報セキュリティ関連規程のサンプル） (`meti-space-rules`) | Ver 2.0（2024年3月） | 確定 | 社内の規程を作るときの見本（Word）です。調達の条件に使うのは適当でないと書かれています。 |  |  |  | 1 | 2026-12-31 | https://www.meti.go.jp/shingikai/mono_info_service/sangyo_cyber/wg_seido/wg_uchu_sangyo/downloadfiles/20240327_5.docx |
+| 港湾分野における情報セキュリティ確保に係る安全ガイドライン 港湾管理者等編 (`port-adm`) | 第3版（2026年5月13日） | 確定 | 日本の港湾の事業者に向けたガイドラインです。国が定める推奨の基準にあたり、罰則で強いる法令の条文ではありません。ただし、対策の編の具体例には、港湾運送事業法で必須だと示された所があります。 |  |  |  | 1 | 2026-12-31 | https://www.mlit.go.jp/kowan/kowan_cybersecurity.html ／ 本文 https://www.mlit.go.jp/kowan/content/001879960.pdf |
 | 英国 つながる消費者向け製品のセキュリティの規則（政府の案内） (`psti`) | 2025年3月17日更新 | 確定 | 英国の消費者に、つながる製品を売る製造者・輸入者・販売者に適用されます。2024年4月29日から適用されています。 |  |  |  | 1 | 2026-12-31 | https://www.gov.uk/guidance/regulations-consumer-connectable-product-security |
 | MITRE ATT&CK T0822 External Remote Services (`t0822`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/techniques/T0822/ |
 | MITRE ATT&CK T0826 Loss of Availability (`t0826`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/techniques/T0826/ |
@@ -315,6 +340,7 @@
 | MITRE ATT&CK T1133 External Remote Services (`t1133`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/techniques/T1133/ |
 | MITRE ATT&CK T1498 Network Denial of Service (`t1498`) | v20 系（2026年12月に確認） | 更新が続く | 実際の攻撃で観測された手口と対策の、公開の知識集です。規制ではなく、使うかどうかは任意です。 |  |  |  | 1 | 2026-12-31 | https://attack.mitre.org/techniques/T1498/ |
 | IACS UR E27 Cyber resilience of on-board systems and equipment (`ur-e27`) | Rev.1（2023年9月） | 確定 | 国際船級協会連合の統一の要求です。UR E26 の対象の船に載せる、機器とシステムに当てます。 |  |  |  | 1 | 2026-12-31 | https://iacs.s3.af-south-1.amazonaws.com/wp-content/uploads/2022/05/29103853/UR-E27-Rev.1-Sep-2023-CLN.pdf ／ 本文 https://iacs.s3.af-south-1.amazonaws.com/wp-content/uploads/2022/05/29103853/UR-E27-Rev.1-Sep-2023-CLN.pdf |
+| IACS の統一の要求の一覧（UR E） (`ur-list`) | 公開中の一覧（2026年12月31日に確認） | 更新が続く | 国際船級協会連合が、統一の要求の現行の版を載せている一覧です。 |  |  |  | 1 | 2026-12-31 | https://iacs.org.uk/resolutions/unified-requirements/ur-e |
 <!-- /自動 -->
 
 ## 2. 通信の決まり（図の線の札）
@@ -387,24 +413,19 @@
 
 | 文書や内容 | 理由 | 画面での扱い |
 |---|---|---|
-| 各国のデータの移転と、従業員の監視の決まり | 法令の原文を確かめていない。EU の規則は、公式サイトから本文を取得できなかった | 国ごとの要件は書いていない |
+| F-22・F-21 の表にない国（中国・米国など）の法令、各国の政令や規則、EU 加盟国の国内法、業種ごとの決まり、マレーシアの漏えいの報告 | 本文を読んでいない。表にある国のうち、タイとベトナムは公式ではない英訳、マレーシアは法律ではなく当局の指針で読んだ。シンガポールとフィリピンは一部の条だけを読んだ | F-22 に移転の条件（8つ）、F-21 に報告の期限（7つ）、F-65 に働く人の見張りを書き、残りを「未確認」とした |
 | CIS Benchmarks のうち、Microsoft 365 の 8.0.0、Google Cloud、EKS・AKS・GKE の各版 | AWS 7.1.0・Azure 7.0.0・Kubernetes 2.1.0・Microsoft 365 7.0.0・Windows Server 2022 5.1.1 は本文を読んだ。ほかは読んでいない。Windows Server 2022 は、公式の一覧に 5.1.0 と載っていて、食い違いの理由は確かめられなかった | 読んだ版だけを、番号・PDF のページ・短い要旨で引いた。題名の一覧・手順・設定値の表は載せない。PDF は再配布できないため、製品別の案内のページへリンクした。版の差は A-22 に書いた |
-| AWS Security Hub CSPM が対応する CIS の最新の版 | 使った提供元のページだけでは、最新の版まで確かめられなかった | A-22 で、使う日に確かめるよう書いた |
-| Google Cloud の記録の保存の日数 | 提供元の別のページにある値で、確かめていない | A-19 で日数を書いていない |
-| Databricks の目録と AWS の目録の間で、行と列の制限が引き継がれるか | 公式の文書で確かめられなかった | F-70 で、つなぐ前に試すよう書いた |
-| 経済産業省「民間宇宙システムにおけるサイバーセキュリティ対策ガイドライン」の添付資料1〜3 | 本編（Ver 2.0）は本文を読んだ。別のファイルの添付資料は読んでいない | 本編だけを根拠にした。添付資料の中身は引いていない |
-| 経済産業省「工場システムにおけるサイバー・フィジカル・セキュリティ対策ガイドライン」の Appendix「スマート化を進める上でのポイント」 | 本編（Ver 1.1）は本文を読んだ。別の文書の Appendix は読んでいない | 本編だけを根拠にした。Appendix の中身は引いていない |
-| 電力制御システム・スマートメーターのガイドライン（JESC Z0004・Z0003） | 公式の一覧で、番号と年だけを確かめた | 中身は引いていない |
-| FISC の安全対策基準、PCI DSS、Swift の CSCF | 有償か、利用の条件への同意が要る。または本文を取得できなかった | 項目の番号は引いていない |
-| ISMAP の管理基準と、登録の一覧の中身 | 自動の取得が断られたか、応答がなかった | 番号は引いていない。統一基準とガイドラインが ISMAP について書いた所だけを引いた |
+| Databricks の目録と AWS の目録の間で、行と列の制限が引き継がれるか | Databricks の公式のページには、Unity Catalog の側で制限をかけられるとあるが、引き継ぎは書かれていない | F-70 で、両方で制限をかけ、つなぐ前に試すよう書いた |
+| 電力制御システム・スマートメーターのガイドライン（JESC Z0004・Z0003） | 本文は有償で、読んでいない。公式の説明のページは読んだ | 承認日と改定の要点だけを書いた |
+| FISC の安全対策基準（第14版） | 有償で、読んでいない | 版と販売のページだけを書いた |
+| Swift の CSCF | 開示に条件がある文書 | 中身を載せず、公開のページの説明だけを引いた |
+| PCI DSS v4.0.1 の、引いていない要件 | 引いた要件と、適用の範囲などの章だけを読んだ。著作権の表示がある | 要件の番号と、自分の言葉の短い要旨だけを書いた |
+| ISMAP の登録の一覧と、いまの管理基準 | 一覧は年末年始の停止で見られなかった（2027年1月4日 9:30 から稼働の表示）。見直しの資料（2026年3月）は読んだ。管理基準マニュアルの1・2章（2022年7月改定）は一部だけを見ており、いまの版かは分からない | 見直しの予定だけを引いた。番号は引いていない |
 | 政府機関等のガイドラインの、各回の改定で変わった所 | 2025年7月の版と2026年10月の版を比べた。間の2つの版（2025年9月、2026年6月）の本文は読んでいない | 多要素認証の変更は、どの回かを書いていない。ほかは、改定履歴の題と合う所だけ「2026年6月の改定で強化」と書いた |
 | 総務省の自治体向けガイドラインの本体の、引いていない節 | 令和8年3月版の本文のうち、引いた節とその前後だけを読んだ。全422ページは通して読んでいない | 引いた節のページだけを書いた |
-| クレジットカード・セキュリティガイドライン 6.1版の附属文書（セキュリティ対策導入ガイドなど） | 本編は本文を読んだ。別のファイルの附属文書は読んでいない | 本編だけを根拠にした。附属文書の中身は引いていない |
-| 国際船級協会連合の UR E26・E27 に、Rev.1 より新しい版があるか | Rev.1 の本文は読んだ。公開元の一覧では、最新の版を確かめられなかった | Rev.1 を根拠にし、I-56-4 で、契約の前に確かめるよう書いた |
-| EU 指令 2022/2555 の第23条（重大な出来事の報告の期限） | 実施規則 2024/2690 の本文は読んだ。元の指令の第23条は確かめていない | I-57-4 で、期限の数字を書いていない |
-| EBU R 143 第3版の点検表（表計算ファイル） | 勧告の PDF は本文を読んだ。別のファイルの点検表は開いていない | 勧告の PDF だけを根拠にした |
-| 港湾分野の安全ガイドライン 第3版の本編のうち、経営者層編・セキュリティ責任者編・システム構築・運用者編・港湾管理者等編 | 背景説明資料と導入編は読んだ。別のファイルの4つの編は読んでいない | 背景説明資料と導入編だけを根拠にした。適用の範囲に、読んでいない編を書いた |
-| IMDRF N60 に、2020年3月の版より新しい版があるか | 2020年3月の版の本文は読んだ。公開元の一覧では、最新の版を確かめられなかった | 2020年3月の版を根拠にした |
+| クレジットカード・セキュリティガイドライン 6.1版の附属文書のうち、14・15 以外 | 14・15・20 は読んだ。20 の別紙は一部だけを見た。20 には、許可なくセミナーなどで使わないよう求める文がある | 14 と 15 だけを引いた。20 は引いていない |
+| 港湾運送事業法の条文 | 港湾分野の安全ガイドライン 第3版は全部の編を読んだ。元になる法律の条文は読んでいない | 「必須」は、ガイドラインの印によると書いた |
+| EU GMP Annex 11 の改訂の案 | 案は読んだ。確定の時期は、公式のページで見つからなかった | 草案として、参考だけに引いた |
 | 教育情報セキュリティポリシーのガイドラインの改定案（2026年12月） | 草案のため | 確定版（令和7年3月）を根拠にした |
 | AWS IoT Greengrass で、切断中にためられる量 | 公式の説明で確かめられなかった | 値を書いていない |
 
@@ -413,27 +434,21 @@
 <!-- 自動:未確認 -->
 | 図 | 画面の文 |
 |---|---|
-| A-06 | 各国のデータの移転の決まりは、法令の本文を確かめていないため、国ごとの要件は書いていません。 |
-| A-08 | 従業員の監視と、個人の情報の国外への移転について、各国の法令の本文は確かめていません。国ごとに専門家と確かめてください。 |
+| A-06、A-08、F-06、F-56 | 中国・米国など、[F-22 の表](functions.html#det-choice/law)にない国の法令と、業種ごとの決まりは、本文を確かめていません。対象の国では、専門家に確かめてください。 |
 | A-22 | 公式の一覧と、本文を読んだ版が2つ食い違います。Microsoft 365 は一覧の最新が 8.0.0 で、本文は 7.0.0 までしか確かめていません。Windows Server 2022 は、一覧が 5.1.0、読んだ本文が 5.1.1 です。使う日に、一覧で確かめてください。 |
-| A-26 | 東南アジアの各国から日本へ、どの情報をどんな条件で移せるかは、国ごとの法令の原文を確かめていません。法務の確認が要ります。 |
-| A-26 | 「国の中に閉じる」と置いたのは、架空のグループの前提です。どの情報に、どの法令のどの条が当たるかは、本教材では確かめていません。 |
-| F-06 | 国ごとの法令の本文は、本教材では確認していません。対象の国の条文を、法務の担当と確かめてください。 |
-| F-21 | 国ごとの報告の期限と相手は、本教材では確認していません。現地の法務に確かめてください。 |
-| F-22 | 国外へ移すときの条件は国によって違います。本教材では、国ごとの条文を確認していません。 |
-| F-56 | どの国の法令がどの保管場所を求めるかは、本教材では確認していません。公開する国の法務に確かめてください。 |
-| F-57 | 業種や国ごとの、契約の持ち方の決まりは確認していません。 |
-| F-65 | 働く人の行動を調べてよい条件は、国によって違います。本教材では条文を確認していません。 |
-| F-74 | 遠くから見ることが国外への移転に当たるかは、国の法令によって違います。本教材では条文を確認していません。現地の法務に確かめてください。 |
-| I-03-4、I-03 | 国際送金の網が利用者に求める管理策（CSCF）は、公開のページから本文を取得できませんでした。本文は未確認です。網につなぐ会社は、最新の版を利用者のページで必ず確かめてください。 |
-| I-03-4 | FISC の安全対策基準（第14版、2026年3月）は有償の文書です。本文は未確認のため、項目の番号は引いていません。 |
-| I-03-4 | カードの番号を扱う場合の PCI DSS（v4.0.1）は、利用の条件に同意して入手する文書です。本文は未確認です。 |
-| I-05-4 | 電力制御システムセキュリティガイドライン（JESC Z0004、2025年）と、スマートメーターシステムセキュリティガイドライン（JESC Z0003、2025年）は、本文を確認できていません。公式の一覧で、番号と年だけを確かめました。中身は引いていないので、必ず最新の版を入手して照らしてください。 |
-| I-06-5 | 改訂の案の内容と、確定の時期は確認できていません。この教材は、現行の2011年の版だけを根拠にしています。 |
-| I-56-4 | UR E26 と E27 は、Rev.1 の本文を読みました。これより新しい版がないかは、公開元の一覧で確かめられていません。新しい船の契約の前に、船級協会に確かめてください。 |
-| I-57-4 | EU の報告の期限は、元になる指令 2022/2555 の第23条にあります。この教材では第23条の本文を確かめていないため、期限の数字は書いていません。EU の顧客に提供する場合は、先に確かめてください。 |
+| A-26 | 日本の保護の水準が、それぞれの国の求める「同等」や「十分」に当たるかは、確かめていません。東南アジアでも、[F-22 の表](functions.html#det-choice/law)にない国の条文は読んでいません。移す前に、専門家の確認が要ります。 |
+| A-26 | 中国を「国の中に閉じる」と置いたのは、架空のグループの前提です。中国の法令の本文は確かめていないため、閉じる義務があるとは言えません。 |
+| F-21 | マレーシアの漏えいの報告の決まり、表にない国の法令、業種ごとの決まりは、本文を確かめていません。現地の専門家に確かめてください。 |
+| F-22 | 中国・米国など、表にない国の法令、各国の政令や規則、業種ごとの決まりは、本文を確かめていません。対象の国では、専門家に確かめてください。 |
+| F-57 | 国外への移転と事故の報告について読んだ条文には、クラウドの契約をだれの名前で持つかの定めはありませんでした。金融などの業種ごとの決まりは、本文を確かめていません。専門家に確かめてください。 |
+| F-65 | ここに挙げていない国の、働く人を調べるときの決まりと、EU の加盟国の国内法は、本文を確かめていません。上の3つも要旨だけで、法的な助言ではありません。対象の国の専門家に確かめてください。 |
+| F-74 | 遠くから画面で見るだけで移転に当たるかを、はっきり書いた条文は、[F-22 の表](functions.html#det-choice/law)の8つで読んだ範囲にありませんでした。当局の解釈は確かめていません。現地の専門家に確かめてください。 |
+| I-03-4、I-03 | 国際送金の網が利用者に求める管理策（CSCF）は、開示に条件がある文書なので、中身を載せていません。利用者は、公式の一覧から最新の版を読んでください。 |
+| I-03-4 | FISC の安全対策基準（第14版、2026年3月25日）は、PDF で販売されています。会員でない会社は3,000円（税込）、会員は無料です。本文は読んでいないため、項目の番号は引いていません。 |
+| I-05-4 | JESC Z0004 と Z0003 の本文は有償で、この教材では読んでいません。細かな要求は、日本電気協会から本文を買って照らしてください。 |
+| I-06-5 | 改訂の版が確定する時期は、公式のページで見つかりませんでした。この教材の設計は、現行の2011年の版を根拠にし、案は先の見通しとしてだけ使っています。 |
 | I-02 | 機体の中のネットワークの設計基準は、公開の本文を確認できていません。機体の中の守りは、製造者の手順書に従ってください。 |
-| I-54 | ISMAP の登録の一覧は、自動の取得を断られたため、確認できていません。使う前に、対象のサービスと地域が登録の範囲に入っているかを確かめてください。 |
+| I-54 | ISMAP の登録の一覧の中身は、この教材に載せていません。使う前に一覧を開き、対象のサービスと地域が登録の範囲に入っているかを確かめてください。 |
 <!-- /自動 -->
 
 ## 5. 読むときの注意

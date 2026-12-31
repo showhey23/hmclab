@@ -61,7 +61,7 @@
 | JCAO | 法令・政府の文書 | [内閣府「AI法」](https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html) | 公布・施行日、指針 | d1-1a |
 | JPLAN | 法令・政府の文書 | [内閣府「人工知能基本計画」](https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html) | 2026年7月14日の改定 | d1-1a |
 | JGL | 法令・政府の文書 | [総務省・経済産業省「AI事業者ガイドライン」第1.2版 概要](https://www.soumu.go.jp/main_content/001064299.pdf) | 主体の区分と共通の指針 | d1-1a, d3-3d |
-| CO | 法令・政府の文書 | [コロラド州議会 SB26-189](https://leg.colorado.gov/bills/sb26-189) | SB 24-205 を廃止・再制定 | d1-1a |
+| CO | 法令・政府の文書 | [コロラド州議会 SB26-189](https://leg.colorado.gov/bills/sb26-189) | SB 24-205 を廃止・再制定。署名済みの条文（2026-05-14）で、施行日と義務の要旨を照合（2026-12-31） | d1-1a |
 | COX | 二次情報 | [Chambers「Artificial Intelligence 2026 – Colorado」](https://chambers.com/practice-guides/guides/artificial-intelligence-2026/usa-colorado/trends-and-developments) | xAI 対 Weiser の訴訟と執行の一時停止。状況の紹介だけに使い、二次情報と明示 | d1-1a |
 | TX | 法令・政府の文書 | [テキサス州 HB 149](https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm) | 成立した条文 | d1-1a |
 | CPPA | 法令・政府の文書 | [カリフォルニア州プライバシー保護局 規則（リスク評価・監査・自動意思決定）](https://cppa.ca.gov/regulations/ccpa_updates.html) | 2026年1月1日発効。規則 § 7200 など | d1-1a |

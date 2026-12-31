@@ -239,7 +239,7 @@ ARCH.docs({ 'iec-example': {
 - 草案は `state: 'draft'` にする。画面に「草案」と出る。確定版があるなら、確定版を引く。
 - 適用されない相手への要求を、守る義務のように書かない。`scope` に、だれに向けた文書かを書く。
 
-登録ずみ（docs.js）：`sp800-207`・`sp800-53`・`sp800-82`・`sp800-92`・`sp800-61`・`sp800-57`・`sp800-34`・`sp800-40`・`sp800-218`・`sp800-150`・`sp800-215`・`sp800-63b`・`csf2`・`oidc`・`saml`・`scim`。
+登録ずみ（docs.js）：`sp800-207`・`sp800-53`・`sp800-82`・`sp800-92`・`sp800-61`・`sp800-57`・`sp800-34`・`sp800-40`・`sp800-218`・`sp800-150`・`sp800-215`・`sp800-63b`・`csf2`・`oidc`・`saml`・`scim`・`gdpr`・`nis2`・`l-privacy`・`sg-pdpa`・`my-cbpdt`・`ph-irr`・`th-pdpa`・`id-pdp`・`vn-pdpl`。
 登録ずみ（industries-a.js）：`cm0002` などの SPARTA・`sparta`・`ir8401`・`ir8270`・`sdls`・`sdlsep`。
 
 ### 良い例と、直す例
