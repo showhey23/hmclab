@@ -123,6 +123,72 @@ function isCorrect(q,a){
 }
 function letters(list){return list.map(i=>LET[i]).join('・');}
 
+/* ---------- 途中経過と、間違えた問題の保存 ---------- */
+const PKEY='ccaf-associate-quiz-progress-v1',WKEY='ccaf-associate-quiz-wrong-v1';
+/* 並び順に頼らず問題文と選択肢から鍵を作る。選択肢が変わると鍵も変わり、古い記録は使われない */
+function hashKey(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+'-'+s.length.toString(36);}
+const keyOf=q=>hashKey([q.sj].concat(q.opts.map(o=>o.j)).join('\u0001'));
+const byKey=new Map(QUESTIONS.map(q=>[keyOf(q),q]));
+const canStore=(()=>{try{const k=PKEY+'-test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}})();
+function readStore(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function dropStore(k){try{localStorage.removeItem(k);}catch(e){}}
+function wrongKeys(){const v=readStore(WKEY);return new Set(Array.isArray(v)?v.filter(k=>byKey.has(k)):[]);}
+function record(list){
+  const set=wrongKeys();
+  list.forEach(x=>{if(x.ok)set.delete(keyOf(x.q));else set.add(keyOf(x.q));});
+  writeStore(WKEY,[...set]);
+}
+function saveProgress(){
+  writeStore(PKEY,{v:1,keys:pool.map(keyOf),idx:idx,ans:ans,graded:graded,mode:mode,shuf:shuf});
+}
+/* 今の問題と合わない保存は捨てる */
+function loadProgress(){
+  const p=readStore(PKEY);
+  const okAns=(a,q)=>{
+    if(a===null)return true;
+    const inRange=v=>Number.isInteger(v)&&v>=0&&v<q.opts.length;
+    if(!isMulti(q))return inRange(a);
+    return Array.isArray(a)&&a.length<=needN(q)&&a.every(inRange)&&new Set(a).size===a.length;
+  };
+  const ok=p&&p.v===1&&Array.isArray(p.keys)&&p.keys.length&&p.keys.every(k=>byKey.has(k))
+    &&Array.isArray(p.ans)&&p.ans.length===p.keys.length&&Array.isArray(p.graded)&&p.graded.length===p.keys.length
+    &&Number.isInteger(p.idx)&&p.idx>=0&&p.idx<p.keys.length
+    &&(p.mode==='learn'||p.mode==='exam')&&typeof p.shuf==='boolean'
+    &&p.keys.every((k,i)=>okAns(p.ans[i],byKey.get(k))&&(!p.graded[i]||isAnswered(byKey.get(k),p.ans[i])));
+  if(!ok){if(canStore)dropStore(PKEY);return null;}
+  return p;
+}
+
+function refreshRecords(){
+  const p=loadProgress();
+  $('resumeBox').hidden=!p;
+  if(p)$('resumeBtn').textContent='続きから（'+(p.idx+1)+'問目／全'+p.keys.length+'問）';
+  const n=wrongKeys().size;
+  $('wrongBox').hidden=!n;
+  $('savedWrongBtn').textContent='これまでに間違えた問題だけを解く（'+n+'問）';
+  $('recNote').hidden=!canStore;
+}
+function restore(p){
+  mode=p.mode;shuf=p.shuf;
+  [...$('modeSeg').children].forEach(x=>x.classList.toggle('on',x.dataset.m===mode));
+  [...$('shufSeg').children].forEach(x=>x.classList.toggle('on',(x.dataset.s==='1')===shuf));
+  updateMeta();
+  pool=p.keys.map(k=>byKey.get(k));
+}
+$('savedWrongBtn').onclick=()=>{const w=wrongKeys();if(w.size)start([...w].map(k=>byKey.get(k)));else refreshRecords();};
+$('clearWrongBtn').onclick=()=>{if(!window.confirm('間違えた問題の記録を消しますか。'))return;dropStore(WKEY);refreshRecords();};
+function resume(fromStart){
+  const p=loadProgress();if(!p){refreshRecords();return;}
+  restore(p);
+  ans=fromStart?Array(pool.length).fill(null):p.ans;
+  graded=fromStart?Array(pool.length).fill(false):p.graded;
+  idx=fromStart?0:p.idx;started=true;
+  $('qTotal').textContent=pool.length;show('quiz');render();
+}
+$('resumeBtn').onclick=()=>resume(false);
+$('restartBtn').onclick=()=>resume(true);
+
 /* ---------- 出題範囲 ---------- */
 function catsList(){
   const list=[{id:'all',label:'全体'},{id:'single',label:'単一選択'},{id:'multi',label:'複数回答'}];
@@ -168,7 +234,7 @@ $('shufSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;shuf=b.
   [...$('shufSeg').children].forEach(x=>x.classList.toggle('on',x===b));updateMeta();};
 
 function show(id){['setup','quiz','result'].forEach(s=>$(s).classList.toggle('active',s===id));
-  $('toSetupTop').hidden=(id==='setup');window.scrollTo(0,0);}
+  $('toSetupTop').hidden=(id==='setup');if(id==='setup')refreshRecords();window.scrollTo(0,0);}
 
 /* ---------- 出題 ---------- */
 function start(src){
@@ -220,6 +286,7 @@ function render(){
   $('qScore').textContent=(mode==='learn')?('正解 '+pool.filter((qq,i)=>graded[i]&&isCorrect(qq,ans[i])).length):'';
   $('prevBtn').disabled=(idx===0);
   $('nextBtn').textContent=(idx===pool.length-1)?(mode==='exam'?'採点する':'結果を見る'):'次へ →';
+  saveProgress();
 }
 
 function choose(i){
@@ -227,7 +294,7 @@ function choose(i){
   if(mode==='learn'&&graded[idx])return;              /* 採点後はロック */
   if(!isMulti(q)){
     ans[idx]=i;
-    if(mode==='learn')graded[idx]=true;               /* 単一選択は選んだ時点で採点 */
+    if(mode==='learn'){graded[idx]=true;record([{q:q,ok:isCorrect(q,i)}]);}  /* 単一選択は選んだ時点で採点 */
     render();return;
   }
   /* 複数回答は「採点する」を押すまで選び直せる（誤クリックで確定しない） */
@@ -241,7 +308,7 @@ function choose(i){
 function gradeCurrent(){
   const q=pool[idx];
   if(!isAnswered(q,ans[idx]))return;
-  graded[idx]=true;render();
+  graded[idx]=true;record([{q:q,ok:isCorrect(q,ans[idx])}]);render();
 }
 
 $('nextBtn').onclick=()=>{if(idx<pool.length-1){idx++;render();}else finish();};
@@ -249,6 +316,8 @@ $('prevBtn').onclick=()=>{if(idx>0){idx--;render();}};
 
 /* ---------- 採点 ---------- */
 function finish(){
+  dropStore(PKEY);
+  record(pool.map((q,i)=>({q:q,ok:isCorrect(q,ans[i])})));
   const correct=pool.filter((q,i)=>isCorrect(q,ans[i])).length;
   const total=pool.length,pct=Math.round(correct/total*100);
   $('resMode').textContent=(mode==='learn'?'学習モード':'試験モード')+' · RESULT';
@@ -284,4 +353,4 @@ $('wrongBtn').onclick=()=>{const w=pool.filter((q,i)=>!isCorrect(q,ans[i]));if(!
 $('toSetup').onclick=()=>{$('bar').style.width='0';show('setup');};
 $('toSetupTop').onclick=()=>{$('bar').style.width='0';show('setup');};
 
-buildSetup();
+buildSetup();refreshRecords();

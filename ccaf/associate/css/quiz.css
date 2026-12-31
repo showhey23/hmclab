@@ -133,3 +133,12 @@ background:var(--clay-d);color:var(--clay);border:1px solid rgba(224,138,104,.45
 border-radius:10px;padding:9px 16px;cursor:pointer;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
 .gradebtn:hover{background:var(--clay);color:#1f1e1d}
 .gradebtn:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+
+/* —— 続きから・間違えた問題 —— */
+.recbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.recbox[hidden]{display:none}
+.rectxt{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.recbtns{display:flex;flex-wrap:wrap;gap:10px}
+.recbtns .recmain{flex:1 1 220px;font-size:14px;font-weight:700;color:var(--ink);background:var(--clay-d);border:1px solid var(--clay);border-radius:10px;padding:10px 14px}
+.recbtns .ghostbtn{flex:0 0 auto}
+.recnote{font-size:12px;color:var(--ink3);text-align:center;margin:12px 0 0}

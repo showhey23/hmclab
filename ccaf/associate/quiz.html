@@ -33,6 +33,13 @@
     <b>採点は全一致のみを正解とします。</b>本試験における部分点の有無は公表されていないため、安全側の基準を採っています。
   </div></div>
 
+  <div class="recbox" id="resumeBox" hidden>
+    <div class="rectxt">途中の演習があります。新しく始めると、この途中経過は消えます。</div>
+    <div class="recbtns"><button type="button" class="recmain" id="resumeBtn">続きから</button><button type="button" class="ghostbtn" id="restartBtn">最初から</button></div>
+  </div>
+  <div class="recbox" id="wrongBox" hidden>
+    <div class="recbtns"><button type="button" class="recmain" id="savedWrongBtn">これまでに間違えた問題だけを解く</button><button type="button" class="ghostbtn" id="clearWrongBtn">記録を消す</button></div>
+  </div>
   <div class="setbox">
     <div class="fieldlbl">出題範囲</div>
     <div class="opts-row" id="catOpts"></div>
@@ -45,6 +52,7 @@
     <button class="startbtn" id="startBtn" type="button">クイズを開始</button>
     <div class="startmeta" id="startMeta"></div>
   </div>
+  <p class="recnote" id="recNote">記録はこの端末のブラウザーだけに残ります。</p>
 
   <div class="wtable">
     <div class="wth">ドメイン別の配点と収録数</div>
@@ -88,5 +96,5 @@
 </section>
 
 </div>
-<script src="js/quiz.js?v=20261230"></script>
+<script src="js/quiz.js?v=20270101"></script>
 </body></html>
