@@ -596,3 +596,14 @@ a.src:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   table.t:not(:has(tr>:nth-child(3))){min-width:0}
   table.t:not(:has(tr>:nth-child(3))) :is(th,td){overflow-wrap:anywhere}
 }
+
+/* —— スマホでは比較・手順の図の小さい見出しと出典記号も 11px 以上にする —— */
+@media(max-width:820px){
+  .diff .dh .tag,.diff dt,.diff a.src,.diff span.src,.axis a.src,.axis span.src{font-size:11px}
+}
+
+/* スマホでは、出典の記号と行の見出しも 11px 以上にする */
+@media(max-width:820px){
+  .src,a.src,span.src{font-size:11px}
+  .crow .ck,.concept .crow .ck{font-size:11px}
+}
