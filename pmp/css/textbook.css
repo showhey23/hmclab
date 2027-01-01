@@ -534,3 +534,50 @@ section{scroll-margin-top:calc(var(--appbar) + 14px)}
   .xp table.t td{font-size:14px}
   .xp table.t tbody th{font-size:13px}
 }
+
+/* ---- EVM の図：出来高と実コストを動かして、差異と指数の向きを確かめる ----
+   動かす前は、上の静止図と同じ値（EV 400、AC 500）。スクリプトが動かないときは静止図と下の表がそのまま読める。 */
+.evm{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.evm[hidden]{display:none}
+.evm-hint{margin:0 0 16px;font-size:14px;line-height:1.75;color:var(--ink2)}
+.evm-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 36px}
+.evm-ctl>div{min-width:0}
+.evm-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;color:var(--ink)}
+.evm-nm::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px}
+.evm-nm.k-ev::before{background:var(--ok)}
+.evm-nm.k-ac::before{background:var(--ng)}
+.evm-v{font-family:var(--mono);font-weight:700;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.k-ev+.evm-v{color:var(--ok)}
+.k-ac+.evm-v{color:var(--ng)}
+.evm input[type=range]{display:block;width:100%;height:44px;margin:0;cursor:pointer}
+#evm-ev{accent-color:var(--ok)}
+#evm-ac{accent-color:var(--ng)}
+.evm-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;gap:0 32px;margin:14px 0 0;border-bottom:1px solid var(--line)}
+.evm-out>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;min-width:0;padding:11px 0;border-top:1px solid var(--line)}
+.evm-out dt{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
+.evm-out dt b{font-size:14.5px;color:var(--ink);margin-right:8px}
+.evm-out dd{margin:0 0 0 auto;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.evm-out dd b{font-family:var(--mono);font-size:18px;color:var(--ink)}
+.evm-out dd span{font-size:12.5px;margin-left:8px;color:var(--ink2)}
+.evm-out dd .is-minus{color:var(--ng)}
+.evm-out dd .is-plus{color:var(--ok)}
+.evm-say{margin:18px 0 0;font-size:clamp(16px,1.7vw,18px);font-weight:500;line-height:1.8;color:var(--ink);padding-right:max(0px,calc(100% - 38em));min-height:3.6em}
+.evm-try{display:flex;gap:12px;align-items:baseline;margin:14px 0 0;font-size:14px;line-height:1.75;color:var(--ink2)}
+.evm-try b{flex:none;font-size:12px;letter-spacing:.04em;color:var(--clay)}
+.evm-try.is-done span{color:var(--ink)}
+/* 線がラベルを横切っても読めるよう、文字のまわりを地の色で縁取る */
+.fig .evm-l{font-family:var(--mono);font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.fig-n .evm-l{font-size:13.5px}
+.fig .l-pv{fill:var(--clay)}
+.fig .l-ac{fill:var(--ng)}
+.fig .l-ev{fill:var(--ok)}
+.fig .dac{fill:var(--ng)}
+.diagram.is-live .evm-s{display:none}
+@media print{.evm input[type=range],.evm-try,.evm-reset,.evm-hint{display:none}}
+@media(max-width:760px){
+  .evm-ctl{grid-template-columns:minmax(0,1fr);gap:10px}
+  .evm-out{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .evm-say{min-height:5.4em}
+  .evm-try{display:block}
+  .evm-try b{margin-right:10px}
+}

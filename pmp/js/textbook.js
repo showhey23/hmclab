@@ -137,3 +137,79 @@
   draw();
   clearTimeout(liveTimer);
 })();
+
+/* EVM の図：出来高（EV）と実コスト（AC）を動かして、差異と指数の向きを確かめる。
+   初めの値は静止図と同じ。このスクリプトが動かないときは、静止図と「EVM の計算」の表がそのまま読める。 */
+(function(){
+  var lab=document.getElementById('evm');
+  if(!lab)return;
+  var box=lab.closest('.diagram'),ev=lab.querySelector('#evm-ev'),ac=lab.querySelector('#evm-ac');
+  var figs=[].slice.call(box.querySelectorAll('svg.fig'));
+  if(!ev||!ac||!figs.length)return;
+  /* BAC と PV は教科書の例の値（万円）。縦の目盛りは静止図と同じ（500 が 105 の高さ） */
+  var BAC=1000,PV=500,Y0=250,K=0.21,NS='http://www.w3.org/2000/svg';
+  var say=lab.querySelector('.evm-say'),live=lab.querySelector('.xp-sr'),tryIt=lab.querySelector('.evm-try'),liveTimer=null;
+  var tryText=tryIt.querySelector('span').textContent;
+  function fmt(n){return (n<0?'−':'')+String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+  function el(name,cls){var e=document.createElementNS(NS,name);e.setAttribute('class',cls);return e;}
+  var parts=figs.map(function(svg){
+    var narrow=svg.classList.contains('fig-n'),x0=narrow?34:60,xn=narrow?168.5:330;
+    var p={svg:svg,x0:x0,xn:xn,w:xn-x0,ac:svg.querySelector('.ac'),ev:svg.querySelector('.ev'),dev:svg.querySelector('.dev'),
+      dac:el('circle','dac'),lpv:el('text','evm-l l-pv'),lac:el('text','evm-l l-ac'),lev:el('text','evm-l l-ev')};
+    p.dac.setAttribute('r','5');p.dac.setAttribute('cx',xn);
+    svg.insertBefore(p.dac,p.dev);
+    p.lpv.setAttribute('x',xn-12);p.lpv.setAttribute('y',Y0-K*PV-11);p.lpv.setAttribute('text-anchor','end');p.lpv.textContent='PV '+fmt(PV);
+    [p.lac,p.lev].forEach(function(t){t.setAttribute('x',xn+12);});
+    svg.appendChild(p.lpv);svg.appendChild(p.lac);svg.appendChild(p.lev);
+    return p;
+  });
+  function curve(p,v,a,b,c){
+    var h=K*v;
+    return 'M'+p.x0+' '+Y0+'C'+(p.x0+p.w*0.481)+' '+(Y0-h*a)+' '+(p.x0+p.w*b)+' '+(Y0-h*c)+' '+p.xn+' '+(Y0-h);
+  }
+  function tag(n,neg,zero,pos){return n<0?['is-minus',neg]:n>0?['is-plus',pos]:['',zero];}
+  function put(key,value,t){
+    var dd=lab.querySelector('dd[data-k="'+key+'"]'),b=document.createElement('b');
+    dd.textContent='';b.textContent=value;dd.appendChild(b);
+    if(t){var s=document.createElement('span');s.textContent=t[1];if(t[0])s.className=t[0];dd.appendChild(s);}
+  }
+  function draw(){
+    var e=+ev.value,a=+ac.value,sv=e-PV,cv=e-a,spi=e/PV,cpi=e/a,eac=Math.round(BAC*a/e),vac=BAC-eac;
+    ev.previousElementSibling.querySelector('.evm-v').textContent=fmt(e);
+    ac.previousElementSibling.querySelector('.evm-v').textContent=fmt(a);
+    ev.setAttribute('aria-valuetext',fmt(e)+'万円');ac.setAttribute('aria-valuetext',fmt(a)+'万円');
+    put('sv',fmt(sv),tag(sv,'遅れ','予定どおり','先行'));
+    put('spi',spi.toFixed(2));
+    put('cv',fmt(cv),tag(cv,'費用超過','出来高どおり','予算内'));
+    put('cpi',cpi.toFixed(2));
+    put('eac',fmt(eac));
+    put('vac',fmt(vac),tag(vac,'完成時に超過','予算どおり','予算内'));
+    var ye=Y0-K*e,ya=Y0-K*a,le=ye+5,la=ya+5;
+    /* 2つのラベルが重なるときは、値の大きいほうを上へ、小さいほうを下へ離す */
+    if(Math.abs(le-la)<20){var mid=(le+la)/2,up=a>=e;la=mid+(up?-10:10);le=mid+(up?10:-10);}
+    parts.forEach(function(p){
+      p.ev.setAttribute('d',curve(p,e,0.095,0.778,0.536));
+      p.ac.setAttribute('d',curve(p,a,0.171,0.741,0.571));
+      p.dev.setAttribute('cy',ye);p.dac.setAttribute('cy',ya);
+      p.lev.setAttribute('y',le);p.lev.textContent='EV '+fmt(e);
+      p.lac.setAttribute('y',la);p.lac.textContent='AC '+fmt(a);
+      p.svg.setAttribute('aria-label','計画価値'+fmt(PV)+'、実コスト'+fmt(a)+'、出来高'+fmt(e)+'を示す累積の折れ線。');
+    });
+    var text=(sv<0?'予定より遅れ':sv>0?'予定より先行し':'予定どおりで')+'、'+(cv<0?'費用は超過しています。':cv>0?'費用は予算内です。':'費用は出来高どおりです。');
+    text+='今の効率が続くと、完成時の総コストは'+fmt(eac)+'万円'+(vac<0?'になり、予算を'+fmt(-vac)+'万円上回ります。':vac>0?'になり、予算を'+fmt(vac)+'万円下回ります。':'で、予算どおりです。');
+    var trap=a<PV&&cv<0;
+    if(trap)text+='使った費用は計画より少なく見えますが、出来高がそれより少ないので、費用は超過です。';
+    tryIt.classList.toggle('is-done',trap);
+    tryIt.querySelector('span').textContent=trap?'作れました。実コストだけを計画と比べても、費用の良し悪しは分かりません。':tryText;
+    say.textContent=text;
+    /* 読み上げは、つまみを止めてから1回だけにする */
+    clearTimeout(liveTimer);
+    liveTimer=setTimeout(function(){live.textContent='SV '+fmt(sv)+'、CV '+fmt(cv)+'、SPI '+spi.toFixed(2)+'、CPI '+cpi.toFixed(2)+'。'+text;},500);
+  }
+  [ev,ac].forEach(function(r){r.addEventListener('input',draw);r.addEventListener('change',draw);});
+  lab.querySelector('.evm-reset').addEventListener('click',function(){ev.value=400;ac.value=500;draw();ev.focus({preventScroll:true});});
+  box.classList.add('is-live');
+  lab.hidden=false;
+  draw();
+  clearTimeout(liveTimer);
+})();
