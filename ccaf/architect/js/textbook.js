@@ -86,3 +86,120 @@ document.addEventListener("click",function(e){
 });
 })();
 
+/* 1.1 の図：エージェント型ループを、例で1歩ずつ進める。
+   このスクリプトが動かないときは、上の流れ図がそのまま読める。ツール名と文面は説明のための例。 */
+(function(){
+  var lp=document.getElementById('lp');
+  if(!lp)return;
+  var box=lp.closest('.diagram');
+  var T='ツール呼び出し',R='の結果';
+  var STEPS=[
+    {box:0,t:'リクエスト送信',x:'利用者の依頼を会話履歴に入れ、履歴の全体を Claude に送ります。',
+      add:{who:'利用者',parts:[['text','注文した商品は、いつ届きますか。']]}},
+    {box:1,t:'stop_reason 検査',sr:'tool_use',x:'応答は、ツール get_customer の呼び出しでした。stop_reason が "tool_use" なので、ループを続けます。',
+      add:{who:'Claude',kind:T,parts:[['code','get_customer']]}},
+    {box:2,t:'ツール実行',x:'get_customer を実行します。どのツールを呼ぶかは、Claude が文脈から決めました。'},
+    {box:3,t:'結果を履歴に追記',x:'ツールの結果を会話履歴に足します。次の回で Claude がこの結果を読み、次の動きを決めます。',
+      add:{who:'ツール',kind:'get_customer '+R,parts:[['text','顧客を確認できた']]}},
+    {box:4,t:'再送',x:'増えた履歴の全体を、もう一度 Claude に送ります。'},
+    {box:1,t:'stop_reason 検査',sr:'tool_use',x:'応答には「注文を確認します」という文も入っています。それでも stop_reason は "tool_use" なので、終わりにせず、ループを続けます。',
+      add:{who:'Claude',kind:'文と'+T,parts:[['text','「注文を確認します」'],['code','lookup_order']]}},
+    {box:2,t:'ツール実行',x:'lookup_order を実行します。'},
+    {box:3,t:'結果を履歴に追記',x:'結果を会話履歴に足します。',
+      add:{who:'ツール',kind:'lookup_order '+R,parts:[['text','発送済み。到着は明日']]}},
+    {box:4,t:'再送',x:'履歴の全体を、もう一度 Claude に送ります。3回目の送信です。'},
+    {box:1,t:'stop_reason 検査',sr:'end_turn',x:'stop_reason が "end_turn" になりました。ループを終えます。',
+      add:{who:'Claude',kind:'文',parts:[['text','「明日お届けの予定です」']]}},
+    {box:4,t:'終了',x:'最後の応答を利用者に返します。続けるか終えるかは、3回とも stop_reason だけで決めました。文の有無や、回数の上限では決めていません。'}
+  ];
+  var msgs=lp.querySelector('.lp-msgs'),title=lp.querySelector('.lp-t'),sr=lp.querySelector('.lp-sr'),text=lp.querySelector('.lp-x'),
+      count=lp.querySelector('.lp-c'),prev=lp.querySelector('.lp-prev'),next=lp.querySelector('.lp-next'),reset=lp.querySelector('.lp-reset');
+  var chips=[].slice.call(lp.querySelectorAll('.lp-stages li'));
+  var rects=[].slice.call(box.querySelectorAll('.fig-pc svg rect')),items=[].slice.call(box.querySelectorAll('.mf-flow li'));
+  if(!msgs||!prev||!next||chips.length!==5)return;
+  var i=0;
+  function node(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function mark(el,on){el.classList.toggle('lp-on',on);el.classList.toggle('lp-dim',!on);}
+  function render(){
+    var s=STEPS[i];
+    msgs.textContent='';
+    STEPS.slice(0,i+1).forEach(function(st,k){
+      if(!st.add)return;
+      var li=node('li',k===i?'is-new':''),body=node('span');
+      li.appendChild(node('span','who'+(st.add.who==='Claude'?' is-claude':''),st.add.who));
+      if(st.add.kind)body.appendChild(node('span','kind',st.add.kind));
+      st.add.parts.forEach(function(p,n){if(n)body.appendChild(document.createTextNode(' '));body.appendChild(p[0]==='code'?node('code','',p[1]):document.createTextNode(p[1]));});
+      li.appendChild(body);msgs.appendChild(li);
+    });
+    title.textContent=s.t;
+    sr.textContent='';
+    if(s.sr){
+      sr.appendChild(document.createTextNode('stop_reason: '));
+      sr.appendChild(node('b','','"'+s.sr+'"'));
+      sr.appendChild(node('span',s.sr==='end_turn'?'end':'go',s.sr==='end_turn'?'終える':'続ける'));
+    }
+    text.textContent=s.x;
+    /* 履歴に足した内容も、読み上げに含める */
+    if(s.add)text.appendChild(node('span','lp-vh','会話履歴に追加：'+s.add.who+'、'+(s.add.kind?s.add.kind+'、':'')+s.add.parts.map(function(p){return p[1];}).join(' ')));
+    count.textContent=(i+1)+' / '+STEPS.length;
+    prev.disabled=i===0;next.disabled=i===STEPS.length-1;
+    chips.forEach(function(c,k){c.classList.toggle('is-on',k===s.box);});
+    rects.forEach(function(r,k){var on=k===s.box,a=r.nextElementSibling,b=a&&a.nextElementSibling;mark(r,on);if(a)mark(a,on);if(b&&b.tagName.toLowerCase()==='text')mark(b,on);});
+    items.forEach(function(li,k){mark(li,k===s.box);});
+  }
+  function go(n){i=Math.max(0,Math.min(STEPS.length-1,n));render();}
+  prev.addEventListener('click',function(){go(i-1);if(prev.disabled)next.focus({preventScroll:true});});
+  next.addEventListener('click',function(){go(i+1);if(next.disabled)reset.focus({preventScroll:true});});
+  reset.addEventListener('click',function(){go(0);next.focus({preventScroll:true});});
+  box.classList.add('lp-live');
+  lp.hidden=false;
+  render();
+})();
+
+/* 1.3 の図：ターンを分ける呼び出しと、1回の応答にまとめる呼び出しを、再生して比べる。
+   初めは終わった状態の図を見せ、自動では動かさない。「動きを減らす」設定では再生ボタンを出さない。 */
+(function(){
+  var pl=document.getElementById('pl');
+  if(!pl||!window.requestAnimationFrame)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ctl=pl.querySelector('.pl-ctl'),btn=pl.querySelector('.pl-play'),clock=pl.querySelector('.pl-clock b'),say=pl.querySelector('.pl-say');
+  var bars=[].map.call(pl.querySelectorAll('.pl-lane i'),function(el){return {s:+el.getAttribute('data-s'),d:+el.getAttribute('data-d'),fill:el.firstElementChild};});
+  var tots=[].map.call(pl.querySelectorAll('.pl-tot b'),function(el){return {el:el,end:+el.getAttribute('data-end')};});
+  if(!ctl||!btn||!bars.length)return;
+  /* 図の26秒ぶんを、6.5秒で再生する */
+  var END=26,SPEED=4,doneText=say.textContent,t=END,running=false,last=0,phase=-1;
+  var PHASES=[
+    [0,'同時に呼んだ組では、Web 検索と文書分析が並んで進みます。分けた組は、Web 検索が終わるまで文書分析を始められません。'],
+    [8,'分けた組は、ここで文書分析を始めました。同時に呼んだ組の文書分析は、もう3分の2まで進んでいます。'],
+    [12,'同時に呼んだ組は、長いほうの文書分析が終わり、統合に進みました。分けた組は、まだ文書分析の途中です。'],
+    [18,'同時に呼んだ組は、18秒で終わりました。分けた組は、まだ文書分析の途中です。'],
+    [20,'分けた組は、ようやく統合に進みました。同時に呼んだ組は、18秒で終わっています。'],
+    [26,doneText]
+  ];
+  function paint(){
+    bars.forEach(function(b){b.fill.style.width=(Math.max(0,Math.min(1,(t-b.s)/b.d))*100)+'%';});
+    tots.forEach(function(x){x.el.textContent=Math.min(Math.floor(t),x.end);});
+    clock.textContent=Math.floor(t);
+    var p=0;
+    PHASES.forEach(function(x,k){if(t>=x[0])p=k;});
+    if(p!==phase){phase=p;say.textContent=PHASES[p][1];}
+  }
+  function label(){btn.textContent=running?'一時停止':t>=END?'もう一度再生する':t>0?'続きを再生する':'再生する';}
+  function tick(now){
+    if(!running)return;
+    t=Math.min(END,t+Math.min(0.1,(now-last)/1000)*SPEED);last=now;
+    paint();
+    if(t>=END){running=false;label();return;}
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click',function(){
+    if(running){running=false;label();return;}
+    if(t>=END){t=0;phase=-1;}
+    running=true;last=performance.now();label();paint();
+    requestAnimationFrame(tick);
+  });
+  say.setAttribute('aria-live','polite');
+  btn.textContent='再生する';
+  clock.textContent=END;
+  ctl.hidden=false;
+})();
