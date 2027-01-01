@@ -607,3 +607,103 @@ a.src:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   .src,a.src,span.src{font-size:11px}
   .crow .ck,.concept .crow .ck{font-size:11px}
 }
+
+/* ===== 読みもの型の組み =====
+   本文を箱から出して1段で流す。用語を左、説明を右に置き、説明の字を16pxにする。
+   箱を残すのは、図・表・問題・到達目標・試験の要点・未検証の体験談だけ。
+   この層は、上にある箱型の指定を上書きする。 */
+.lead{font-size:16px;line-height:1.9;color:var(--ink);max-width:42em}
+.grid:has(>.concept){grid-template-columns:minmax(0,1fr);gap:0}
+.concept,.card:has(>h4){display:grid;grid-template-columns:minmax(0,14.5em) minmax(0,1fr);column-gap:40px;row-gap:0;align-items:start;
+  background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0 26px;margin-top:0!important;overflow:visible;transition:none}
+.concept::before{display:none}
+.concept:hover{border-color:var(--line);box-shadow:none}
+.concept h4,.card:has(>h4)>h4{grid-column:1;grid-row:1 / span 30;display:block;position:sticky;top:calc(var(--appbar) + 18px);
+  font-size:17px;font-weight:800;line-height:1.55;color:var(--ink);margin:0}
+.concept h4::before,.concept h4 .ci{display:none}
+.concept h4 .en{display:block;margin-top:4px;font-size:11.5px;line-height:1.5}
+.concept>:not(h4),.card:has(>h4)>:not(h4){grid-column:2;min-width:0;max-width:41em}
+.card:has(>h4):has(>.tablewrap){grid-template-columns:minmax(0,1fr)}
+.card:has(>h4):has(>.tablewrap)>h4{grid-row:auto;position:static;margin-bottom:10px}
+.card:has(>h4):has(>.tablewrap)>:not(h4){grid-column:1}
+.card:has(>h4)>.tablewrap,.card:has(>h4)>.cap-note{max-width:none}
+.concept>:not(h4),.card:has(>h4)>:not(h4),.minibox,.minibox li{overflow-wrap:anywhere}
+/* 注記：横並び（flex）だと文中のリンクや太字が別の列に割れるため、縦に流す */
+.cap-note{display:block;position:relative;padding-left:1.5em;overflow-wrap:anywhere}
+.cap-note::before{position:absolute;left:0;top:0}
+.concept .def,.card:has(>h4)>.def{font-size:16px;line-height:1.9;color:var(--ink);margin:0}
+.card:has(>h4)>:not(h4)+:not(h4):not(.crow){margin-top:12px}
+.concept .crow,.card:has(>h4)>.crow{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;align-items:baseline;margin-top:12px;font-size:14.5px;line-height:1.85}
+.concept h4+.crow,.card:has(>h4)>h4+.crow{margin-top:3px}
+.concept .crow .ck,.card:has(>h4)>.crow .ck{display:block;font-family:var(--sans);font-size:12px;font-weight:700;line-height:1.6;letter-spacing:.02em;text-transform:none;white-space:normal;
+  color:var(--ink3);background:none;border:0;border-radius:0;padding:0}
+.concept .crow .cv,.card:has(>h4)>.crow .cv{color:var(--ink2)}
+.concept .crow.exam .ck,.card:has(>h4)>.crow.exam .ck{color:var(--clay);background:none;border:0}
+.concept .crow.warn .ck,.card:has(>h4)>.crow.warn .ck{color:var(--ng);background:none;border:0}
+.concept .crow.exam .cv,.concept .crow.warn .cv,.card:has(>h4)>.crow.exam .cv,.card:has(>h4)>.crow.warn .cv{color:var(--ink)}
+
+.card:not(:has(>h4)):has(>p){background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+.card:not(:has(>h4))>p{font-size:16px;line-height:1.9;color:var(--ink2);max-width:42em;margin:0}
+
+.keymsg{gap:0;border-bottom:1px solid var(--line)}
+.keymsg .km{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 0}
+.keymsg .km p{font-size:15.5px;line-height:1.85;max-width:44em}
+
+.twocol,.grid:has(>.minibox){gap:0 44px}
+.minibox{min-width:0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 20px}
+.minibox h5{font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 8px}
+.minibox ul,.minibox p{font-size:14.5px;line-height:1.8}
+
+.examwrap{box-shadow:none}
+.axis{gap:0}
+.axis .a{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 16px}
+.axis .a h5{font-size:15px}
+.axis .a p{font-size:14px;line-height:1.8}
+
+.qa{gap:0;border-bottom:1px solid var(--line)}
+.qa details{background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;overflow:visible}
+/* 問いの中に英文の行があるため、横並び（flex）をやめて縦に流す */
+.qa summary{display:block;position:relative;padding:15px 2em 15px 2.7em;font-size:15px;line-height:1.7}
+.qa summary .qn{position:absolute;left:0;top:15px}
+.qa summary::after{position:absolute;right:2px;top:12px;margin:0}
+.qa .ans{border-top:0;padding:0 0 18px 2.7em;font-size:14.5px;line-height:1.85;max-width:46em}
+
+.diagram,.tablewrap,.scn,.quizq,.card:has(>.map){box-shadow:none}
+
+@media(max-width:1100px){
+  .concept,.card:has(>h4){grid-template-columns:minmax(0,1fr)}
+  .concept h4,.card:has(>h4)>h4{grid-row:auto;position:static;margin-bottom:8px}
+  .concept>:not(h4),.card:has(>h4)>:not(h4){grid-column:1}
+  .concept h4+.crow,.card:has(>h4)>h4+.crow{margin-top:0}
+}
+@media(max-width:820px){
+  .lead{font-size:15.5px;line-height:1.85}
+  .concept,.card:has(>h4){padding:18px 0 22px}
+  .concept h4,.card:has(>h4)>h4{font-size:16.5px}
+  .concept .def,.card:has(>h4)>.def,.card:not(:has(>h4))>p{font-size:15.5px;line-height:1.85}
+  .concept .crow,.card:has(>h4)>.crow{grid-template-columns:minmax(0,1fr);gap:2px;font-size:14.5px;line-height:1.8}
+  .concept h4+.crow,.card:has(>h4)>h4+.crow{margin-top:0}
+  .concept .crow .ck,.card:has(>h4)>.crow .ck{font-size:12px}
+  .keymsg .km{padding:14px 0}
+  .keymsg .km p{font-size:15px}
+  .twocol,.grid:has(>.minibox){gap:0}
+  .qa summary{padding:14px 1.7em 14px 2.5em;font-size:14.5px}
+  .qa summary .qn{top:15px}
+  .qa .ans{padding:0 0 16px 2.5em}
+}
+
+/* 節の終わりの確認：読んだ直後に、答えを隠したまま思い出す（ドメイン1で試行） */
+.recall{margin:26px 0 0;max-width:47rem;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
+.recall summary{display:block;list-style:none;cursor:pointer;padding:14px 18px 13px;font-size:15.5px;font-weight:600;line-height:1.75;color:var(--ink)}
+.recall summary::-webkit-details-marker{display:none}
+.recall summary:focus-visible{outline:2px solid var(--clay);outline-offset:2px;border-radius:9px}
+.recall .rc-k{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--clay);margin-bottom:2px}
+.recall summary::after{content:"答えを見る";display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+.recall[open] summary::after{content:"答えを閉じる";color:var(--ink3)}
+.recall .rc-a{margin:0 18px;padding:13px 0 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.9;color:var(--ink)}
+.card:has(>h4)>.mono{font-size:13.5px;line-height:1.8}
+@media(max-width:820px){
+  .recall summary{padding:13px 14px 12px;font-size:15px}
+  .recall .rc-a{margin:0 14px;font-size:14.5px}
+  .card:has(>h4)>.mono{font-size:12.5px}
+}
