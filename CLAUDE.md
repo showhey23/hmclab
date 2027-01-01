@@ -24,4 +24,4 @@
 - `cloud-security/index.html` は PC 幅（901px 以上）で全体を `zoom:.8` にしている。
 - `architecture/` は、図・決めたこと・考察・原文の要旨と解釈・ほかの選択肢・残るリスクを必ず並べて見せる。書き方の規則は `architecture/README.md`、出典は `architecture/SOURCES.md`。データを変えたら `scripts/icons.py`、`scripts/sources.js`、`scripts/check.py` の順に動かす（`check.py` は1ページずつ。同時に動かすと時間切れになる）。
 - 特定の企業名は書かない。事業は一般名（金融、宇宙など）で書く。
-- 保存した一次資料は `private/input/sources/` に置く（公開しない）。
+- 一次資料の原本は `tool-source-lake` に登録し、使う文書IDを `private/input/sources/sources.csv` に書く。原本も一覧も公開しない。
